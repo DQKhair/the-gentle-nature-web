@@ -34,3 +34,5 @@ globalThis.IntersectionObserver =
 
 // jsdom does not implement element scrolling.
 if (!Element.prototype.scrollTo) Element.prototype.scrollTo = () => {};
+if (!Element.prototype.scrollIntoView)
+  Element.prototype.scrollIntoView = () => {};

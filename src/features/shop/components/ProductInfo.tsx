@@ -8,10 +8,13 @@ import {
   formatPrice,
   getCategory,
   type Product,
+  type ProductVariant,
 } from "../products";
 import { buttonClass } from "./Button";
-import { FREE_SHIPPING_THRESHOLD } from "../shipping";
+import { FREE_SHIPPING_TEXT } from "../shipping";
+import { VariantPicker } from "./VariantPicker";
 import { useCart } from "./CartContext";
+import { getCartItemName } from "../cart";
 
 const MIN_QUANTITY = 1;
 const MAX_QUANTITY = 10;
@@ -24,6 +27,9 @@ export function ProductInfo({ product }: { product: Product }) {
   const category = getCategory(product.category);
   const { add, openCart } = useCart();
   const [quantity, setQuantity] = useState(MIN_QUANTITY);
+  const [variant, setVariant] = useState<ProductVariant | undefined>(
+    product.variants[0],
+  );
   const [justAdded, setJustAdded] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const actionsRef = useRef<HTMLDivElement>(null);
@@ -33,13 +39,13 @@ export function ProductInfo({ product }: { product: Product }) {
 
   const discount = discountPercent(product);
   const highlights = [
-    `Miễn phí vận chuyển cho đơn từ ${formatPrice(FREE_SHIPPING_THRESHOLD)}`,
+    FREE_SHIPPING_TEXT,
     product.suitableFor && `Phù hợp: ${product.suitableFor}`,
     product.origin && `Xuất xứ: ${product.origin}`,
   ].filter((text): text is string => Boolean(text));
 
   const handleAdd = () => {
-    add(product, quantity);
+    add(product, quantity, variant);
     setJustAdded(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(
@@ -49,7 +55,7 @@ export function ProductInfo({ product }: { product: Product }) {
   };
 
   const handleBuyNow = () => {
-    add(product, quantity);
+    add(product, quantity, variant);
     openCart();
   };
 
@@ -79,7 +85,7 @@ export function ProductInfo({ product }: { product: Product }) {
           className={
             product.inStock
               ? "font-semibold text-brand"
-              : "font-semibold text-brand-brown"
+              : "font-semibold text-brand-blue"
           }
         >
           {product.inStock ? "Còn hàng" : "Tạm hết hàng"}
@@ -101,6 +107,15 @@ export function ProductInfo({ product }: { product: Product }) {
       </div>
 
       <p className="mt-5 leading-relaxed text-muted">{product.summary}</p>
+
+      {variant && (
+        <VariantPicker
+          productId={product.id}
+          variants={product.variants}
+          selectedId={variant.id}
+          onChange={setVariant}
+        />
+      )}
 
       <div ref={actionsRef} className="mt-7 flex flex-wrap items-center gap-3">
         <div className="flex items-center overflow-hidden rounded-full border border-ink/15 bg-white">
@@ -194,7 +209,9 @@ export function ProductInfo({ product }: { product: Product }) {
             className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-black/5 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur-md md:hidden"
           >
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs text-muted">{product.name}</div>
+              <div className="truncate text-xs text-muted">
+                {getCartItemName(product, variant)}
+              </div>
               <div className="font-bold text-ink">
                 {formatPrice(product.price * quantity)}
               </div>

@@ -7,6 +7,7 @@ import { categories } from "../products";
 import { FacebookLink } from "./FacebookLink";
 import { NewsletterForm } from "./NewsletterForm";
 import { Reveal } from "./Reveal";
+import { SectionLink } from "./SectionLink";
 
 const linkClass =
   "inline-block transition duration-200 hover:translate-x-1 hover:text-white";
@@ -24,9 +25,9 @@ function FooterColumn({
       <ul className="mt-4 space-y-2.5">
         {links.map((link) => (
           <li key={link.label}>
-            <Link href={link.href} className={linkClass}>
+            <SectionLink href={link.href} className={linkClass}>
               {link.label}
-            </Link>
+            </SectionLink>
           </li>
         ))}
       </ul>
@@ -76,7 +77,7 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            Chăm sóc tóc và da dịu nhẹ từ thành phần thiên nhiên.
+            Sản phẩm chăm sóc cơ thể và gia đình từ thành phần thiên nhiên.
           </p>
           <FacebookLink
             variant="icon"

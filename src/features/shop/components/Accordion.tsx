@@ -37,7 +37,7 @@ export function Accordion({
                   aria-hidden="true"
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={SPRING_SNAPPY}
-                  className="text-xl leading-none text-brand-brown"
+                  className="text-xl leading-none text-brand-blue"
                 >
                   +
                 </motion.span>

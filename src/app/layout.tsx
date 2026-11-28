@@ -17,7 +17,7 @@ const heading = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Chăm sóc tóc và da thiên nhiên`,
+    default: `${siteConfig.name} | Sản phẩm thiên nhiên cho cơ thể và gia đình`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`${body.variable} ${heading.variable} h-full antialiased`}>
+    <html lang="vi" data-scroll-behavior="smooth" className={`${body.variable} ${heading.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

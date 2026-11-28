@@ -8,14 +8,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { Product } from "../products";
+import { addToCartItems, getCartItemName, type CartItem } from "../cart";
+import type { Product, ProductVariant } from "../products";
 
 const TOAST_MS = 2200;
-
-export type CartItem = {
-  product: Product;
-  quantity: number;
-};
 
 type CartValue = {
   items: CartItem[];
@@ -23,9 +19,9 @@ type CartValue = {
   subtotal: number;
   isOpen: boolean;
   toast: string | null;
-  add: (product: Product, quantity?: number) => void;
-  updateQty: (productId: string, delta: number) => void;
-  remove: (productId: string) => void;
+  add: (product: Product, quantity?: number, variant?: ProductVariant) => void;
+  updateQty: (lineId: string, delta: number) => void;
+  remove: (lineId: string) => void;
   openCart: () => void;
   closeCart: () => void;
 };
@@ -40,35 +36,25 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const add = (product: Product, quantity = 1) => {
-    setItems((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item,
-        );
-      }
-      return [...prev, { product, quantity }];
-    });
-    setToast(product.name);
+  const add = (product: Product, quantity = 1, variant?: ProductVariant) => {
+    setItems((prev) => addToCartItems(prev, product, quantity, variant));
+    setToast(getCartItemName(product, variant));
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setToast(null), TOAST_MS);
   };
 
-  const updateQty = (productId: string, delta: number) => {
+  const updateQty = (lineId: string, delta: number) => {
     setItems((prev) =>
       prev.flatMap((item) => {
-        if (item.product.id !== productId) return [item];
+        if (item.lineId !== lineId) return [item];
         const nextQty = item.quantity + delta;
         return nextQty > 0 ? [{ ...item, quantity: nextQty }] : [];
       }),
     );
   };
 
-  const remove = (productId: string) => {
-    setItems((prev) => prev.filter((item) => item.product.id !== productId));
+  const remove = (lineId: string) => {
+    setItems((prev) => prev.filter((item) => item.lineId !== lineId));
   };
 
   const openCart = () => setIsOpen(true);

@@ -6,7 +6,13 @@ export type CategoryId =
   | "face-wash"
   | "scrub"
   | "acne"
-  | "sunscreen";
+  | "sunscreen"
+  | "intimate-care"
+  | "mouthwash"
+  | "massage-balm"
+  | "laundry"
+  | "dish-soap"
+  | "surface-cleaner";
 
 export type BottleShape = "pump" | "bottle" | "tube" | "jar";
 
@@ -60,6 +66,48 @@ export const categories: Category[] = [
     shape: "tube",
     color: "#f4c542",
     blurb: "SPF50+ PA+++ dùng hằng ngày",
+  },
+  {
+    id: "intimate-care",
+    name: "Vệ sinh vùng kín",
+    shape: "pump",
+    color: "#b58ad6",
+    blurb: "Làm sạch dịu nhẹ, khử mùi",
+  },
+  {
+    id: "mouthwash",
+    name: "Nước súc miệng",
+    shape: "bottle",
+    color: "#5fb3d9",
+    blurb: "Hơi thở thơm mát",
+  },
+  {
+    id: "massage-balm",
+    name: "Cao xoa bóp",
+    shape: "jar",
+    color: "#4f8a6b",
+    blurb: "Thư giãn vai gáy",
+  },
+  {
+    id: "laundry",
+    name: "Nước giặt",
+    shape: "bottle",
+    color: "#7aa6e0",
+    blurb: "Sạch vải, giữ màu, mềm vải",
+  },
+  {
+    id: "dish-soap",
+    name: "Nước rửa chén",
+    shape: "pump",
+    color: "#f08a4b",
+    blurb: "Sạch dầu mỡ, dịu da tay",
+  },
+  {
+    id: "surface-cleaner",
+    name: "Tẩy rửa đa năng",
+    shape: "bottle",
+    color: "#8cc63f",
+    blurb: "Sạch nhanh inox, gỗ, gạch",
   },
 ];
 

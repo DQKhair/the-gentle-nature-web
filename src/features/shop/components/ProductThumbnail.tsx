@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getCategory, getPrimaryImage, type Product } from "../products";
+import { getCategory, getPrimaryImage, PRODUCT_IMAGE_QUALITY, type Product } from "../products";
 import { tint } from "../theme";
 import { Bottle } from "./Bottle";
 
@@ -46,6 +46,7 @@ export function ProductThumbnail({
         alt={image.alt}
         fill
         sizes={sizes}
+        quality={PRODUCT_IMAGE_QUALITY}
         className={`object-cover ${imageClassName}`}
       />
     </div>

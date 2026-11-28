@@ -14,9 +14,11 @@ import { useRef, useState, type PointerEvent } from "react";
 import { heroSlides } from "../content";
 import { useAutoplay } from "../hooks/useAutoplay";
 import { EASE_OUT_EXPO, SPRING_GENTLE, SPRING_SNAPPY } from "../motion";
+import { scrollToSectionOnClick } from "../scrollToSection";
 import {
   getPrimaryImage,
   pickProductsBySlug,
+  PRODUCT_IMAGE_QUALITY,
   productHref,
   type Product,
 } from "../products";
@@ -188,6 +190,7 @@ export function HeroSlider({ products }: { products: Product[] }) {
                   >
                     <MotionLink
                       href={slide.href}
+                      onClick={scrollToSectionOnClick}
                       tabIndex={isActive ? 0 : -1}
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
@@ -245,6 +248,7 @@ export function HeroSlider({ products }: { products: Product[] }) {
                               alt={k === 0 ? image.alt : ""}
                               fill
                               sizes={layout.sizes}
+                              quality={PRODUCT_IMAGE_QUALITY}
                               loading={isLcp ? "eager" : "lazy"}
                               fetchPriority={isLcp ? "high" : "auto"}
                               className="object-cover"

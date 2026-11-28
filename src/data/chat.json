@@ -112,7 +112,7 @@
         "freeship",
         "miễn phí"
       ],
-      "answer": "Đơn hàng từ {{freeShippingThreshold}} được miễn phí vận chuyển. Bạn xem được số tiền còn thiếu ngay trong giỏ hàng.",
+      "answer": "Tiệm miễn phí vận chuyển toàn quốc cho đơn hàng từ {{freeShippingThreshold}}. Bạn xem được số tiền còn thiếu ngay trong giỏ hàng.",
       "productSlugs": [],
       "cta": "cart",
       "featured": true
@@ -167,9 +167,10 @@
         "em bé",
         "cho con bú"
       ],
-      "answer": "Theo nhà sản xuất, Dầu gội thảo mộc Hoa Vương dùng được cho mẹ bầu và trẻ nhỏ. Với các sản phẩm khác, tiệm chưa có thông tin chính thức, bạn nên hỏi ý kiến bác sĩ trước khi dùng hoặc nhắn Fanpage để được tư vấn.",
+      "answer": "Theo nhà sản xuất, Dầu gội thảo mộc Hoa Vương dùng được cho mẹ bầu và trẻ nhỏ, còn Nước giặt sinh học iWash dùng giặt được đồ cho trẻ em và trẻ sơ sinh. Với các sản phẩm khác, tiệm chưa có thông tin chính thức, bạn nên hỏi ý kiến bác sĩ trước khi dùng hoặc nhắn Fanpage để được tư vấn.",
       "productSlugs": [
-        "dau-goi-thao-moc-hoa-vuong"
+        "dau-goi-thao-moc-hoa-vuong",
+        "nuoc-giat-sinh-hoc-iwash"
       ],
       "cta": "fanpage",
       "featured": false
@@ -192,6 +193,144 @@
       "productSlugs": [],
       "cta": "fanpage",
       "featured": true
+    },
+    {
+      "id": "surface-cleaner-bio-clear",
+      "question": "Xịt tẩy rửa Bio Clear lau được những gì?",
+      "keywords": [
+        "bio clear",
+        "bioclear",
+        "xịt đa năng",
+        "tẩy rửa",
+        "lau bếp",
+        "bàn bếp",
+        "lau inox",
+        "inox",
+        "tủ lạnh",
+        "đồ gỗ",
+        "lau gỗ",
+        "gạch men",
+        "ron gạch",
+        "lau chùi"
+      ],
+      "answer": "Xịt tẩy rửa đa năng Bio Clear được lên men từ enzym bồ hòn, vỏ dứa và chanh, thêm tinh dầu sả chanh. Bạn dùng được cho inox (bàn ăn, bàn bếp, bên trong tủ lạnh), đồ gỗ sơn PU mà không làm hư gỗ, tường sơn dầu, gạch men và kim loại. Dạng xịt len được vào khe nhỏ và đường ron gạch khó lau.",
+      "productSlugs": [
+        "tay-rua-da-nang-bio-clear"
+      ],
+      "featured": false
+    },
+    {
+      "id": "dish-soap-isure",
+      "question": "Nước rửa chén iSure có hại da tay không?",
+      "keywords": [
+        "isure",
+        "i sure",
+        "nước rửa chén",
+        "rửa chén",
+        "rửa bát",
+        "chén bát",
+        "dầu mỡ",
+        "mùi tanh",
+        "da tay",
+        "hại tay"
+      ],
+      "answer": "Nước rửa chén iSure chứa enzyme sinh học 16000 ppm, giúp làm sạch dầu mỡ trên chén dĩa và dụng cụ nhà bếp, khử mùi tanh và làm sạch khuẩn. Theo nhà sản xuất, sản phẩm không làm hại da tay. Bạn chỉ cần tránh để dính vào mắt và cất xa tầm tay trẻ em.",
+      "productSlugs": [
+        "nuoc-rua-chen-bat-isure-750ml"
+      ],
+      "featured": false
+    },
+    {
+      "id": "laundry-iwash",
+      "question": "Nước giặt iWash có mấy loại, giặt đồ em bé được không?",
+      "keywords": [
+        "iwash",
+        "i wash",
+        "nước giặt",
+        "giặt đồ",
+        "giặt máy",
+        "giặt tay",
+        "đồ em bé",
+        "đồ trẻ em",
+        "đồ sơ sinh",
+        "quần áo",
+        "mềm vải",
+        "giữ màu",
+        "nước giặt xanh",
+        "nước giặt hồng"
+      ],
+      "answer": "Nước giặt sinh học iWash làm từ bồ hòn lên men, enzyme sinh học, muối biển sâu và tinh dầu, hỗ trợ làm sạch, giữ màu, làm mềm vải và không gây kích ứng da. Theo nhà sản xuất, iWash giặt được đồ cho người lớn, trẻ em và trẻ sơ sinh. Khi mua bạn chọn một trong 2 loại: xanh dương hương dịu mát hoặc hồng hương hoa nguyệt quế. Mỗi lần giặt khoảng 5kg đồ chỉ cần 10ml.",
+      "productSlugs": [
+        "nuoc-giat-sinh-hoc-iwash"
+      ],
+      "featured": false
+    },
+    {
+      "id": "mouthwash-az-care",
+      "question": "Nước súc miệng AZ Care dùng thế nào?",
+      "keywords": [
+        "az care",
+        "azcare",
+        "súc miệng",
+        "nước súc miệng",
+        "hơi thở",
+        "hôi miệng",
+        "thơm miệng",
+        "sâu răng",
+        "ê buốt",
+        "ê răng",
+        "răng miệng"
+      ],
+      "answer": "Nước súc miệng AZ Care có tinh dầu bạc hà, chiết xuất trà xanh, tinh chất đinh lăng và lược vàng, giúp bảo vệ răng miệng khỏi vi khuẩn gây sâu răng, hỗ trợ làm giảm ê buốt và cho hơi thở thơm mát lâu. Bạn dùng 2 lần mỗi ngày sau khi đánh răng: súc với 10ml trong 30 giây rồi nhổ đi, không được nuốt. Sản phẩm dành cho người từ 12 tuổi trở lên.",
+      "productSlugs": [
+        "nuoc-suc-mieng-az-care"
+      ],
+      "featured": false
+    },
+    {
+      "id": "massage-balm-papaky",
+      "question": "Cao tiêu ngũ sắc Papaky dùng để làm gì?",
+      "keywords": [
+        "papaky",
+        "cao tiêu",
+        "tiêu ngũ sắc",
+        "xoa bóp",
+        "massage",
+        "mỏi vai",
+        "vai gáy",
+        "mỏi cổ",
+        "đau vai",
+        "nhức mỏi",
+        "vết bầm",
+        "bầm tím"
+      ],
+      "answer": "Cao tiêu ngũ sắc Papaky dùng để massage cho da, với tiêu ngũ sắc, bông mã đề, sáp ong, tinh dầu khuynh diệp và menthol. Khi xoa bóp vai gáy, cao giúp làm ẩm da, tạo cảm giác thư giãn, hỗ trợ lưu thông máu huyết và giúp che mờ vết bầm. Bạn thoa một lượng vừa đủ, massage nhẹ đến khi thấm, dùng 2-3 lần mỗi ngày. Chỉ dùng ngoài da, không bôi lên vết thương hở và tránh mắt. Sản phẩm không thay thế thuốc, nếu đau nhức kéo dài bạn nên đi khám nhé.",
+      "productSlugs": [
+        "cao-tieu-ngu-sac-papaky"
+      ],
+      "featured": false
+    },
+    {
+      "id": "intimate-care-soothe",
+      "question": "Bọt vệ sinh Soothe+ có loại cho nam và nữ không?",
+      "keywords": [
+        "soothe",
+        "bọt vệ sinh",
+        "vệ sinh vùng kín",
+        "vùng kín",
+        "dung dịch vệ sinh",
+        "vệ sinh nam",
+        "vệ sinh nữ",
+        "cho nam",
+        "cho nữ",
+        "phụ khoa",
+        "nam khoa"
+      ],
+      "answer": "Bọt vệ sinh vùng kín Soothe+ D&H có 2 loại để chọn khi mua: chai xanh dương dành cho nam và chai tím dành cho nữ. Dạng bọt với chiết xuất lá ổi, diếp cá, lavender và cúc la mã giúp làm sạch dịu nhẹ, loại bỏ vi khuẩn, bụi bẩn và khử mùi. Cách dùng: làm ướt bằng nước sạch, xịt bọt ra tay, massage nhẹ rồi rửa lại và lau khô. Đây là sản phẩm vệ sinh hằng ngày, không phải thuốc, nếu có dấu hiệu viêm nhiễm bạn nên đi khám bác sĩ.",
+      "productSlugs": [
+        "bot-ve-sinh-vung-kin-soothe-dh"
+      ],
+      "featured": false
     }
   ]
 }

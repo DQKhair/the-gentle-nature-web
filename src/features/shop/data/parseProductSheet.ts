@@ -1,5 +1,12 @@
-// No runtime imports in this file: scripts/excel-to-json.mts loads it directly with Node.
-import type { Benefit, CategoryId, Product, ProductImage } from "../products";
+// Runtime imports in this file are relative with a .ts extension: scripts/excel-to-json.mts loads it directly with Node.
+import type {
+  Benefit,
+  CategoryId,
+  Product,
+  ProductImage,
+  ProductVariant,
+} from "../products";
+import { VARIANT_TONE_IDS, type VariantTone } from "../variantTones.ts";
 
 /** One spreadsheet row, as plain text keyed by column header. */
 export type SheetRow = Record<string, string>;
@@ -23,6 +30,7 @@ export const PRODUCT_COLUMNS = [
   "origin",
   "inStock",
   "images",
+  "variants",
   "sourceUrl",
 ] as const;
 
@@ -40,7 +48,17 @@ const SLUG_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789-";
 const YES = ["true", "1", "yes", "có", "co", "x"];
 const IMAGE_ROOT = "/images/";
 const IMAGE_EXTENSIONS = [".webp", ".avif", ".jpg", ".jpeg", ".png"];
-const ALT_SEPARATOR = "|";
+const PIPE = "|";
+
+/** Splits "left | right" at the first pipe. The right side is empty when there is no pipe. */
+const splitAtPipe = (line: string) => {
+  const separator = line.indexOf(PIPE);
+  if (separator < 0) return [line.trim(), ""] as const;
+  return [
+    line.slice(0, separator).trim(),
+    line.slice(separator + 1).trim(),
+  ] as const;
+};
 
 /** Splits a multi-line cell (Alt+Enter in Excel) into trimmed, non-empty lines. */
 export const splitLines = (value = "") =>
@@ -70,11 +88,33 @@ export const parseImages = (
   productName: string,
 ): ProductImage[] =>
   splitLines(value).map((line, index) => {
-    const separator = line.indexOf(ALT_SEPARATOR);
-    const src = (separator < 0 ? line : line.slice(0, separator)).trim();
-    const alt = separator < 0 ? "" : line.slice(separator + 1).trim();
+    const [src, alt] = splitAtPipe(line);
     return { src, alt: alt || `${productName} - ảnh ${index + 1}` };
   });
+
+type VariantCell = { id: string; label: string; tone: string };
+
+const readVariantCells = (value = ""): VariantCell[] =>
+  splitLines(value).map((line) => {
+    const [id = "", label = "", tone = ""] = line
+      .split(PIPE)
+      .map((part) => part.trim());
+    return { id, label, tone };
+  });
+
+const isVariantTone = (tone: string): tone is VariantTone =>
+  (VARIANT_TONE_IDS as readonly string[]).includes(tone);
+
+/**
+ * One variant per line: "id | label" or "id | label | tone", for example "men | Nam | blue".
+ * The id is used in the cart, the label is shown to buyers, the tone colors the button.
+ */
+export const parseVariants = (value = ""): ProductVariant[] =>
+  readVariantCells(value).map(({ id, label, tone }) => ({
+    id,
+    label,
+    ...(isVariantTone(tone) && { tone }),
+  }));
 
 const isValidImagePath = (src: string) =>
   src.startsWith(IMAGE_ROOT) &&
@@ -147,6 +187,25 @@ export function parseProductRows(
       }
     }
 
+    const variantCells = readVariantCells(row.variants);
+    const variants = parseVariants(row.variants);
+    const seenVariantIds = new Set<string>();
+    for (const variant of variantCells) {
+      if (variant.tone && !isVariantTone(variant.tone)) {
+        errors.push(
+          `${line}: màu "${variant.tone}" của biến thể "${variant.id}" không hợp lệ (${VARIANT_TONE_IDS.join(", ")})`,
+        );
+      }
+      if (!isValidSlug(variant.id) || !variant.label) {
+        errors.push(
+          `${line}: biến thể "${variant.id}" phải có dạng "id | tên hiển thị", id chỉ dùng a-z, 0-9 và dấu "-"`,
+        );
+      }
+      if (seenVariantIds.has(variant.id))
+        errors.push(`${line}: biến thể "${variant.id}" bị trùng`);
+      seenVariantIds.add(variant.id);
+    }
+
     seenIds.add(id);
     seenSlugs.add(slug);
 
@@ -172,6 +231,7 @@ export function parseProductRows(
       inStock:
         get("inStock") === "" || YES.includes(get("inStock").toLowerCase()),
       images,
+      variants,
     });
   });
 

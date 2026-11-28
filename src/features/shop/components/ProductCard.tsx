@@ -7,13 +7,16 @@ import { EASE_OUT_EXPO, SPRING_SNAPPY } from "../motion";
 import {
   formatPrice,
   getCategory,
+  hasVariants,
   productHref,
   type Product,
+  type ProductVariant,
 } from "../products";
 import { tint } from "../theme";
 import { ProductThumbnail } from "./ProductThumbnail";
 import { buttonClass } from "./Button";
 import { TiltCard } from "./TiltCard";
+import { VariantDialog } from "./VariantDialog";
 
 const ADDED_FEEDBACK_MS = 900;
 /** Two columns on phones and tablets, four on desktop (max container 1152px). */
@@ -23,24 +26,41 @@ const CARD_IMAGE_SIZES =
 type Props = {
   product: Product;
   index: number;
-  onAdd: (product: Product) => void;
+  onAdd: (
+    product: Product,
+    quantity?: number,
+    variant?: ProductVariant,
+  ) => void;
 };
 
 export function ProductCard({ product, index, onAdd }: Props) {
   const category = getCategory(product.category);
   const [justAdded, setJustAdded] = useState(false);
+  const [isChoosingVariant, setIsChoosingVariant] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const handleAdd = () => {
-    onAdd(product);
+  const addToCart = (variant?: ProductVariant) => {
+    onAdd(product, 1, variant);
     setJustAdded(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(
       () => setJustAdded(false),
       ADDED_FEEDBACK_MS,
     );
+  };
+
+  const handleAddClick = () => {
+    if (hasVariants(product)) setIsChoosingVariant(true);
+    else addToCart();
+  };
+
+  const closeVariantDialog = () => setIsChoosingVariant(false);
+
+  const handleVariantConfirm = (variant: ProductVariant) => {
+    closeVariantDialog();
+    addToCart(variant);
   };
 
   return (
@@ -100,7 +120,8 @@ export function ProductCard({ product, index, onAdd }: Props) {
           <motion.button
             type="button"
             aria-label="Thêm vào giỏ"
-            onClick={handleAdd}
+            aria-haspopup={hasVariants(product) ? "dialog" : undefined}
+            onClick={handleAddClick}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
             transition={SPRING_SNAPPY}
@@ -135,6 +156,15 @@ export function ProductCard({ product, index, onAdd }: Props) {
           </motion.button>
         </div>
       </TiltCard>
+      <AnimatePresence>
+        {isChoosingVariant && (
+          <VariantDialog
+            product={product}
+            onConfirm={handleVariantConfirm}
+            onClose={closeVariantDialog}
+          />
+        )}
+      </AnimatePresence>
     </motion.article>
   );
 }

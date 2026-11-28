@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
 import { useEffect } from "react";
 import { EASE_OUT_EXPO, SPRING_SNAPPY, SPRING_SOFT } from "../motion";
+import { getCartItemName } from "../cart";
 import { formatPrice } from "../products";
 import { Bottle } from "./Bottle";
 import { ProductThumbnail } from "./ProductThumbnail";
+import { SectionLink } from "./SectionLink";
 import { buttonClass } from "./Button";
 import { FREE_SHIPPING_THRESHOLD } from "../shipping";
 import { useCart } from "./CartContext";
@@ -78,7 +79,7 @@ export function CartDrawer() {
               <p className="text-xs font-medium text-ink">
                 {remaining === 0
                   ? "Bạn đã được miễn phí vận chuyển!"
-                  : `Mua thêm ${formatPrice(remaining)} để được miễn phí vận chuyển`}
+                  : `Mua thêm ${formatPrice(remaining)} để được miễn phí vận chuyển toàn quốc`}
               </p>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/10">
                 <motion.div
@@ -108,23 +109,25 @@ export function CartDrawer() {
                     Giỏ hàng đang trống
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    Khám phá các sản phẩm thiên nhiên dịu nhẹ cho tóc và da.
+                    Khám phá các sản phẩm thiên nhiên dịu nhẹ cho cơ thể và gia
+                    đình.
                   </p>
-                  <Link
+                  <SectionLink
                     href="/#products"
                     onClick={closeCart}
                     className={buttonClass("dark", "mt-6 px-6 py-2.5")}
                   >
                     Xem sản phẩm
-                  </Link>
+                  </SectionLink>
                 </div>
               ) : (
                 <ul className="space-y-4">
                   <AnimatePresence initial={false}>
-                    {items.map(({ product, quantity }) => {
+                    {items.map(({ lineId, product, variant, quantity }) => {
+                      const itemName = getCartItemName(product, variant);
                       return (
                         <motion.li
-                          key={product.id}
+                          key={lineId}
                           layout
                           initial={{ opacity: 0, y: 16 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -145,13 +148,14 @@ export function CartDrawer() {
                             </div>
                             <div className="mt-0.5 text-xs text-muted">
                               {formatPrice(product.price)} · {product.size}
+                              {variant && ` · ${variant.label}`}
                             </div>
                             <div className="mt-2.5 flex items-center gap-2">
                               <div className="inline-flex items-center rounded-full bg-cream p-0.5">
                                 <button
                                   type="button"
-                                  aria-label={`Giảm số lượng ${product.name}`}
-                                  onClick={() => updateQty(product.id, -1)}
+                                  aria-label={`Giảm số lượng ${itemName}`}
+                                  onClick={() => updateQty(lineId, -1)}
                                   className="flex h-6 w-6 items-center justify-center rounded-full text-sm font-semibold text-ink transition hover:bg-white"
                                 >
                                   −
@@ -161,8 +165,8 @@ export function CartDrawer() {
                                 </span>
                                 <button
                                   type="button"
-                                  aria-label={`Tăng số lượng ${product.name}`}
-                                  onClick={() => updateQty(product.id, 1)}
+                                  aria-label={`Tăng số lượng ${itemName}`}
+                                  onClick={() => updateQty(lineId, 1)}
                                   className="flex h-6 w-6 items-center justify-center rounded-full text-sm font-semibold text-ink transition hover:bg-white"
                                 >
                                   +
@@ -170,8 +174,8 @@ export function CartDrawer() {
                               </div>
                               <button
                                 type="button"
-                                aria-label={`Xóa ${product.name}`}
-                                onClick={() => remove(product.id)}
+                                aria-label={`Xóa ${itemName}`}
+                                onClick={() => remove(lineId)}
                                 className="ml-auto text-xs text-muted transition hover:text-ink"
                               >
                                 Xóa

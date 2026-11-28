@@ -7,7 +7,9 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { getProducts } from "../api/products";
-import { formatPrice } from "../products";
+import { getCartItemName } from "../cart";
+import { formatPrice, hasVariants } from "../products";
+import { FREE_SHIPPING_TEXT, FREE_SHIPPING_THRESHOLD } from "../shipping";
 import { CartProvider } from "./CartContext";
 import { Header } from "./Header";
 import { ProductDetails } from "./ProductDetails";
@@ -55,6 +57,48 @@ describe("product detail page", async () => {
     renderInfo();
     fireEvent.click(screen.getByRole("button", { name: "Mua ngay" }));
     expect(screen.getByRole("dialog", { name: "Giỏ hàng" })).toBeTruthy();
+  });
+
+  it("shows the nationwide free-shipping promise", () => {
+    const { container } = renderInfo();
+    expect(container.textContent).toContain(FREE_SHIPPING_TEXT);
+    expect(FREE_SHIPPING_TEXT).toContain("toàn quốc");
+    expect(FREE_SHIPPING_TEXT).toContain(formatPrice(FREE_SHIPPING_THRESHOLD));
+  });
+
+  it("has no variant picker for a product with one version", () => {
+    renderInfo();
+    expect(screen.queryByRole("group", { name: "Chọn loại" })).toBeNull();
+  });
+
+  it("adds the chosen variant as its own cart line", () => {
+    const withVariants = products.find(hasVariants)!;
+    const [first, second] = withVariants.variants;
+    render(
+      <CartProvider>
+        <Header />
+        <ProductInfo product={withVariants} />
+      </CartProvider>,
+    );
+    const picker = screen.getByRole("group", { name: "Chọn loại" });
+    const firstRadio = within(picker).getByRole("radio", {
+      name: first.label,
+    }) as HTMLInputElement;
+    expect(firstRadio.checked).toBe(true);
+
+    fireEvent.click(screen.getByRole("button", { name: "Mua ngay" }));
+    fireEvent.click(within(picker).getByRole("radio", { name: second.label }));
+    fireEvent.click(screen.getByRole("button", { name: "Mua ngay" }));
+
+    const dialog = screen.getByRole("dialog", { name: "Giỏ hàng" });
+    expect(within(dialog).getAllByRole("listitem")).toHaveLength(2);
+    expect(dialog.textContent).toContain(first.label);
+    expect(dialog.textContent).toContain(second.label);
+    expect(
+      within(dialog).getByRole("button", {
+        name: `Xóa ${getCartItemName(withVariants, second)}`,
+      }),
+    ).toBeTruthy();
   });
 
   it("leaves out detail sections that have no data", () => {

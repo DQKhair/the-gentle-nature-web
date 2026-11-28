@@ -1,4 +1,5 @@
 import { categories, type Category, type CategoryId } from "./categories";
+import type { VariantTone } from "./variantTones";
 
 export {
   categories,
@@ -10,6 +11,9 @@ export {
 export type Benefit = { title: string; text: string };
 
 export type ProductImage = { src: string; alt: string };
+
+/** A choice the buyer makes for the same product and price, for example a color or men/women. */
+export type ProductVariant = { id: string; label: string; tone?: VariantTone };
 
 export type Product = {
   id: string;
@@ -30,6 +34,8 @@ export type Product = {
   origin?: string;
   inStock: boolean;
   images: ProductImage[];
+  /** Empty when the product comes in one version only. */
+  variants: ProductVariant[];
 };
 
 export type CategoryFilter = CategoryId | "all";
@@ -45,6 +51,9 @@ export const getCategory = (id: CategoryId) =>
 export const filterProducts = (list: Product[], category: CategoryFilter) =>
   category === "all" ? list : list.filter((p) => p.category === category);
 
+/** Product photos carry small text, so they are served at a higher quality than other images. */
+export const PRODUCT_IMAGE_QUALITY = 90;
+
 /** The first image is the main product photo. */
 export const getPrimaryImage = (
   product: Pick<Product, "images">,
@@ -59,6 +68,9 @@ export const pickProductsBySlug = (list: Product[], slugs: readonly string[]) =>
 /** The product whose photo represents a category: the first one listed in the catalog. */
 export const getCategoryCover = (list: Product[], categoryId: CategoryId) =>
   list.find((product) => product.category === categoryId);
+
+export const hasVariants = (product: Pick<Product, "variants">) =>
+  product.variants.length > 0;
 
 export const productHref = (product: Pick<Product, "slug">) =>
   `/products/${product.slug}`;

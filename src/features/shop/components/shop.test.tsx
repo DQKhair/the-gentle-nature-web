@@ -14,7 +14,12 @@ import {
   reviews,
   skinCareComboSlugs,
 } from "../content";
-import { categories, filterProducts, formatPrice } from "../products";
+import {
+  categories,
+  filterProducts,
+  formatPrice,
+  hasVariants,
+} from "../products";
 import { CartProvider } from "./CartContext";
 import { Categories } from "./Categories";
 import { Footer } from "./Footer";
@@ -54,6 +59,43 @@ describe("ProductGrid", async () => {
     expect(screen.getAllByRole("article")).toHaveLength(
       filterProducts(products, target.id).length,
     );
+  });
+
+  it("asks for the variant in a popup before adding a product that has variants", async () => {
+    renderShop();
+    const product = products.find(hasVariants)!;
+    const [, second] = product.variants;
+    const card = screen
+      .getAllByRole("article")
+      .find((article) => within(article).queryByText(product.name))!;
+    fireEvent.click(within(card).getByRole("button", { name: "Thêm vào giỏ" }));
+
+    const dialog = screen.getByRole("dialog", { name: product.name });
+    expect(screen.getByTestId("cart-count").textContent).toBe("0");
+    fireEvent.click(within(dialog).getByRole("radio", { name: second.label }));
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Thêm vào giỏ" }),
+    );
+
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: product.name })).toBeNull(),
+    );
+    expect(screen.getByTestId("cart-count").textContent).toBe("1");
+    expect(screen.getByRole("status").textContent).toContain(second.label);
+  });
+
+  it("closes the variant popup without adding anything", async () => {
+    renderShop();
+    const product = products.find(hasVariants)!;
+    const card = screen
+      .getAllByRole("article")
+      .find((article) => within(article).queryByText(product.name))!;
+    fireEvent.click(within(card).getByRole("button", { name: "Thêm vào giỏ" }));
+    fireEvent.click(screen.getByRole("button", { name: "Hủy" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: product.name })).toBeNull(),
+    );
+    expect(screen.getByTestId("cart-count").textContent).toBe("0");
   });
 
   it("adds to cart, updates the count and shows a toast", () => {

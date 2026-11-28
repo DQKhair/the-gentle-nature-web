@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { categories, getCategoryCover, type Product } from "../products";
 import { tint } from "../theme";
 import { Bottle } from "./Bottle";
 import { ProductThumbnail } from "./ProductThumbnail";
 import { Reveal } from "./Reveal";
+import { SectionLink } from "./SectionLink";
 import { SectionHeading } from "./SectionHeading";
 import { TiltCard } from "./TiltCard";
 
@@ -16,7 +16,7 @@ export function Categories({ products }: { products: Product[] }) {
     <section id="categories" className="mx-auto max-w-6xl px-5 py-20">
       <SectionHeading
         title="Mua theo danh mục"
-        subtitle="Sáu nhóm sản phẩm cho tóc, da và cơ thể"
+        subtitle="Sản phẩm thiên nhiên cho tóc, da, cơ thể và việc nhà"
       />
       <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {categories.map((category, i) => {
@@ -28,7 +28,7 @@ export function Categories({ products }: { products: Product[] }) {
                   glowColor={tint(category.color)}
                   className="h-full overflow-hidden rounded-3xl shadow-xs transition-shadow duration-300 hover:shadow-xl"
                 >
-                  <Link
+                  <SectionLink
                     href="/#products"
                     className="group block h-full rounded-3xl p-3 text-center"
                     style={{ background: tint(category.color) }}
@@ -59,7 +59,7 @@ export function Categories({ products }: { products: Product[] }) {
                     <div className="mt-2 translate-y-1 text-[11px] font-semibold text-ink/70 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                       Khám phá →
                     </div>
-                  </Link>
+                  </SectionLink>
                 </TiltCard>
               </Reveal>
             </li>

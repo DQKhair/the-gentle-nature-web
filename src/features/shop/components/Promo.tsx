@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { COMBO_DISCOUNT_PERCENT, skinCareComboSlugs } from "../content";
 import { SPRING_SNAPPY } from "../motion";
+import { scrollToSectionOnClick } from "../scrollToSection";
 import { pickProductsBySlug, productHref, type Product } from "../products";
 import { buttonClass } from "./Button";
 import { ProductThumbnail } from "./ProductThumbnail";
@@ -56,6 +57,7 @@ export function Promo({ products }: { products: Product[] }) {
               </p>
               <MotionLink
                 href="/#products"
+                onClick={scrollToSectionOnClick}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.96 }}
                 transition={SPRING_SNAPPY}

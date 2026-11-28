@@ -4,7 +4,7 @@ import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import Image from "next/image";
 import { useState, type KeyboardEvent, type PointerEvent } from "react";
 import { EASE_OUT_EXPO } from "../motion";
-import type { Product } from "../products";
+import { PRODUCT_IMAGE_QUALITY, type Product } from "../products";
 import { ProductThumbnail } from "./ProductThumbnail";
 
 const SWIPE_DISTANCE_PX = 60;
@@ -102,6 +102,7 @@ export function ProductGallery({ product }: { product: Product }) {
               alt={image.alt}
               fill
               sizes={MAIN_SIZES}
+              quality={PRODUCT_IMAGE_QUALITY}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "auto"}
               draggable={false}

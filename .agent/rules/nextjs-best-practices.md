@@ -55,6 +55,8 @@ Before writing Next.js code, read the matching guide in `node_modules/next/dist/
 - Pre-render dynamic routes with `generateStaticParams` and set `dynamicParams = false` when unknown slugs must 404.
 - The `priority` prop of `next/image` is deprecated. For the LCP image use `loading="eager"` with `fetchPriority="high"`.
 - Turn a motion component into a Next link with `motion.create(Link)`. Internal navigation always uses `next/link`, also for hash links to another page (`/#products`).
+- Links to a section of the home page use `SectionLink` (or `onClick={scrollToSectionOnClick}` on a motion link). Next.js does not scroll when the URL already has the same hash, and the unused hash then stops the next page from scrolling to the top.
+- `globals.css` sets `scroll-behavior: smooth`, so `<html>` carries `data-scroll-behavior="smooth"`. Next.js 16 then turns smooth scrolling off during route changes, so a new page opens at the top.
 - Tailwind CSS 4 runs through PostCSS (`postcss.config.mjs` with `@tailwindcss/postcss`). Theme tokens are declared in `@theme` inside `globals.css`.
 
 ## SEO (required for every public page)
@@ -66,13 +68,17 @@ Before writing Next.js code, read the matching guide in `node_modules/next/dist/
 - Read the site URL from `siteConfig.url` (`src/lib/site.ts`, fed by `NEXT_PUBLIC_SITE_URL`). Never hard-code the domain elsewhere.
 
 ## Images
-- Product photos are stored in the repo under `public/images/products/<slug>/`, never hot-linked from another site. Normalize them to 1200x1200 WebP: photos use a cover crop, documents (certificates) use contain on white and go last in the list.
+- Product photos are stored in the repo under `public/images/products/<slug>/`, never hot-linked from another site.
+  - The shop's own marketing image is `main.png`: lossless PNG at its original square resolution (1254x1254), listed first.
+  - Supplier photos are `01.webp`, `02.webp`, ...: 1200x1200 WebP with a cover crop.
+  - Documents (certificates) are `certificate.webp`: contain on white, listed last.
 - List images in the `images` column of the product sheet, one path per line, optional alt after `|`. The first image is the main photo.
 - Use `next/image`, not `<img>`, for photos. Render product photos through `ProductThumbnail` (it falls back to the `Bottle` illustration when a product has no image). Inline SVG is fine for small decorative art.
 - Give every image `width` and `height`, or `fill` inside a sized, positioned parent (`relative aspect-square`), to prevent layout shift.
 - Mark only the one LCP image per page as high priority (see Next.js 16 specifics). Leave all other images lazy.
 - Set `sizes` to the real rendered width at each breakpoint, and keep it in a named constant next to the component (`CARD_IMAGE_SIZES`).
-- `next.config.ts` serves AVIF and WebP and caches `/images/*` for 30 days.
+- Product photos carry text, so they are requested with `quality={PRODUCT_IMAGE_QUALITY}` (90). `next.config.ts` allows `qualities: [75, 90]`, serves AVIF and WebP and caches `/images/*` for 30 days.
+- Logos with a non-white background are cut out against a locally estimated background (exact float averages, not an 8-bit blur), keeping only pixels darker than the background. Check the result on dark and light backgrounds before using it.
 
 ## Animation and performance
 - Animate only `transform` and `opacity`. Never animate layout properties. Heavy effects that caused lag (the 3D sprite-stack viewer) were removed; do not reintroduce per-frame work for decoration.

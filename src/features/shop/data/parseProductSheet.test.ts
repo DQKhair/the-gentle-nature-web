@@ -4,6 +4,7 @@ import {
   parseBenefits,
   parseImages,
   parseProductRows,
+  parseVariants,
   splitLines,
   type SheetRow,
 } from "./parseProductSheet";
@@ -57,6 +58,38 @@ describe("parseImages", () => {
     expect(() => parseProductRows(rows, categoryIds)).toThrow(
       /https:\/\/other\.site\/a\.jpg[\s\S]*secret[\s\S]*a\.gif/,
     );
+  });
+});
+
+describe("parseVariants", () => {
+  it("reads one variant per line as id | label", () => {
+    expect(parseVariants("blue | Xanh dương | blue\nmen|Nam")).toEqual([
+      { id: "blue", label: "Xanh dương", tone: "blue" },
+      { id: "men", label: "Nam" },
+    ]);
+    expect(parseVariants()).toEqual([]);
+  });
+
+  it("gives products without variants an empty list", () => {
+    const [product] = parseProductRows([row()], categoryIds);
+    expect(product.variants).toEqual([]);
+  });
+
+  it("rejects variants without a label, with a bad id or listed twice", () => {
+    const rows = [
+      row({
+        variants: "Xanh Dương\nblue | Xanh\nblue | Xanh 2\nred | Đỏ | red",
+      }),
+    ];
+    let message = "";
+    try {
+      parseProductRows(rows, categoryIds);
+    } catch (error) {
+      message = (error as Error).message;
+    }
+    expect(message).toContain('biến thể "Xanh Dương"');
+    expect(message).toContain('biến thể "blue" bị trùng');
+    expect(message).toContain('màu "red"');
   });
 });
 

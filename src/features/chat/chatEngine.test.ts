@@ -49,6 +49,12 @@ describe("chat answers", async () => {
     ["kem chong nang nao tot", "daily-sunscreen"],
     ["mẹ bầu dùng được không", "pregnancy-children"],
     ["làm sao để đặt hàng", "how-to-order"],
+    ["bio clear lau inox được không", "surface-cleaner-bio-clear"],
+    ["rửa chén có hại da tay không", "dish-soap-isure"],
+    ["iwash giặt đồ em bé được không", "laundry-iwash"],
+    ["bị hôi miệng dùng gì", "mouthwash-az-care"],
+    ["mỏi vai gáy quá", "massage-balm-papaky"],
+    ["có bọt vệ sinh cho nam không", "intimate-care-soothe"],
   ])("matches %s to %s", (message, topicId) => {
     expect(findBestTopic(message, topics)?.id).toBe(topicId);
   });

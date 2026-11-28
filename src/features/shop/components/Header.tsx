@@ -13,11 +13,11 @@ import Link from "next/link";
 import logoMark from "../assets/logo-mark.png";
 import { navLinks } from "../content";
 import { SPRING_SNAPPY } from "../motion";
-import { formatPrice } from "../products";
 import { CartDrawer } from "./CartDrawer";
-import { FREE_SHIPPING_THRESHOLD } from "../shipping";
+import { FREE_SHIPPING_TEXT } from "../shipping";
 import { useCart } from "./CartContext";
 import { ScrollProgress } from "./ScrollProgress";
+import { SectionLink } from "./SectionLink";
 
 export function Header() {
   const { count, isOpen, toast, openCart } = useCart();
@@ -32,9 +32,7 @@ export function Header() {
   return (
     <>
       <div className="bg-ink py-2 text-center text-xs tracking-wide text-white">
-        <span className="inline-block animate-pulse">
-          Miễn phí vận chuyển cho đơn từ {formatPrice(FREE_SHIPPING_THRESHOLD)}
-        </span>
+        <span className="inline-block animate-pulse">{FREE_SHIPPING_TEXT}</span>
       </div>
       <header
         className={`sticky top-0 z-40 border-b border-black/5 backdrop-blur-md transition-[background-color,box-shadow] duration-300 ${
@@ -59,10 +57,10 @@ export function Header() {
               className="h-10 w-10 md:h-11 md:w-11"
             />
             <span className="leading-tight">
-              <span className="block text-lg font-bold text-brand md:text-xl">
-                Tiệm Mộc <span className="text-brand-brown">Lành</span>
+              <span className="block text-lg font-bold text-brand-blue md:text-xl">
+                Tiệm Mộc <span className="text-leaf">Lành</span>
               </span>
-              <span className="hidden text-[10px] tracking-[0.2em] text-brand-brown uppercase sm:block">
+              <span className="hidden text-[10px] tracking-[0.2em] text-brand-blue/70 uppercase sm:block">
                 {siteConfig.name}
               </span>
             </span>
@@ -73,7 +71,7 @@ export function Header() {
             className="hidden items-center gap-2 text-sm text-muted md:flex"
           >
             {navLinks.map(({ label, href }) => (
-              <Link
+              <SectionLink
                 key={href}
                 href={href}
                 onMouseEnter={() => setHoveredHref(href)}
@@ -90,7 +88,7 @@ export function Header() {
                   />
                 )}
                 <span className="relative z-10">{label}</span>
-              </Link>
+              </SectionLink>
             ))}
           </nav>
           <motion.button

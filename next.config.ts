@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // 90 keeps the text on product photos sharp; 75 is the default for everything else
+    qualities: [75, 90],
     minimumCacheTTL: ONE_MONTH,
   },
   async headers() {

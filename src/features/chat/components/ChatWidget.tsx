@@ -124,7 +124,7 @@ export function ChatWidget({ suggestions }: { suggestions: ChatSuggestion[] }) {
                     Hỏi {ASSISTANT_NAME} nhé!
                   </span>
                   <span className="text-muted">
-                    Tư vấn sản phẩm cho tóc và da
+                    Tư vấn sản phẩm cho bạn và gia đình
                   </span>
                 </motion.span>
               )}
