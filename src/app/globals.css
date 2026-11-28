@@ -16,6 +16,8 @@
   --color-sun: #f2a65a;
   --color-leaf: #4b7a55;
   --color-gold: #d98b2b;
+  --color-brand: #354f35;
+  --color-brand-brown: #6d5135;
 }
 
 html {
@@ -30,17 +32,6 @@ body {
 
 .font-display {
   font-family: var(--font-display), serif;
-}
-
-/* scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal-in {
-  opacity: 1;
-  transform: none;
 }
 
 /* floating products */
@@ -63,17 +54,11 @@ body {
   filter: blur(8px);
 }
 
-/* hero text entrance */
-@keyframes slide-text {
-  from { opacity: 0; transform: translateX(-40px); }
-  to { opacity: 1; transform: none; }
+/* hero autoplay bar */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
-.slide-text > * {
-  animation: slide-text 0.8s both cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.slide-text > *:nth-child(2) { animation-delay: 0.1s; }
-.slide-text > *:nth-child(3) { animation-delay: 0.2s; }
-.slide-text > *:nth-child(4) { animation-delay: 0.3s; }
 
 /* marquee */
 @keyframes marquee {
@@ -82,14 +67,9 @@ body {
 .marquee {
   animation: marquee 28s linear infinite;
 }
-
-/* product card entrance */
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(24px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-.card-in {
-  animation: card-in 0.5s both ease-out;
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 /* button shine */
@@ -107,23 +87,6 @@ body {
 .shine:hover::after {
   transform: translateX(120%);
   transition: transform 0.8s ease;
-}
-
-/* cart badge + toast */
-@keyframes pop {
-  0% { transform: scale(0.5); }
-  60% { transform: scale(1.4); }
-  100% { transform: scale(1); }
-}
-.pop {
-  animation: pop 0.35s ease-out;
-}
-@keyframes toast {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: none; }
-}
-.toast {
-  animation: toast 0.3s ease-out;
 }
 
 /* nav underline */
@@ -152,6 +115,4 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal { opacity: 1; transform: none; }
 }
-

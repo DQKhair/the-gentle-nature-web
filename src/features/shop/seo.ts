@@ -28,7 +28,13 @@ export function buildStoreJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+      {
+        "@type": "Organization",
+        name: siteConfig.name,
+        alternateName: siteConfig.localName,
+        url: siteConfig.url,
+        logo: `${siteConfig.url}/icon.png`,
+      },
       {
         "@type": "WebSite",
         name: siteConfig.name,

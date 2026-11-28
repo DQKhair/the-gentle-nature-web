@@ -1,39 +1,44 @@
+import Image from "next/image";
 import { siteConfig } from "@/lib/site";
+import logoFull from "../assets/logo-full.png";
 import { categories } from "../products";
+import { NewsletterForm } from "./NewsletterForm";
+import { Reveal } from "./Reveal";
 
 export function Footer() {
   return (
-    <footer className="bg-ink py-14 text-white/80">
+    <footer className="border-t border-black/5 bg-cream py-14 text-muted">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-3">
-        <div>
-          <div className="font-display text-xl text-white">{siteConfig.name}</div>
+        <Reveal delay={0}>
+          <Image
+            src={logoFull}
+            alt={`Logo ${siteConfig.localName} - ${siteConfig.name}`}
+            width={192}
+            className="h-auto w-40 md:w-48"
+          />
           <p className="mt-3 text-sm">Chăm sóc tóc và da dịu nhẹ từ thành phần thiên nhiên.</p>
-        </div>
-        <div className="text-sm">
-          <div className="font-semibold text-white">Sản phẩm</div>
+        </Reveal>
+        <Reveal delay={80} className="text-sm">
+          <div className="font-semibold text-ink">Sản phẩm</div>
           <ul className="mt-3 space-y-2">
             {categories.map((category) => (
-              <li key={category.id}>{category.name}</li>
+              <li key={category.id}>
+                <a
+                  href="#san-pham"
+                  className="link-underline inline-block transition-transform duration-200 hover:translate-x-1 hover:text-ink"
+                >
+                  {category.name}
+                </a>
+              </li>
             ))}
           </ul>
-        </div>
-        <form className="text-sm" action="#">
-          <label htmlFor="email" className="font-semibold text-white">
-            Nhận ưu đãi qua email
-          </label>
-          <div className="mt-3 flex gap-2">
-            <input
-              id="email"
-              type="email"
-              placeholder="Email của bạn"
-              className="w-full rounded-full bg-white/10 px-4 py-2.5 text-white outline-none placeholder:text-white/50 focus:bg-white/20"
-            />
-            <button className="rounded-full bg-sun px-5 font-semibold text-ink">Gửi</button>
-          </div>
-        </form>
+        </Reveal>
+        <Reveal delay={160}>
+          <NewsletterForm />
+        </Reveal>
       </div>
-      <div className="mt-10 text-center text-xs text-white/50">
-        © 2026 {siteConfig.name}. Trang demo.
+      <div className="mt-10 text-center text-xs text-muted/70">
+        © 2026 {siteConfig.localName} - {siteConfig.name}. Trang demo.
       </div>
     </footer>
   );

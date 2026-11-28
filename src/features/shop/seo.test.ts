@@ -10,6 +10,12 @@ describe("structured data", () => {
     expect(graph.map((n) => n["@type"])).toEqual(["Organization", "WebSite", "ItemList"]);
   });
 
+  it("gives the organization an absolute logo url", () => {
+    const org = graph.find((node) => node["@type"] === "Organization") as { logo: string };
+    expect(org.logo.startsWith("http")).toBe(true);
+    expect(org.logo.endsWith("/icon.png")).toBe(true);
+  });
+
   it("lists every product with a price in VND", () => {
     const items = (list as { itemListElement: { item: { offers: { priceCurrency: string } } }[] })
       .itemListElement;
