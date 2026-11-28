@@ -4,11 +4,26 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { reviews } from "../content";
 import { useAutoplay } from "../hooks/useAutoplay";
-import { SPRING_SOFT } from "../motion";
+import { SPRING_SNAPPY, SPRING_SOFT } from "../motion";
 import { Dots } from "./Dots";
+import { FacebookLink } from "./FacebookLink";
 import { SectionHeading } from "./SectionHeading";
 
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 5000;
+/** How many cards of the deck are visible: the active one plus the ones peeking behind it. */
+const VISIBLE_CARDS = 3;
+const AVATAR_COLORS = ["#7fb77e", "#f2a65a", "#6cc4c4", "#e58fa8", "#9a8cd8"];
+
+const initialsOf = (name: string) =>
+  name
+    .split(" ")
+    .map((word) => word[0])
+    .slice(-2)
+    .join("")
+    .toUpperCase();
+
+const arrowClass =
+  "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-lg text-ink shadow-sm transition hover:bg-ink hover:text-white";
 
 export function Testimonials() {
   const [paused, setPaused] = useState(false);
@@ -16,48 +31,92 @@ export function Testimonials() {
 
   return (
     <section
-      id="danh-gia"
-      className="bg-cream py-20"
+      id="reviews"
+      className="relative overflow-hidden bg-gradient-to-br from-[#e4f1df] via-cream to-[#fdf0dc] py-20 md:py-24"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-3xl px-5">
-        <SectionHeading title="Khách hàng nói gì" />
-        <div className="relative mt-10 h-60 md:h-52">
+      <div aria-hidden="true" className="blob top-[-10%] right-[-6%] h-80 w-80 bg-white/60" />
+      <div aria-hidden="true" className="blob bottom-[-15%] left-[-8%] h-72 w-72 bg-leaf/10 [animation-delay:-5s]" />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1fr_1.15fr]">
+        <div>
+          <span className="text-xs font-semibold tracking-widest text-leaf uppercase">Đánh giá</span>
+          <div className="mt-2">
+            <SectionHeading
+              align="left"
+              title="Khách hàng nói gì"
+              subtitle="Cảm nhận của khách hàng sau khi dùng sản phẩm của Tiệm Mộc Lành."
+            />
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button type="button" aria-label="Đánh giá trước" onClick={() => go(index - 1)} className={arrowClass}>
+              ‹
+            </button>
+            <button type="button" aria-label="Đánh giá sau" onClick={() => go(index + 1)} className={arrowClass}>
+              ›
+            </button>
+            <Dots count={reviews.length} active={index} label="Đánh giá" onSelect={go} className="ml-2" />
+          </div>
+          <FacebookLink variant="pill" className="mt-8 bg-[#1877f2] text-white shadow-md hover:shadow-lg" />
+        </div>
+
+        <div className="relative mx-auto h-[320px] w-full max-w-xl sm:h-[290px]">
           {reviews.map((review, i) => {
-            const isActive = i === index;
+            const offset = (i - index + reviews.length) % reviews.length;
+            const isActive = offset === 0;
+            const isVisible = offset < VISIBLE_CARDS;
             return (
               <motion.figure
                 key={review.name}
                 aria-hidden={!isActive}
                 initial={false}
-                animate={
-                  isActive
-                    ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
-                    : { opacity: 0, y: 24, scale: 0.94, rotate: i < index ? -1.5 : 1.5 }
-                }
+                animate={{
+                  opacity: isVisible ? 1 - offset * 0.3 : 0,
+                  y: offset * 16,
+                  scale: 1 - offset * 0.05,
+                  rotate: isActive ? 0 : offset % 2 === 1 ? 2.5 : -2.5,
+                }}
                 transition={SPRING_SOFT}
-                style={{ pointerEvents: isActive ? "auto" : "none" }}
-                className="absolute inset-0 flex flex-col justify-center rounded-3xl bg-white p-8 text-center shadow-lg"
+                style={{ zIndex: reviews.length - offset, pointerEvents: isActive ? "auto" : "none" }}
+                className="absolute inset-x-0 top-0 flex h-[280px] flex-col rounded-3xl bg-white p-7 shadow-xl sm:h-[250px] md:p-8"
               >
                 <span
                   aria-hidden="true"
-                  className="font-display pointer-events-none absolute top-4 left-6 text-5xl leading-none text-leaf/15 select-none"
+                  className="font-display pointer-events-none absolute top-3 right-6 text-7xl leading-none text-leaf/15 select-none"
                 >
                   “
                 </span>
                 <div aria-label="5 trên 5 sao" className="text-gold">
                   ★★★★★
                 </div>
-                <blockquote className="mt-3 text-ink">“{review.text}”</blockquote>
-                <figcaption className="mt-4 text-sm text-muted">
-                  {review.name} · {review.tag}
+                <blockquote className="mt-3 flex-1 text-base leading-relaxed text-ink md:text-lg">
+                  “{review.text}”
+                </blockquote>
+                <figcaption className="mt-4 flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    style={{ backgroundColor: AVATAR_COLORS[i % AVATAR_COLORS.length] }}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+                  >
+                    {initialsOf(review.name)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-ink">{review.name}</span>
+                    <span className="block text-sm text-muted">Đã dùng {review.tag.toLowerCase()}</span>
+                  </span>
+                  <motion.span
+                    animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: 8 }}
+                    transition={SPRING_SNAPPY}
+                    className="ml-auto hidden rounded-full bg-cream px-3 py-1 text-xs font-semibold text-brand sm:inline-block"
+                  >
+                    {review.tag}
+                  </motion.span>
                 </figcaption>
               </motion.figure>
             );
           })}
         </div>
-        <Dots count={reviews.length} active={index} label="Đánh giá" onSelect={go} className="mt-6" />
       </div>
     </section>
   );

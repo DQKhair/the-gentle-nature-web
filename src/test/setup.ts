@@ -17,7 +17,10 @@ vi.mock("next/image", () => ({
 class VisibleObserver {
   constructor(private callback: IntersectionObserverCallback) {}
   observe(target: Element) {
-    this.callback([{ isIntersecting: true, target } as IntersectionObserverEntry], this as never);
+    this.callback(
+      [{ isIntersecting: true, target } as IntersectionObserverEntry],
+      this as never,
+    );
   }
   disconnect() {}
   unobserve() {}
@@ -26,4 +29,8 @@ class VisibleObserver {
   }
 }
 
-globalThis.IntersectionObserver = VisibleObserver as unknown as typeof IntersectionObserver;
+globalThis.IntersectionObserver =
+  VisibleObserver as unknown as typeof IntersectionObserver;
+
+// jsdom does not implement element scrolling.
+if (!Element.prototype.scrollTo) Element.prototype.scrollTo = () => {};

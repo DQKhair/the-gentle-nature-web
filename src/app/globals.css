@@ -36,8 +36,13 @@ body {
 
 /* floating products */
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-16px) rotate(2deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
 }
 .float {
   animation: float 5s ease-in-out infinite;
@@ -45,8 +50,15 @@ body {
 
 /* background blobs */
 @keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); border-radius: 60% 40% 55% 45%; }
-  50% { transform: translate(20px, -20px) scale(1.08); border-radius: 45% 55% 40% 60%; }
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    border-radius: 60% 40% 55% 45%;
+  }
+  50% {
+    transform: translate(20px, -20px) scale(1.08);
+    border-radius: 45% 55% 40% 60%;
+  }
 }
 .blob {
   position: absolute;
@@ -56,20 +68,38 @@ body {
 
 /* hero autoplay bar */
 @keyframes hero-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* marquee */
 @keyframes marquee {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 .marquee {
   animation: marquee 28s linear infinite;
 }
 .marquee-mask {
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
 }
 
 /* button shine */
@@ -81,7 +111,12 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 70%
+  );
   transform: translateX(-120%);
 }
 .shine:hover::after {
@@ -109,8 +144,40 @@ body {
   transform: scaleX(1);
 }
 
+/* chat assistant robot */
+@keyframes robot-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.1);
+  }
+}
+.robot-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robot-blink 4s ease-in-out infinite;
+}
+@keyframes robot-sway {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+.robot-sway {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: robot-sway 2.4s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

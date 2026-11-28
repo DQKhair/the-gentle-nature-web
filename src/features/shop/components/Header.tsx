@@ -1,15 +1,22 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "motion/react";
 import { useState } from "react";
 import { siteConfig } from "@/lib/site";
 import Image from "next/image";
+import Link from "next/link";
 import logoMark from "../assets/logo-mark.png";
 import { navLinks } from "../content";
 import { SPRING_SNAPPY } from "../motion";
 import { formatPrice } from "../products";
 import { CartDrawer } from "./CartDrawer";
-import { FREE_SHIPPING_THRESHOLD, useCart } from "./CartContext";
+import { FREE_SHIPPING_THRESHOLD } from "../shipping";
+import { useCart } from "./CartContext";
 import { ScrollProgress } from "./ScrollProgress";
 
 export function Header() {
@@ -39,8 +46,18 @@ export function Header() {
             scrolled ? "py-3" : "py-4"
           }`}
         >
-          <a href="#" aria-label={`${siteConfig.localName} - trang chủ`} className="flex items-center gap-3">
-            <Image src={logoMark} alt="" width={44} height={44} className="h-10 w-10 md:h-11 md:w-11" />
+          <Link
+            href="/"
+            aria-label={`${siteConfig.localName} - trang chủ`}
+            className="flex items-center gap-3"
+          >
+            <Image
+              src={logoMark}
+              alt=""
+              width={44}
+              height={44}
+              className="h-10 w-10 md:h-11 md:w-11"
+            />
             <span className="leading-tight">
               <span className="block text-lg font-bold text-brand md:text-xl">
                 Tiệm Mộc <span className="text-brand-brown">Lành</span>
@@ -49,14 +66,14 @@ export function Header() {
                 {siteConfig.name}
               </span>
             </span>
-          </a>
+          </Link>
           <nav
             aria-label="Menu chính"
             onMouseLeave={() => setHoveredHref(null)}
             className="hidden items-center gap-2 text-sm text-muted md:flex"
           >
             {navLinks.map(({ label, href }) => (
-              <a
+              <Link
                 key={href}
                 href={href}
                 onMouseEnter={() => setHoveredHref(href)}
@@ -73,7 +90,7 @@ export function Header() {
                   />
                 )}
                 <span className="relative z-10">{label}</span>
-              </a>
+              </Link>
             ))}
           </nav>
           <motion.button
@@ -109,7 +126,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={SPRING_SNAPPY}
-            className="fixed right-5 bottom-5 z-50 flex max-w-xs items-center gap-2.5 rounded-2xl bg-ink px-5 py-3 text-sm text-white shadow-2xl"
+            className="fixed right-5 bottom-24 z-50 flex max-w-xs items-center gap-2.5 rounded-2xl bg-ink px-5 py-3 text-sm text-white shadow-2xl"
           >
             <span
               aria-hidden="true"

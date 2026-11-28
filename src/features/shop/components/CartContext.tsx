@@ -1,11 +1,16 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import type { Product } from "../products";
 
 const TOAST_MS = 2200;
-
-export const FREE_SHIPPING_THRESHOLD = 299000;
 
 export type CartItem = {
   product: Product;
@@ -18,7 +23,7 @@ type CartValue = {
   subtotal: number;
   isOpen: boolean;
   toast: string | null;
-  add: (product: Product) => void;
+  add: (product: Product, quantity?: number) => void;
   updateQty: (productId: string, delta: number) => void;
   remove: (productId: string) => void;
   openCart: () => void;
@@ -35,15 +40,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const add = (product: Product) => {
+  const add = (product: Product, quantity = 1) => {
     setItems((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
       if (existing) {
         return prev.map((item) =>
-          item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+          item.product.id === product.id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item,
         );
       }
-      return [...prev, { product, quantity: 1 }];
+      return [...prev, { product, quantity }];
     });
     setToast(product.name);
     window.clearTimeout(timer.current);
@@ -68,7 +75,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const closeCart = () => setIsOpen(false);
 
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const subtotal = items.reduce(
+    (sum, item) => sum + item.product.price * item.quantity,
+    0,
+  );
 
   return (
     <CartContext

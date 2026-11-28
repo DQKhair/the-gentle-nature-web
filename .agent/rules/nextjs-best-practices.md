@@ -4,60 +4,100 @@ trigger: always_on
 
 # Next.js + React best practices (e-commerce)
 
-Adapted from the `vite-react-best-practices` skill. Only rules that still apply to Next.js (App Router) are kept.
+Adapted from the `vite-react-best-practices` skill and updated with the decisions made in this project. See `structure.md` for where code lives and `product.md` for content rules.
 
-Before writing Next.js code, read the matching guide in `node_modules/next/dist/docs/`. This Next.js version differs from older versions.
+Before writing Next.js code, read the matching guide in `node_modules/next/dist/docs/`. This is Next.js 16 and its APIs differ from older versions (see "Next.js 16 specifics").
 
 ## Code quality
 - Follow standard patterns. Write clear, maintainable code that a new teammate can follow.
-- DRY: if the same logic or markup appears twice, extract it into a shared component, hook, helper or constant. Repeated colors, class strings and copy belong in one place (theme tokens in `globals.css`, shared helpers, `content.ts`).
-- Keep data (products, slides, reviews, nav links) out of components. Components render data and do not own it.
+- DRY: if the same logic or markup appears twice, extract it into a shared component, hook, helper or constant. Repeated colors, class strings, numbers and copy belong in one place (theme tokens in `globals.css`, `content.ts`, `shipping.ts`, `siteConfig`).
+- A business number lives in exactly one constant (`FREE_SHIPPING_THRESHOLD`, `COMBO_DISCOUNT_PERCENT`). Text that mentions it reads the constant; spreadsheet text uses a `{{placeholder}}` filled in code.
+- Keep data (products, slides, reviews, chat answers, nav links) out of components. Components render data and do not own it.
 - One component, hook or helper per file. Name by what it does. Keep functions short with one job.
-- Do not use regular expressions when a simple approach gives the same result (`includes`, `startsWith`, `split`, `replaceAll`, `Intl`, `URL`). Use a regex only when the logic cannot be written clearly without one, and explain why in a comment.
-- No dead code, no commented-out code, no `any`. Use explicit types at module boundaries.
+- Do not use regular expressions when a simple approach gives the same result (`includes`, `startsWith`, `split`, `replaceAll`, `indexOf`, `Intl`, `URL`, `String.normalize`). Use a regex only when the logic cannot be written clearly without one, and explain why in a comment.
+- No dead code, no commented-out code, no unused assets, no `any`. Use explicit types at module boundaries.
 
-## Structure (colocation)
-- Group code by feature, not by file type. Avoid one large `components/` or `hooks/` folder.
-- Keep `src/app/**/page.tsx` and `layout.tsx` thin. They map a URL to a feature and hold no business logic.
-- Put feature code in `src/features/<feature>/` (components, hooks, data, types). Put shared helpers in `src/lib/`.
+## Naming
+- All code identifiers are in English: variables, constants, functions, methods, hooks, components, types, interfaces, enums, props, CSS classes, test names, file names, folder names, route segments, API paths, HTML ids, JSON keys, spreadsheet sheet names and column headers. No Vietnamese or other languages, with or without diacritics (no `sanPham`, `gioHang`, `huong-dan`, `/san-pham`).
+- Vietnamese belongs only in user-facing content: UI text, metadata, product and chat data, error messages shown to users and product slugs inside the data. Keep that copy in data or content files, not in identifiers.
+- Names must say what the thing is or does. Avoid vague names (`data`, `info`, `temp`, `handle`, `doStuff`, `utils2`) and unclear abbreviations (`prd`, `qty2`, `cfg`). Common short forms are fine (`id`, `url`, `api`, `i` for a loop index).
+- Casing:
+  - `PascalCase` for React components, their files (`ProductCard.tsx`), types and interfaces.
+  - `camelCase` for variables, functions, methods, hooks (`useAutoplay`) and non-component files (`parseProductSheet.ts`).
+  - `UPPER_SNAKE_CASE` for module-level constants that are fixed values (`MAX_QUANTITY`).
+  - `kebab-case` for folders, route segments, URL paths, CSS custom properties, HTML ids and chat topic ids.
+  - Next.js reserved files keep their required names (`page.tsx`, `layout.tsx`, `route.ts`, `not-found.tsx`).
+- Functions and methods start with a verb (`getProducts`, `formatPrice`, `parseBenefits`, `openCart`). Booleans read as a yes/no question (`isOpen`, `hasDiscount`, `canSubmit`, `inStock`). Event handler props use `onX`, and the functions passed to them use `handleX`.
+- Collections are plural (`products`, `categoryIds`), single items are singular (`product`). Units go in the name when a value has one (`AUTOPLAY_MS`, `SWIPE_DISTANCE_PX`).
+- Use one name per concept everywhere: the same word in the type, the variable, the file and the API (for example `product`, not `item` in one place and `goods` in another).
+- Test files sit next to the code and are named after it (`products.test.ts`).
+- Comments and commit messages are in English.
+
+## Data and API layer
+- `data/products.xlsx` is the temporary database. Sheet `products` holds the catalog, sheet `chat` holds the chat answers, sheet `guide` explains the columns.
+- `npm run data:build` validates the workbook and writes `src/data/products.json` and `src/data/chat.json`. Never edit those JSON files by hand.
+- Pages, route handlers and components read data only through the feature API modules (`getProducts`, `getProductBySlug` in `features/shop/api/products.ts`, `getChatSuggestions`, `answerChat` in `features/chat/api/chatData.ts`). Never import `src/data/*.json` anywhere else. When the NestJS backend exists, only these modules change.
+- These functions are async on purpose so the switch to `fetch` keeps every caller unchanged.
+- Route handlers in `src/app/api/` mirror the future backend endpoints: `GET /api/products`, `GET /api/products/[slug]`, `POST /api/chat`. Validate every request body, return `400` for bad input and `404` for unknown ids, and wrap payloads in a named key (`{ products }`, `{ product }`, `{ reply }`).
+- Server Components do not call the app's own route handlers. They call the API module directly. Route handlers exist for the browser and for the future backend contract.
+- Sheet parsers (`parseProductSheet.ts`, `parseChatSheet.ts`) are loaded by Node in `scripts/excel-to-json.mts`. In those files and anything they import at runtime, use relative imports with the `.ts` extension and no `@/` alias. Type-only imports are fine.
+- Parsers report every problem in one error with the row number, and never write a half-valid JSON file.
 
 ## Server and client components
 - Components are Server Components by default. Add `"use client"` only for state, effects, event handlers or browser APIs, and keep it as low in the tree as possible.
-- Fetch data in Server Components where possible. Run independent fetches in parallel (`Promise.all`) to avoid waterfalls.
+- Fetch data in Server Components (pages and layouts) and pass it down as props. Run independent fetches in parallel (`Promise.all`).
+- Do not export constants or helpers that server code needs from a `"use client"` file. Server imports of a client module receive a client reference, not the value. Put shared values in a plain module (for example `features/shop/shipping.ts`).
 - Do not call `new Date()` or `Math.random()` in Server Components. Next.js blocks this during prerender.
 - Use TanStack Query only for client-side server state (polling, mutations, infinite lists). Declare queries once with `queryOptions`, and set `staleTime` deliberately.
 
+## Next.js 16 specifics
+- `params` and `searchParams` are Promises: `const { slug } = await params`. Type pages with `PageProps<"/products/[slug]">`, layouts with `LayoutProps<"/">` and route handlers with `RouteContext<"/api/products/[slug]">`.
+- Pre-render dynamic routes with `generateStaticParams` and set `dynamicParams = false` when unknown slugs must 404.
+- The `priority` prop of `next/image` is deprecated. For the LCP image use `loading="eager"` with `fetchPriority="high"`.
+- Turn a motion component into a Next link with `motion.create(Link)`. Internal navigation always uses `next/link`, also for hash links to another page (`/#products`).
+- Tailwind CSS 4 runs through PostCSS (`postcss.config.mjs` with `@tailwindcss/postcss`). Theme tokens are declared in `@theme` inside `globals.css`.
+
 ## SEO (required for every public page)
-- Set `metadataBase` once in the root layout. Export `metadata` or `generateMetadata` from each page with a unique title, description, canonical URL (`alternates.canonical`) and Open Graph and Twitter data.
-- Provide `app/robots.ts`, `app/sitemap.ts` and an Open Graph image (`opengraph-image`).
-- Add JSON-LD structured data (`Organization`, `Product`, `ItemList`, `BreadcrumbList`). Escape `<` when serializing JSON into a script tag.
+- Set `metadataBase` once in the root layout. Export `metadata` or `generateMetadata` from each page with a unique title, description, canonical URL (`alternates.canonical`) and Open Graph and Twitter data, including the main product image on product pages.
+- Keep `app/robots.ts`, `app/sitemap.ts` (home and every product) and the Open Graph image up to date.
+- Add JSON-LD with the shared `JsonLd` component: `Organization` (with `logo` and `sameAs` for the fanpage), `WebSite`, `ItemList` on the home page, `Product` and `BreadcrumbList` on product pages. Never add `aggregateRating` without real reviews. Escape `<` when serializing.
 - Use one `<h1>` per page and a correct heading order. Use semantic landmarks (`header`, `nav`, `main`, `footer`, `section`).
-- Use real `<a href>` links for navigation. Every image needs meaningful `alt` text, or `alt=""` / `aria-hidden` when decorative.
-- Read the site URL from one source (`src/lib/site.ts`, fed by `NEXT_PUBLIC_SITE_URL`). Never hard-code the domain elsewhere.
+- Use real links for navigation. Every image needs meaningful `alt` text, or `alt=""` / `aria-hidden` when decorative.
+- Read the site URL from `siteConfig.url` (`src/lib/site.ts`, fed by `NEXT_PUBLIC_SITE_URL`). Never hard-code the domain elsewhere.
 
 ## Images
-- Use `next/image`, not `<img>`, for photos. Inline SVG is fine for small decorative art.
-- Give every image `width` and `height` (or `fill` with a sized parent) to prevent layout shift (CLS).
-- Add `priority` to the one hero/LCP image only. Leave all other images lazy.
-- Set `sizes` to the real rendered width. A wrong `sizes` makes the browser download the largest candidate.
-- Allow remote image hosts explicitly in `next.config.ts` (`images.remotePatterns`). Keep `images.formats` as AVIF and WebP.
+- Product photos are stored in the repo under `public/images/products/<slug>/`, never hot-linked from another site. Normalize them to 1200x1200 WebP: photos use a cover crop, documents (certificates) use contain on white and go last in the list.
+- List images in the `images` column of the product sheet, one path per line, optional alt after `|`. The first image is the main photo.
+- Use `next/image`, not `<img>`, for photos. Render product photos through `ProductThumbnail` (it falls back to the `Bottle` illustration when a product has no image). Inline SVG is fine for small decorative art.
+- Give every image `width` and `height`, or `fill` inside a sized, positioned parent (`relative aspect-square`), to prevent layout shift.
+- Mark only the one LCP image per page as high priority (see Next.js 16 specifics). Leave all other images lazy.
+- Set `sizes` to the real rendered width at each breakpoint, and keep it in a named constant next to the component (`CARD_IMAGE_SIZES`).
+- `next.config.ts` serves AVIF and WebP and caches `/images/*` for 30 days.
 
-## Caching and performance
-- Prefer static rendering. Only make a route dynamic when it truly needs request-time data.
-- Set `Cache-Control` headers in `next.config.ts` for files served from `public/`. Hashed files under `/_next/static` are already immutable.
-- Load fonts with `next/font` (self-hosted, no layout shift). Keep client JavaScript small.
-- Respect `prefers-reduced-motion` for every animation.
+## Animation and performance
+- Animate only `transform` and `opacity`. Never animate layout properties. Heavy effects that caused lag (the 3D sprite-stack viewer) were removed; do not reintroduce per-frame work for decoration.
+- Share motion presets from `features/shop/motion.ts` (`SPRING_SNAPPY`, `EASE_OUT_EXPO`, `VIEWPORT_ONCE`) and the `Reveal` wrapper instead of redefining transitions.
+- Pause autoplay and decorative loops when they are not visible or when the user hovers. Respect `prefers-reduced-motion` (the `MotionProvider` and the rule in `globals.css`).
+- Prefer static rendering. Only make a route dynamic when it truly needs request-time data (today only `POST /api/chat`).
+- Load fonts with `next/font`. Keep client JavaScript small.
+
+## Responsive
+- Build mobile first and check phones (360 px), tablets (768 px) and desktop (1280 px). No horizontal scroll.
+- Inputs use 16 px text on phones so iOS does not zoom. Touch targets are at least 44 px.
+- Fixed elements must not cover each other: the chat launcher moves up on product pages because of the mobile sticky add-to-cart bar, and the cart toast sits above the launcher. Respect `env(safe-area-inset-bottom)` on bottom bars.
 
 ## Memoization
 - Do not add `useMemo`/`useCallback`/`memo` by default.
 - Add them only for profiled hot paths, or when a value feeds an effect dependency array and must stay stable.
-- If React Compiler is enabled (`reactCompiler: true` plus `babel-plugin-react-compiler`), it handles most memoization. Leave existing memoization in place unless tested. `"use no memo"` opts a component out.
 
 ## Environment variables
-- Variables are server-only by default. Only `NEXT_PUBLIC_*` values are inlined into the browser bundle, so never put secrets there.
-- Keep secrets in `.env.local` (git-ignored). Commit a `.env.example` with names only.
+- Variables are server-only by default. Only `NEXT_PUBLIC_*` values are inlined into the browser bundle at build time, so never put secrets there, and rebuild or restart `next dev` after changing them.
+- Current variables: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FACEBOOK_URL` (must start with `https://`, links hide when empty), `API_URL` (future NestJS backend).
+- Keep real values in `.env.local` (git-ignored). Keep `.env.example` committed with placeholders.
 
 ## Testing and validation (required before reporting work as done)
-- Write tests with Vitest and Testing Library for new logic and interactive components (data integrity, helpers, hooks, filters, sliders, SEO output).
-- Run all of these and fix every failure before saying the work is finished: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`.
-- Report which checks ran and their results. Do not claim success for a check that was not run.
+- Write tests with Vitest and Testing Library for new logic and interactive components: data integrity (including that every image file exists), parsers, helpers, hooks, API route handlers, chat matching, sliders, galleries and SEO output.
+- Browser APIs missing in jsdom (`IntersectionObserver`, `Element.scrollTo`) and `next/image` are stubbed in `src/test/setup.ts`. Add new stubs there, not in production code.
+- Run all of these and fix every failure before saying the work is finished: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`. Run `npm run data:build` after changing the workbook.
+- For SEO, links and API behaviour, also check the built site with `next start` and real HTTP requests.
+- Report which checks ran and their results, and what was not checked (for example visual review in a browser). Do not claim success for a check that was not run.

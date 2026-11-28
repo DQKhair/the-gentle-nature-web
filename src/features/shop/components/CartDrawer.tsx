@@ -1,17 +1,20 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useEffect } from "react";
 import { EASE_OUT_EXPO, SPRING_SNAPPY, SPRING_SOFT } from "../motion";
-import { formatPrice, getCategory } from "../products";
-import { tint } from "../theme";
+import { formatPrice } from "../products";
 import { Bottle } from "./Bottle";
+import { ProductThumbnail } from "./ProductThumbnail";
 import { buttonClass } from "./Button";
-import { FREE_SHIPPING_THRESHOLD, useCart } from "./CartContext";
+import { FREE_SHIPPING_THRESHOLD } from "../shipping";
+import { useCart } from "./CartContext";
 
 /** Slide-over shopping cart drawer with free-shipping progress and item controls. */
 export function CartDrawer() {
-  const { items, count, subtotal, isOpen, closeCart, updateQty, remove } = useCart();
+  const { items, count, subtotal, isOpen, closeCart, updateQty, remove } =
+    useCart();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -51,7 +54,9 @@ export function CartDrawer() {
           >
             <div className="flex items-center justify-between border-b border-black/5 px-6 py-5">
               <div className="flex items-center gap-2.5">
-                <h2 className="font-display text-xl font-semibold text-ink">Giỏ hàng</h2>
+                <h2 className="font-display text-xl font-semibold text-ink">
+                  Giỏ hàng
+                </h2>
                 <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-sun px-2 text-xs font-bold text-ink">
                   {count}
                 </span>
@@ -90,50 +95,56 @@ export function CartDrawer() {
                 <div className="flex h-full flex-col items-center justify-center py-12 text-center">
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
-                    transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+                    transition={{
+                      duration: 3.6,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
                     className="flex h-28 w-28 items-center justify-center rounded-full bg-cream"
                   >
                     <Bottle shape="pump" color="#7fb77e" className="h-20" />
                   </motion.div>
-                  <p className="mt-5 font-semibold text-ink">Giỏ hàng đang trống</p>
+                  <p className="mt-5 font-semibold text-ink">
+                    Giỏ hàng đang trống
+                  </p>
                   <p className="mt-1 text-sm text-muted">
                     Khám phá các sản phẩm thiên nhiên dịu nhẹ cho tóc và da.
                   </p>
-                  <a
-                    href="#san-pham"
+                  <Link
+                    href="/#products"
                     onClick={closeCart}
-                    className={`${buttonClass("dark", "mt-6 px-6 py-2.5")}`}
+                    className={buttonClass("dark", "mt-6 px-6 py-2.5")}
                   >
                     Xem sản phẩm
-                  </a>
+                  </Link>
                 </div>
               ) : (
                 <ul className="space-y-4">
                   <AnimatePresence initial={false}>
                     {items.map(({ product, quantity }) => {
-                      const category = getCategory(product.category);
                       return (
                         <motion.li
                           key={product.id}
                           layout
                           initial={{ opacity: 0, y: 16 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, x: 32, transition: { duration: 0.2 } }}
+                          exit={{
+                            opacity: 0,
+                            x: 32,
+                            transition: { duration: 0.2 },
+                          }}
                           transition={SPRING_SNAPPY}
                           className="flex items-center gap-4 rounded-2xl bg-white p-3.5 shadow-sm"
                         >
-                          <div
-                            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl"
-                            style={{ background: tint(category.color) }}
-                          >
-                            <Bottle shape={category.shape} color={category.color} className="h-14" />
+                          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
+                            <ProductThumbnail product={product} sizes="64px" />
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-sm font-semibold text-ink">
                               {product.name}
                             </div>
                             <div className="mt-0.5 text-xs text-muted">
-                              {formatPrice(product.price)} · {product.note}
+                              {formatPrice(product.price)} · {product.size}
                             </div>
                             <div className="mt-2.5 flex items-center gap-2">
                               <div className="inline-flex items-center rounded-full bg-cream p-0.5">
@@ -179,7 +190,10 @@ export function CartDrawer() {
               <div className="border-t border-black/5 bg-white px-6 py-5">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted">Tạm tính</span>
-                  <span data-testid="cart-subtotal" className="text-lg font-bold text-ink">
+                  <span
+                    data-testid="cart-subtotal"
+                    className="text-lg font-bold text-ink"
+                  >
                     {formatPrice(subtotal)}
                   </span>
                 </div>

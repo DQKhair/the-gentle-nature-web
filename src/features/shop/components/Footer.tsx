@@ -1,44 +1,109 @@
 import Image from "next/image";
+import Link from "next/link";
 import { siteConfig } from "@/lib/site";
-import logoFull from "../assets/logo-full.png";
+import logoMark from "../assets/logo-mark.png";
+import { navLinks } from "../content";
 import { categories } from "../products";
+import { FacebookLink } from "./FacebookLink";
 import { NewsletterForm } from "./NewsletterForm";
 import { Reveal } from "./Reveal";
 
-export function Footer() {
+const linkClass =
+  "inline-block transition duration-200 hover:translate-x-1 hover:text-white";
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: { label: string; href: string }[];
+}) {
   return (
-    <footer className="border-t border-black/5 bg-cream py-14 text-muted">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-3">
-        <Reveal delay={0}>
-          <Image
-            src={logoFull}
-            alt={`Logo ${siteConfig.localName} - ${siteConfig.name}`}
-            width={192}
-            className="h-auto w-40 md:w-48"
+    <div className="text-sm">
+      <h2 className="font-semibold text-white">{title}</h2>
+      <ul className="mt-4 space-y-2.5">
+        {links.map((link) => (
+          <li key={link.label}>
+            <Link href={link.href} className={linkClass}>
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function Footer() {
+  const categoryLinks = categories.map((category) => ({
+    label: category.name,
+    href: "/#products",
+  }));
+
+  return (
+    <footer className="relative overflow-hidden bg-gradient-to-br from-brand to-ink text-white/75">
+      <div
+        aria-hidden="true"
+        className="blob top-[-30%] right-[-10%] h-96 w-96 bg-white/5"
+      />
+      <div
+        aria-hidden="true"
+        className="blob bottom-[-40%] left-[-10%] h-80 w-80 bg-sun/10 [animation-delay:-7s]"
+      />
+
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
+        <Reveal>
+          <Link
+            href="/"
+            aria-label={`${siteConfig.localName} - trang chủ`}
+            className="inline-flex items-center gap-3"
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white p-1.5 shadow-md">
+              <Image
+                src={logoMark}
+                alt={`Logo ${siteConfig.localName}`}
+                width={48}
+                height={48}
+              />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-xl font-bold text-white">
+                Tiệm Mộc <span className="text-sun">Lành</span>
+              </span>
+              <span className="block text-[10px] tracking-[0.2em] text-white/60 uppercase">
+                {siteConfig.name}
+              </span>
+            </span>
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed">
+            Chăm sóc tóc và da dịu nhẹ từ thành phần thiên nhiên.
+          </p>
+          <FacebookLink
+            variant="icon"
+            className="mt-5 bg-white/10 text-white hover:bg-[#1877f2]"
           />
-          <p className="mt-3 text-sm">Chăm sóc tóc và da dịu nhẹ từ thành phần thiên nhiên.</p>
         </Reveal>
-        <Reveal delay={80} className="text-sm">
-          <div className="font-semibold text-ink">Sản phẩm</div>
-          <ul className="mt-3 space-y-2">
-            {categories.map((category) => (
-              <li key={category.id}>
-                <a
-                  href="#san-pham"
-                  className="link-underline inline-block transition-transform duration-200 hover:translate-x-1 hover:text-ink"
-                >
-                  {category.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <Reveal delay={80}>
+          <FooterColumn title="Sản phẩm" links={categoryLinks} />
         </Reveal>
         <Reveal delay={160}>
+          <FooterColumn title="Khám phá" links={[...navLinks]} />
+        </Reveal>
+        <Reveal delay={240}>
           <NewsletterForm />
         </Reveal>
       </div>
-      <div className="mt-10 text-center text-xs text-muted/70">
-        © 2026 {siteConfig.localName} - {siteConfig.name}. Trang demo.
+
+      <div className="relative border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-white/55 sm:flex-row">
+          <span>
+            © 2026 {siteConfig.localName} - {siteConfig.name}.
+          </span>
+          <FacebookLink
+            variant="pill"
+            className="text-white/75 hover:text-white"
+          />
+        </div>
       </div>
     </footer>
   );

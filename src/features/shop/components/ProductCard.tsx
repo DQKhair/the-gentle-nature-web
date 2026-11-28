@@ -1,15 +1,24 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EASE_OUT_EXPO, SPRING_SNAPPY } from "../motion";
-import { formatPrice, getCategory, type Product } from "../products";
+import {
+  formatPrice,
+  getCategory,
+  productHref,
+  type Product,
+} from "../products";
 import { tint } from "../theme";
-import { Bottle } from "./Bottle";
+import { ProductThumbnail } from "./ProductThumbnail";
 import { buttonClass } from "./Button";
 import { TiltCard } from "./TiltCard";
 
 const ADDED_FEEDBACK_MS = 900;
+/** Two columns on phones and tablets, four on desktop (max container 1152px). */
+const CARD_IMAGE_SIZES =
+  "(min-width: 1152px) 250px, (min-width: 1024px) 22vw, 46vw";
 
 type Props = {
   product: Product;
@@ -28,7 +37,10 @@ export function ProductCard({ product, index, onAdd }: Props) {
     onAdd(product);
     setJustAdded(true);
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setJustAdded(false), ADDED_FEEDBACK_MS);
+    timer.current = window.setTimeout(
+      () => setJustAdded(false),
+      ADDED_FEEDBACK_MS,
+    );
   };
 
   return (
@@ -36,7 +48,11 @@ export function ProductCard({ product, index, onAdd }: Props) {
       layout
       initial={{ opacity: 0, y: 24, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.3), ease: EASE_OUT_EXPO }}
+      transition={{
+        duration: 0.45,
+        delay: Math.min(index * 0.05, 0.3),
+        ease: EASE_OUT_EXPO,
+      }}
       className="h-full"
     >
       <TiltCard
@@ -48,32 +64,36 @@ export function ProductCard({ product, index, onAdd }: Props) {
             {product.badge}
           </span>
         )}
-        <div
-          className="relative flex h-48 items-center justify-center overflow-hidden rounded-2xl"
-          style={{ background: tint(category.color) }}
+        <Link
+          href={productHref(product)}
+          aria-label={`Xem chi tiết ${product.name}`}
+          className="relative block aspect-square overflow-hidden rounded-2xl"
         >
-          <span
-            aria-hidden="true"
-            style={{ backgroundColor: category.color }}
-            className="pointer-events-none absolute h-24 w-24 rounded-full opacity-20 blur-2xl transition duration-500 group-hover:scale-125 group-hover:opacity-45"
+          <ProductThumbnail
+            product={product}
+            sizes={CARD_IMAGE_SIZES}
+            imageClassName="transition duration-500 ease-out group-hover:scale-105"
           />
-          <Bottle
-            shape={category.shape}
-            color={category.color}
-            className="relative h-40 transition duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-110 group-hover:rotate-3"
-          />
-        </div>
+        </Link>
         <div className="mt-4 text-xs text-muted">
-          {category.name} · {product.note}
+          {category.name} · {product.size}
         </div>
-        <h3 className="mt-1 min-h-10 text-sm leading-snug font-semibold text-ink">{product.name}</h3>
-        <div className="mt-1 text-xs text-gold">
-          ★ {product.rating} <span className="text-muted">({product.reviews})</span>
-        </div>
+        <h3 className="mt-1 min-h-10 text-sm leading-snug font-semibold text-ink">
+          <Link
+            href={productHref(product)}
+            className="transition-colors hover:text-brand"
+          >
+            {product.name}
+          </Link>
+        </h3>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="font-bold text-ink">{formatPrice(product.price)}</span>
+          <span className="font-bold text-ink">
+            {formatPrice(product.price)}
+          </span>
           {product.oldPrice && (
-            <s className="text-xs text-muted">{formatPrice(product.oldPrice)}</s>
+            <s className="text-xs text-muted">
+              {formatPrice(product.oldPrice)}
+            </s>
           )}
         </div>
         <div className="mt-auto pt-4">
@@ -84,7 +104,10 @@ export function ProductCard({ product, index, onAdd }: Props) {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
             transition={SPRING_SNAPPY}
-            className={buttonClass("dark", "flex w-full cursor-pointer items-center justify-center py-2.5")}
+            className={buttonClass(
+              "dark",
+              "flex w-full cursor-pointer items-center justify-center py-2.5",
+            )}
           >
             <AnimatePresence mode="wait" initial={false}>
               {justAdded ? (

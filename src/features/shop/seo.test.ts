@@ -1,26 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { products } from "./products";
-import { buildStoreJsonLd, serializeJsonLd } from "./seo";
+import { getProducts } from "./api/products";
+import { buildProductJsonLd, buildStoreJsonLd, serializeJsonLd } from "./seo";
 
-describe("structured data", () => {
-  const graph = buildStoreJsonLd()["@graph"];
-  const list = graph.find((node) => node["@type"] === "ItemList");
+describe("structured data", async () => {
+  const products = await getProducts();
+  const store = buildStoreJsonLd(products)["@graph"];
 
-  it("includes organization, website and item list", () => {
-    expect(graph.map((n) => n["@type"])).toEqual(["Organization", "WebSite", "ItemList"]);
+  it("includes organization, website and item list with absolute urls", () => {
+    expect(store.map((node) => node["@type"])).toEqual([
+      "Organization",
+      "WebSite",
+      "ItemList",
+    ]);
+    const list = store[2] as { itemListElement: { url: string }[] };
+    expect(list.itemListElement).toHaveLength(products.length);
+    expect(
+      list.itemListElement.every((item) => item.url.includes("/products/")),
+    ).toBe(true);
   });
 
-  it("gives the organization an absolute logo url", () => {
-    const org = graph.find((node) => node["@type"] === "Organization") as { logo: string };
-    expect(org.logo.startsWith("http")).toBe(true);
-    expect(org.logo.endsWith("/icon.png")).toBe(true);
-  });
-
-  it("lists every product with a price in VND", () => {
-    const items = (list as { itemListElement: { item: { offers: { priceCurrency: string } } }[] })
-      .itemListElement;
-    expect(items).toHaveLength(products.length);
-    expect(items.every((i) => i.item.offers.priceCurrency === "VND")).toBe(true);
+  it("describes a product with a VND offer and a breadcrumb", () => {
+    const [product] = products;
+    const [schema, breadcrumb] = buildProductJsonLd(product)[
+      "@graph"
+    ] as unknown as [
+      {
+        offers: { price: number; priceCurrency: string };
+        aggregateRating?: unknown;
+      },
+      { itemListElement: unknown[] },
+    ];
+    expect(schema.offers).toMatchObject({
+      price: product.price,
+      priceCurrency: "VND",
+    });
+    expect((schema as unknown as { image: string[] }).image[0]).toMatch(
+      /^https?:\/\/.+\/images\/products\//,
+    );
+    expect(schema.aggregateRating).toBeUndefined();
+    expect(breadcrumb.itemListElement).toHaveLength(3);
   });
 
   it("escapes < so JSON cannot close the script tag", () => {
