@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffdf9;
+  --foreground: #2f3a35;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --color-ink: #2f3a35;
+  --color-muted: #4b5a53;
+  --color-cream: #f7f4ee;
+  --color-sun: #f2a65a;
+  --color-leaf: #4b7a55;
+  --color-gold: #d98b2b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* floating products */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-16px) rotate(2deg); }
+}
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* background blobs */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); border-radius: 60% 40% 55% 45%; }
+  50% { transform: translate(20px, -20px) scale(1.08); border-radius: 45% 55% 40% 60%; }
+}
+.blob {
+  position: absolute;
+  animation: blob 12s ease-in-out infinite;
+  filter: blur(8px);
+}
+
+/* hero text entrance */
+@keyframes slide-text {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+.slide-text > * {
+  animation: slide-text 0.8s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.slide-text > *:nth-child(2) { animation-delay: 0.1s; }
+.slide-text > *:nth-child(3) { animation-delay: 0.2s; }
+.slide-text > *:nth-child(4) { animation-delay: 0.3s; }
+
+/* marquee */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* product card entrance */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.card-in {
+  animation: card-in 0.5s both ease-out;
+}
+
+/* button shine */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.shine:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+
+/* cart badge + toast */
+@keyframes pop {
+  0% { transform: scale(0.5); }
+  60% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+.pop {
+  animation: pop 0.35s ease-out;
+}
+@keyframes toast {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.toast {
+  animation: toast 0.3s ease-out;
+}
+
+/* nav underline */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
