@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tiệm Mộc Lành - The Gentle Nature
 
-## Getting Started
+Website bán mỹ phẩm thiên nhiên (dầu gội, sữa tắm, sữa rửa mặt, tẩy tế bào chết, kem mụn, kem chống nắng).
+Next.js 16 (App Router), TypeScript, Tailwind CSS 4, motion, Vitest.
 
-First, run the development server:
+## Chạy dự án
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # rồi điền giá trị thật
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Trên Windows PowerShell dùng `npm.cmd` thay cho `npm` nếu bị chặn script.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Lệnh | Việc |
+| --- | --- |
+| `npm run dev` | Chạy môi trường phát triển |
+| `npm run build` / `npm start` | Build và chạy bản production |
+| `npm run lint`, `npx tsc --noEmit`, `npm test` | Kiểm tra code, kiểu dữ liệu, test |
+| `npm run data:build` | Đọc `data/products.xlsx`, kiểm tra và ghi `src/data/*.json` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Biến môi trường
 
-## Learn More
+| Biến | Ý nghĩa |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Domain thật của web, dùng cho SEO, sitemap, canonical |
+| `NEXT_PUBLIC_FACEBOOK_URL` | Link fanpage (bắt đầu bằng `https://`). Để trống thì ẩn nút Facebook |
+| `API_URL` | Địa chỉ backend NestJS sau này |
 
-To learn more about Next.js, take a look at the following resources:
+Biến `NEXT_PUBLIC_*` được gắn vào lúc build: đổi xong phải chạy lại dev server hoặc build lại.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Dữ liệu (tạm dùng Excel thay database)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+File `data/products.xlsx` gồm 3 sheet:
 
-## Deploy on Vercel
+- `products`: sản phẩm. Cột `images` ghi mỗi dòng một ảnh trong `public/images/products/<slug>/`, ảnh đầu là ảnh chính.
+- `chat`: câu hỏi và câu trả lời cho trợ lý chat Mộc Lành.
+- `guide`: giải thích từng cột.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sửa Excel xong chạy `npm run data:build`. Script báo lỗi theo từng dòng nếu dữ liệu sai (trùng id, sai danh mục, thiếu ảnh...).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+API giả lập backend: `GET /api/products`, `GET /api/products/[slug]`, `POST /api/chat`.
+Khi có NestJS chỉ cần sửa `src/features/shop/api/products.ts` và `src/features/chat/api/chatData.ts`.
+
+## Cấu trúc
+
+Chi tiết ở `.kiro/steering/structure.md` (bản giống hệt ở `.agent/rules/` cho Antigravity). Quy tắc code ở `nextjs-best-practices.md`, quy tắc nội dung ở `product.md`.
+
+```text
+data/                 Excel (database tạm)
+scripts/              excel-to-json.mts
+public/images/        Ảnh sản phẩm
+src/app/              Route, layout, API, SEO
+src/features/shop/    Sản phẩm, giỏ hàng, trang chủ, trang chi tiết
+src/features/chat/    Trợ lý chat
+src/data/             JSON sinh từ Excel (không sửa tay)
+src/lib/site.ts       Cấu hình chung
+```
