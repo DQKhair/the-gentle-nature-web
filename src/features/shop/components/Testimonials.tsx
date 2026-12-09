@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
-import { reviews } from "../content";
+import type { Review } from "../content";
 import { useAutoplay } from "../hooks/useAutoplay";
 import { SPRING_SNAPPY, SPRING_SOFT } from "../motion";
 import { Dots } from "./Dots";
@@ -25,7 +25,7 @@ const initialsOf = (name: string) =>
 const arrowClass =
   "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-lg text-ink shadow-sm transition hover:bg-ink hover:text-white";
 
-export function Testimonials() {
+export function Testimonials({ reviews }: { reviews: Review[] }) {
   const [paused, setPaused] = useState(false);
   const { index, go } = useAutoplay(reviews.length, AUTOPLAY_MS, paused);
 
@@ -46,7 +46,7 @@ export function Testimonials() {
             <SectionHeading
               align="left"
               title="Khách hàng nói gì"
-              subtitle="Cảm nhận của khách hàng sau khi dùng sản phẩm của Tiệm Mộc Lành."
+              subtitle="Những đề xuất khách hàng dành cho Tiệm Mộc Lành trên Facebook."
             />
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -87,12 +87,22 @@ export function Testimonials() {
                 >
                   “
                 </span>
-                <div aria-label="5 trên 5 sao" className="text-gold">
-                  ★★★★★
-                </div>
-                <blockquote className="mt-3 flex-1 text-base leading-relaxed text-ink md:text-lg">
+                <p className="text-sm font-semibold text-[#1877f2]">
+                  Đề xuất Tiệm Mộc Lành trên Facebook
+                </p>
+                <blockquote className="mt-3 flex-1 overflow-y-auto text-base leading-relaxed text-ink">
                   “{review.text}”
                 </blockquote>
+                {review.sourceUrl && (
+                  <a
+                    href={review.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 text-xs font-semibold text-brand underline underline-offset-2"
+                  >
+                    Xem đánh giá gốc trên Facebook
+                  </a>
+                )}
                 <figcaption className="mt-4 flex items-center gap-3">
                   <span
                     aria-hidden="true"
@@ -103,15 +113,19 @@ export function Testimonials() {
                   </span>
                   <span className="min-w-0">
                     <span className="block font-semibold text-ink">{review.name}</span>
-                    <span className="block text-sm text-muted">Đã dùng {review.tag.toLowerCase()}</span>
+                    {review.tag && (
+                      <span className="block text-sm text-muted">Đã dùng {review.tag.toLowerCase()}</span>
+                    )}
                   </span>
-                  <motion.span
-                    animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: 8 }}
-                    transition={SPRING_SNAPPY}
-                    className="ml-auto hidden rounded-full bg-cream px-3 py-1 text-xs font-semibold text-brand sm:inline-block"
-                  >
-                    {review.tag}
-                  </motion.span>
+                  {review.tag && (
+                    <motion.span
+                      animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: 8 }}
+                      transition={SPRING_SNAPPY}
+                      className="ml-auto hidden rounded-full bg-cream px-3 py-1 text-xs font-semibold text-brand sm:inline-block"
+                    >
+                      {review.tag}
+                    </motion.span>
+                  )}
                 </figcaption>
               </motion.figure>
             );

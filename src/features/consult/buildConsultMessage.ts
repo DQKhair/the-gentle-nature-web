@@ -22,8 +22,9 @@ export function buildConsultMessage(
 
   return [
     "Bạn có 1 yêu cầu tư vấn mới từ website Tiệm Mộc Lành:",
-    `Tên khách hàng: ${toSingleLine(request.name) || "(không để tên)"}`,
+    `Tên khách hàng: ${toSingleLine(request.name)}`,
     `Số điện thoại: ${request.phone}`,
+    "Khách đã đồng ý Chính sách bảo mật: có",
     "Sản phẩm quan tâm:",
     ...lines,
   ].join("\n");

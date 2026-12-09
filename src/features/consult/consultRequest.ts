@@ -11,6 +11,8 @@ export type ConsultRequest = {
   name: string;
   phone: string;
   items: ConsultItem[];
+  /** The visitor agreed to the privacy policy. Always true in a valid request. */
+  consent: true;
 };
 
 const isDigit = (character: string) => character >= "0" && character <= "9";
@@ -57,13 +59,19 @@ export const isHoneypotFilled = (body: unknown) =>
 /** Validates the JSON body of POST /api/consult. Returns null for anything unexpected. */
 export function parseConsultRequest(body: unknown): ConsultRequest | null {
   if (typeof body !== "object" || body === null) return null;
-  const { name, phone, items } = body as Record<string, unknown>;
+  const { name, phone, items, consent } = body as Record<string, unknown>;
+  if (consent !== true) return null;
   if (typeof phone !== "string") return null;
   const normalizedPhone = normalizePhone(phone);
   if (!normalizedPhone) return null;
   const cleanName = typeof name === "string" ? name.trim() : "";
-  if (cleanName.length > MAX_NAME_LENGTH) return null;
+  if (!cleanName || cleanName.length > MAX_NAME_LENGTH) return null;
   const parsedItems = parseItems(items);
   if (!parsedItems) return null;
-  return { name: cleanName, phone: normalizedPhone, items: parsedItems };
+  return {
+    name: cleanName,
+    phone: normalizedPhone,
+    items: parsedItems,
+    consent: true,
+  };
 }

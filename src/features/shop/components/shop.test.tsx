@@ -10,7 +10,14 @@ import { afterEach, describe, expect, it } from "vitest";
 import { getProducts } from "../api/products";
 import { ConsultProvider } from "@/features/consult/components/ConsultContext";
 import { siteConfig, getZaloUrl } from "@/lib/site";
-import { heroSlides, reviews, skinCareComboSlugs } from "../content";
+import {
+  heroSlides,
+  navLinks,
+  reviews,
+  skinCareComboSlugs,
+  trustItems,
+  type Review,
+} from "../content";
 import { categories, filterProducts } from "../products";
 import { Categories } from "./Categories";
 import { FavoritesProvider } from "./FavoritesContext";
@@ -183,10 +190,35 @@ describe("home sections with product photos", async () => {
 });
 
 describe("Testimonials", () => {
+  const sampleReviews: Review[] = [
+    { name: "Khách A", text: "Nội dung A", tag: "Dầu gội", sourceUrl: "https://www.facebook.com/a" },
+    { name: "Khách B", text: "Nội dung B", tag: "Chống nắng" },
+    { name: "Khách C", text: "Nội dung C", tag: "Kem mụn" },
+  ];
+
+  it("links to the original review when there is a source", () => {
+    render(<Testimonials reviews={sampleReviews} />);
+    const links = screen.getAllByRole("link", { name: /Xem đánh giá gốc/, hidden: true });
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute("href")).toBe("https://www.facebook.com/a");
+  });
+
+  it("only holds quotes the customers wrote, without health claims", () => {
+    const healthClaims = ["tiêu hoá", "tiêu hóa", "chữa", "điều trị"];
+    for (const { text } of reviews)
+      for (const claim of healthClaims)
+        expect(text.toLowerCase()).not.toContain(claim);
+  });
+
+  it("shows the menu link only when there are real reviews", () => {
+    const hasReviewsLink = navLinks.some(({ href }) => href === "/#reviews");
+    expect(hasReviewsLink).toBe(reviews.length > 0);
+  });
+
   it("switches active review when clicking pagination dots", () => {
-    const { container } = render(<Testimonials />);
+    const { container } = render(<Testimonials reviews={sampleReviews} />);
     const figures = container.querySelectorAll("figure");
-    expect(figures).toHaveLength(reviews.length);
+    expect(figures).toHaveLength(sampleReviews.length);
     expect(figures[0].getAttribute("aria-hidden")).toBe("false");
     expect(figures[1].getAttribute("aria-hidden")).toBe("true");
 
@@ -199,6 +231,14 @@ describe("Testimonials", () => {
     fireEvent.click(screen.getByRole("button", { name: "Đánh giá trước" }));
     fireEvent.click(screen.getByRole("button", { name: "Đánh giá trước" }));
     expect(figures[0].getAttribute("aria-hidden")).toBe("false");
+  });
+});
+
+describe("trust strip", () => {
+  it("makes no claim that needs a certificate", () => {
+    const forbidden = ["thuần chay", "paraben", "da liễu", "kiểm nghiệm", "thử nghiệm"];
+    for (const item of trustItems)
+      for (const word of forbidden) expect(item.toLowerCase()).not.toContain(word);
   });
 });
 

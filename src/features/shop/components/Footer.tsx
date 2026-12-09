@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import logoMark from "../assets/logo-mark.png";
 import { navLinks } from "../content";
+import { PRIVACY_POLICY_PATH } from "../privacyPolicy";
 import { categories } from "../products";
 import { FacebookLink } from "./FacebookLink";
 import { NewsletterForm } from "./NewsletterForm";
@@ -111,6 +112,12 @@ export function Footer() {
           <span>
             © 2026 {siteConfig.localName} - {siteConfig.name}.
           </span>
+          <Link
+            href={PRIVACY_POLICY_PATH}
+            className="transition-colors hover:text-white"
+          >
+            Chính sách bảo mật
+          </Link>
         </div>
       </div>
     </footer>

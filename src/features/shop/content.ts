@@ -1,17 +1,54 @@
-export const navLinks = [
+/** A real customer recommendation of the Fanpage on Facebook, quoted with the customer's permission. */
+export type Review = {
+  name: string;
+  text: string;
+  /** What the customer used, for example "Dầu gội". Leave out when the review does not say. */
+  tag?: string;
+  /** Link to the original review on Facebook (https only), shown as proof. */
+  sourceUrl?: string;
+};
+
+/**
+ * Real reviews only. Add one after the customer agrees to be quoted, and keep the original wording.
+ * While this list is empty the reviews section and its menu link are hidden.
+ */
+export const reviews: Review[] = [
+  {
+    name: "Hoàng Đệ",
+    text: "sản phẩm tốt tư vấn nhiệt tình",
+  },
+  {
+    name: "Tuân Đía",
+    text: "Nhân viên tư vấn và chăm sóc nhiệt tình tận tâm, đóng gói thì rất đẹp nhìn vô cái là ưng cái bụng liền hà, kèm theo những dòng chữ hướng dẫn sử dụng và vài lời cảm ơn mà ta nói đọc xong cảm giác nó sướng rân rân hết cả người. Chúc shop mua may bán đắt nhen. Ủng hộ shop liên hồi👍",
+  },
+  {
+    name: "Lê Hồng Thắm",
+    text: "Sản phẩm bên shop rất tốt ạ, nhân viên tư vẫn hỗ trợ nhiệt tình",
+  },
+  {
+    name: "Phạm Thị Kim Yến",
+    text: "Mình thích mua hàng bên bạn này tv rất nhiệt tình có tâm sẽ ủng hộ lâu dài.",
+  },
+];
+
+/** Reviews are optional, so their menu link only shows when there is a review to show. */
+const reviewsLink = { label: "Đánh giá", href: "/#reviews" };
+
+export const navLinks: { label: string; href: string }[] = [
   { label: "Danh mục", href: "/#categories" },
   { label: "Sản phẩm", href: "/#products" },
-  { label: "Đánh giá", href: "/#reviews" },
+  ...(reviews.length > 0 ? [reviewsLink] : []),
   { label: "Ưu đãi", href: "/#offers" },
-] as const;
+];
 
+/** Plain statements the shop can stand behind. Do not add a claim without a document that proves it. */
 export const trustItems = [
-  "Thuần chay",
-  "Không paraben",
-  "Chiết xuất thiên nhiên",
   "Da nhạy cảm dùng được",
-  "Không thử nghiệm trên động vật",
-  "Đã kiểm nghiệm da liễu",
+  "Hướng đến thành phần thiên nhiên",
+  "Thành phần ghi rõ trên từng sản phẩm",
+  "Thông tin theo công bố của nhà sản xuất",
+  "Tư vấn trực tiếp qua Zalo và Fanpage",
+  "Chăm sóc cho cả gia đình",
 ] as const;
 
 /** Products in the clean-skin combo, used by the hero slide and the offer banner. */
@@ -62,27 +99,5 @@ export const heroSlides: HeroSlide[] = [
     href: "/#products",
     gradient: "from-[#fde4ec] via-[#fff6f9] to-[#f4d6e6]",
     productSlugs: skinCareComboSlugs,
-  },
-];
-export const reviews = [
-  {
-    name: "Minh Anh",
-    text: "Dầu gội bồ kết dùng hai tuần là hết ngứa da đầu. Mùi dễ chịu, không bết tóc.",
-    tag: "Dầu gội",
-  },
-  {
-    name: "Hoài Thu",
-    text: "Kem chống nắng nhẹ, không để lại vệt trắng và không gây bí da dù mình da dầu.",
-    tag: "Chống nắng",
-  },
-  {
-    name: "Quốc Bảo",
-    text: "Kem chấm mụn xẹp nhanh sau vài ngày, vết thâm mờ dần. Sẽ mua lại.",
-    tag: "Kem mụn",
-  },
-  {
-    name: "Thảo Vy",
-    text: "Tẩy tế bào chết cà phê làm da mịn rõ rệt mà không rát. Đóng gói đẹp.",
-    tag: "Tẩy da chết",
   },
 ];

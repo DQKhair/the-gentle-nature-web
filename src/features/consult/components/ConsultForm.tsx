@@ -1,15 +1,19 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { buttonClass } from "@/features/shop/components/Button";
 import { SPRING_SNAPPY, SPRING_SOFT } from "@/features/shop/motion";
+import { PRIVACY_POLICY_PATH } from "@/features/shop/privacyPolicy";
 import { consultZaloUrl } from "@/lib/site";
 import { sendConsultRequest } from "../api/consultClient";
 import { MAX_NAME_LENGTH, normalizePhone } from "../consultRequest";
 import { ConsultProductItem } from "./ConsultProductItem";
 import { useConsult, type ConsultSelection } from "./ConsultContext";
 
+const NAME_ERROR = "Bạn nhập tên để tiệm tiện xưng hô nhé.";
+const CONSENT_ERROR = "Bạn cần đồng ý với Chính sách bảo mật để gửi yêu cầu.";
 const PHONE_ERROR = "Số điện thoại chưa đúng. Bạn nhập 10 số, ví dụ 0912345678.";
 const inputClass =
   "mt-1.5 w-full rounded-xl bg-white px-4 py-3 text-base text-ink ring-1 ring-black/10 outline-none transition focus:ring-brand";
@@ -34,12 +38,13 @@ export function ConsultForm({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [hasConsented, setHasConsented] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "editing" });
-  const phoneRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
   const titleId = useId();
 
   useEffect(() => {
-    phoneRef.current?.focus();
+    nameRef.current?.focus();
   }, []);
 
   useEffect(() => {
@@ -52,9 +57,17 @@ export function ConsultForm({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!name.trim()) {
+      setStatus({ kind: "editing", error: NAME_ERROR });
+      return;
+    }
     const normalizedPhone = normalizePhone(phone);
     if (!normalizedPhone) {
       setStatus({ kind: "editing", error: PHONE_ERROR });
+      return;
+    }
+    if (!hasConsented) {
+      setStatus({ kind: "editing", error: CONSENT_ERROR });
       return;
     }
     setStatus({ kind: "sending" });
@@ -63,6 +76,7 @@ export function ConsultForm({
         name,
         phone: normalizedPhone,
         website: honeypot,
+        consent: true,
         items: choices.map(({ product, variant }) => ({
           slug: product.slug,
           variantId: variant?.id,
@@ -158,9 +172,21 @@ export function ConsultForm({
             </ul>
 
             <label className="mt-5 block text-sm font-semibold text-ink">
+              Tên của bạn
+              <input
+                type="text"
+                ref={nameRef}
+                required
+                autoComplete="name"
+                maxLength={MAX_NAME_LENGTH}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                className={inputClass}
+              />
+            </label>
+            <label className="mt-4 block text-sm font-semibold text-ink">
               Số điện thoại (Zalo hoặc điện thoại)
               <input
-                ref={phoneRef}
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
@@ -172,16 +198,26 @@ export function ConsultForm({
                 placeholder="0912 345 678"
               />
             </label>
-            <label className="mt-4 block text-sm font-semibold text-ink">
-              Tên của bạn (không bắt buộc)
+            <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm text-muted">
               <input
-                type="text"
-                autoComplete="name"
-                maxLength={MAX_NAME_LENGTH}
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                className={inputClass}
+                type="checkbox"
+                required
+                checked={hasConsented}
+                onChange={(event) => setHasConsented(event.target.checked)}
+                className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-brand"
               />
+              <span>
+                Tôi đồng ý để Tiệm Mộc Lành dùng tên và số điện thoại của tôi để
+                liên hệ tư vấn, theo{" "}
+                <Link
+                  href={PRIVACY_POLICY_PATH}
+                  target="_blank"
+                  className="font-semibold text-brand underline underline-offset-2"
+                >
+                  Chính sách bảo mật
+                </Link>
+                .
+              </span>
             </label>
             <input
               type="text"

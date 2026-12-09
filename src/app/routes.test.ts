@@ -12,12 +12,13 @@ describe("robots and sitemap", () => {
     expect(result.rules).toMatchObject({ allow: "/" });
   });
 
-  it("lists the home page and every product page", async () => {
+  it("lists the home page, the privacy policy and every product page", async () => {
     const entries = await sitemap();
     const products = await getProducts();
-    expect(entries).toHaveLength(products.length + 1);
+    expect(entries).toHaveLength(products.length + 2);
+    expect(entries[1].url).toContain("/privacy-policy");
     expect(
-      entries.slice(1).every((entry) => entry.url.includes("/products/")),
+      entries.slice(2).every((entry) => entry.url.includes("/products/")),
     ).toBe(true);
   });
 });

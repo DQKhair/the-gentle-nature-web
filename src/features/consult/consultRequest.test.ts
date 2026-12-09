@@ -32,6 +32,7 @@ describe("parseConsultRequest", () => {
     name: "  An  ",
     phone: "0912 345 678",
     items: [{ slug: "a" }, { slug: "b", variantId: "blue" }],
+    consent: true,
   };
 
   it("cleans a valid body", () => {
@@ -39,16 +40,17 @@ describe("parseConsultRequest", () => {
       name: "An",
       phone: "0912345678",
       items: [{ slug: "a" }, { slug: "b", variantId: "blue" }],
+      consent: true,
     });
-  });
-
-  it("allows an empty name", () => {
-    expect(parseConsultRequest({ ...valid, name: undefined })?.name).toBe("");
   });
 
   it.each([
     ["a body that is not an object", "text"],
     ["a missing phone", { ...valid, phone: undefined }],
+    ["no consent", { ...valid, consent: undefined }],
+    ["consent that is not true", { ...valid, consent: "yes" }],
+    ["a missing name", { ...valid, name: undefined }],
+    ["a blank name", { ...valid, name: "   " }],
     ["a bad phone", { ...valid, phone: "123" }],
     ["a name that is too long", { ...valid, name: "a".repeat(MAX_NAME_LENGTH + 1) }],
     ["no items", { ...valid, items: [] }],

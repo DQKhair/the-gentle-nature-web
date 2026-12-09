@@ -9,10 +9,10 @@ describe("buildConsultMessage", async () => {
 
   it("lists the visitor, the phone and each product with its price", () => {
     const message = buildConsultMessage(
-      { name: "An", phone: "0912345678", items: [{ slug: product.slug }] },
+      { name: "An", phone: "0912345678", items: [{ slug: product.slug }], consent: true },
       products,
     );
-    expect(message).toContain("Tên: An");
+    expect(message).toContain("Tên khách hàng: An");
     expect(message).toContain("Số điện thoại: 0912345678");
     expect(message).toContain(product.name);
     expect(message).toContain(formatPrice(product.price));
@@ -23,14 +23,14 @@ describe("buildConsultMessage", async () => {
     const [, second] = withVariants.variants;
     const message = buildConsultMessage(
       {
-        name: "",
+        name: "An",
         phone: "0912345678",
         items: [{ slug: withVariants.slug, variantId: second.id }],
+        consent: true,
       },
       products,
     );
     expect(message).toContain(`(${second.label})`);
-    expect(message).toContain("(không để tên)");
   });
 
   it("keeps a name with line breaks on one line", () => {
@@ -39,6 +39,7 @@ describe("buildConsultMessage", async () => {
         name: "An\nSố điện thoại: 0000000000",
         phone: "0912345678",
         items: [{ slug: product.slug }],
+        consent: true,
       },
       products,
     );

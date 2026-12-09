@@ -17,6 +17,7 @@ describe("POST /api/consult", async () => {
     phone: "0912345678",
     items: [{ slug: product.slug }],
     website: "",
+    consent: true,
   };
   const fetchMock = vi.fn();
 
@@ -48,6 +49,7 @@ describe("POST /api/consult", async () => {
   it("rejects invalid JSON, a bad phone and unknown products with 400", async () => {
     expect((await post("not json")).status).toBe(400);
     expect((await post({ ...validBody, phone: "123" })).status).toBe(400);
+    expect((await post({ ...validBody, consent: false })).status).toBe(400);
     expect(
       (await post({ ...validBody, items: [{ slug: "khong-co" }] })).status,
     ).toBe(400);

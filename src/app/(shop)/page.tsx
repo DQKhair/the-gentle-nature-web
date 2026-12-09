@@ -6,6 +6,7 @@ import { Marquee } from "@/features/shop/components/Marquee";
 import { ProductGrid } from "@/features/shop/components/ProductGrid";
 import { Promo } from "@/features/shop/components/Promo";
 import { Testimonials } from "@/features/shop/components/Testimonials";
+import { reviews } from "@/features/shop/content";
 import { buildStoreJsonLd } from "@/features/shop/seo";
 
 export default async function Home() {
@@ -19,7 +20,7 @@ export default async function Home() {
         <Categories products={products} />
         <ProductGrid products={products} />
         <Promo products={products} />
-        <Testimonials />
+        {reviews.length > 0 && <Testimonials reviews={reviews} />}
       </main>
     </>
   );

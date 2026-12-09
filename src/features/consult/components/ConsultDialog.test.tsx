@@ -30,6 +30,9 @@ describe("consult dialog", async () => {
     vi.unstubAllGlobals();
   });
 
+  const giveConsent = (dialog: HTMLElement) =>
+    fireEvent.click(within(dialog).getByRole("checkbox", { name: /Chính sách bảo mật/ }));
+
   const renderDialog = () => {
     render(
       <MotionProvider>
@@ -53,6 +56,9 @@ describe("consult dialog", async () => {
 
   it("rejects a bad phone number without calling the API", () => {
     const dialog = renderDialog();
+    fireEvent.change(within(dialog).getByLabelText(/Tên của bạn/), {
+      target: { value: "An" },
+    });
     fireEvent.change(within(dialog).getByLabelText(/Số điện thoại/), {
       target: { value: "123" },
     });
@@ -61,11 +67,45 @@ describe("consult dialog", async () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("asks for the name before sending", () => {
+    const dialog = renderDialog();
+    fireEvent.change(within(dialog).getByLabelText(/Số điện thoại/), {
+      target: { value: "0912345678" },
+    });
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Gửi yêu cầu tư vấn" }),
+    );
+    expect(within(dialog).getByRole("alert").textContent).toContain("tên");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("asks for consent to the privacy policy before sending", () => {
+    const dialog = renderDialog();
+    fireEvent.change(within(dialog).getByLabelText(/Tên của bạn/), {
+      target: { value: "An" },
+    });
+    fireEvent.change(within(dialog).getByLabelText(/Số điện thoại/), {
+      target: { value: "0912345678" },
+    });
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Gửi yêu cầu tư vấn" }),
+    );
+    expect(within(dialog).getByRole("alert").textContent).toContain("Chính sách bảo mật");
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(
+      within(dialog).getByRole("link", { name: "Chính sách bảo mật" }).getAttribute("href"),
+    ).toBe("/privacy-policy");
+  });
+
   it("sends the request with the product slugs and confirms", async () => {
     const dialog = renderDialog();
+    fireEvent.change(within(dialog).getByLabelText(/Tên của bạn/), {
+      target: { value: "An" },
+    });
     fireEvent.change(within(dialog).getByLabelText(/Số điện thoại/), {
       target: { value: "0912 345 678" },
     });
+    giveConsent(dialog);
     fireEvent.click(within(dialog).getByRole("button", { name: "Gửi yêu cầu tư vấn" }));
 
     await waitFor(() =>
@@ -74,9 +114,10 @@ describe("consult dialog", async () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("/api/consult");
     expect(JSON.parse(init.body)).toEqual({
-      name: "",
+      name: "An",
       phone: "0912345678",
       website: "",
+      consent: true,
       items: [{ slug: first.slug }, { slug: second.slug }],
     });
   });
@@ -88,9 +129,13 @@ describe("consult dialog", async () => {
       }),
     );
     const dialog = renderDialog();
+    fireEvent.change(within(dialog).getByLabelText(/Tên của bạn/), {
+      target: { value: "An" },
+    });
     fireEvent.change(within(dialog).getByLabelText(/Số điện thoại/), {
       target: { value: "0912345678" },
     });
+    giveConsent(dialog);
     fireEvent.click(within(dialog).getByRole("button", { name: "Gửi yêu cầu tư vấn" }));
     await waitFor(() =>
       expect(within(dialog).getByRole("alert").textContent).toContain(
@@ -113,9 +158,13 @@ describe("consult dialog", async () => {
     fireEvent.click(screen.getByRole("button", { name: "Cần tư vấn" }));
     const dialog = screen.getByRole("dialog", { name: "Nhận tư vấn" });
     fireEvent.click(within(dialog).getByRole("radio", { name: other.label }));
+    fireEvent.change(within(dialog).getByLabelText(/Tên của bạn/), {
+      target: { value: "An" },
+    });
     fireEvent.change(within(dialog).getByLabelText(/Số điện thoại/), {
       target: { value: "0912345678" },
     });
+    giveConsent(dialog);
     fireEvent.click(
       within(dialog).getByRole("button", { name: "Gửi yêu cầu tư vấn" }),
     );
