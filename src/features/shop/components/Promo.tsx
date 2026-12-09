@@ -8,11 +8,12 @@ import {
 } from "motion/react";
 import Link from "next/link";
 import { useRef } from "react";
-import { COMBO_DISCOUNT_PERCENT, skinCareComboSlugs } from "../content";
+import { skinCareComboSlugs } from "../content";
 import { SPRING_SNAPPY } from "../motion";
 import { scrollToSectionOnClick } from "../scrollToSection";
 import { pickProductsBySlug, productHref, type Product } from "../products";
 import { buttonClass } from "./Button";
+import { CanvasBag } from "./CanvasBag";
 import { ProductThumbnail } from "./ProductThumbnail";
 import { Reveal } from "./Reveal";
 
@@ -49,48 +50,61 @@ export function Promo({ products }: { products: Product[] }) {
                 Combo sạch da
               </span>
               <h2 className="font-display mt-3 text-3xl font-semibold md:text-5xl">
-                Giảm {COMBO_DISCOUNT_PERCENT}% khi mua trọn bộ chăm da
+                Tặng túi vải canvas khi mua trọn bộ chăm da
               </h2>
               <p className="mt-4 max-w-md text-white/80">
-                Sữa rửa mặt, tẩy tế bào chết, kem chấm mụn và chống nắng. Tặng
-                kèm túi vải canvas.
+                Sữa rửa mặt, tẩy tế bào chết, kem chấm mụn và chống nắng.
               </p>
+              <div className="mt-6 flex max-w-md items-center gap-4 rounded-2xl bg-white/10 p-4 ring-1 ring-white/25 backdrop-blur-sm">
+                <CanvasBag className="w-16 shrink-0 md:w-20" />
+                <div className="leading-snug">
+                  <span className="text-[11px] font-bold tracking-widest text-sun uppercase">
+                    Quà tặng kèm
+                  </span>
+                  <p className="mt-1 font-semibold">Túi vải canvas</p>
+                  <p className="text-sm text-white/75">
+                    Dành cho khách mua trọn bộ chăm da.
+                  </p>
+                </div>
+              </div>
               <MotionLink
                 href="/#products"
                 onClick={scrollToSectionOnClick}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.96 }}
                 transition={SPRING_SNAPPY}
-                className={`${buttonClass("sun", "px-8 py-3.5")} mt-8`}
+                className={`${buttonClass("sun", "px-8 py-3.5")} mt-6`}
               >
-                Nhận ưu đãi
+                Xem sản phẩm
               </MotionLink>
             </div>
-            <ul className="mx-auto grid w-full max-w-sm grid-cols-2 gap-3 pb-6 md:gap-4">
-              {comboProducts.map((product, i) => (
-                <motion.li
-                  key={product.id}
-                  style={
-                    shouldReduceMotion
-                      ? undefined
-                      : { y: i % 2 === 0 ? leftColumnY : rightColumnY }
-                  }
-                  className={i % 2 === 1 ? "mt-6" : ""}
-                >
-                  <Link
-                    href={productHref(product)}
-                    aria-label={product.name}
-                    className="group relative block aspect-square overflow-hidden rounded-2xl shadow-xl ring-2 ring-white/40 transition hover:ring-sun"
+            <div className="relative mx-auto w-full max-w-sm pb-6">
+              <ul className="mx-auto grid w-full max-w-sm grid-cols-2 gap-3 md:gap-4">
+                {comboProducts.map((product, i) => (
+                  <motion.li
+                    key={product.id}
+                    style={
+                      shouldReduceMotion
+                        ? undefined
+                        : { y: i % 2 === 0 ? leftColumnY : rightColumnY }
+                    }
+                    className={i % 2 === 1 ? "mt-6" : ""}
                   >
-                    <ProductThumbnail
-                      product={product}
-                      sizes={PHOTO_SIZES}
-                      imageClassName="transition duration-500 ease-out group-hover:scale-110"
-                    />
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
+                    <Link
+                      href={productHref(product)}
+                      aria-label={product.name}
+                      className="group relative block aspect-square overflow-hidden rounded-2xl shadow-xl ring-2 ring-white/40 transition hover:ring-sun"
+                    >
+                      <ProductThumbnail
+                        product={product}
+                        sizes={PHOTO_SIZES}
+                        imageClassName="transition duration-500 ease-out group-hover:scale-110"
+                      />
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </Reveal>

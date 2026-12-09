@@ -7,7 +7,6 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CartProvider } from "@/features/shop/components/CartContext";
 import { getChatSuggestions } from "../api/chatData";
 import { FALLBACK_TEXT } from "../chatEngine";
 import { GREETING_TEXT } from "../hooks/useChat";
@@ -37,11 +36,7 @@ describe("ChatWidget", async () => {
   });
 
   const openChat = () => {
-    render(
-      <CartProvider>
-        <ChatWidget suggestions={suggestions} />
-      </CartProvider>,
-    );
+    render(<ChatWidget suggestions={suggestions} />);
     fireEvent.click(screen.getByRole("button", { name: "Mở chat tư vấn" }));
     return screen.getByRole("dialog", { name: /Chat tư vấn/ });
   };
@@ -86,7 +81,7 @@ describe("ChatWidget", async () => {
     fireEvent.submit(input.closest("form")!);
     await waitFor(() =>
       expect(
-        within(dialog).getByRole("button", { name: "Mở giỏ hàng" }),
+        within(dialog).getByRole("link", { name: "Nhắn Zalo tư vấn" }),
       ).toBeTruthy(),
     );
   });

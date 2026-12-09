@@ -13,14 +13,14 @@ import Link from "next/link";
 import logoMark from "../assets/logo-mark.png";
 import { navLinks } from "../content";
 import { SPRING_SNAPPY } from "../motion";
-import { CartDrawer } from "./CartDrawer";
+import { FavoritesDrawer } from "./FavoritesDrawer";
 import { FREE_SHIPPING_TEXT } from "../shipping";
-import { useCart } from "./CartContext";
+import { useFavorites } from "./FavoritesContext";
 import { ScrollProgress } from "./ScrollProgress";
 import { SectionLink } from "./SectionLink";
 
 export function Header() {
-  const { count, isOpen, toast, openCart } = useCart();
+  const { count, isOpen, toast, openFavorites } = useFavorites();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
@@ -93,17 +93,17 @@ export function Header() {
           </nav>
           <motion.button
             type="button"
-            onClick={openCart}
+            onClick={openFavorites}
             aria-expanded={isOpen}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             transition={SPRING_SNAPPY}
             className="cursor-pointer rounded-full bg-ink px-4 py-2 text-sm text-white shadow-sm"
           >
-            Giỏ hàng
+            Yêu thích
             <motion.span
               key={count}
-              data-testid="cart-count"
+              data-testid="favorites-count"
               initial={{ scale: 0.6 }}
               animate={{ scale: 1 }}
               transition={SPRING_SNAPPY}
@@ -132,11 +132,11 @@ export function Header() {
             >
               ✓
             </span>
-            <span>Đã thêm &quot;{toast}&quot; vào giỏ</span>
+            <span>Đã lưu &quot;{toast}&quot; vào yêu thích</span>
           </motion.div>
         )}
       </AnimatePresence>
-      <CartDrawer />
+      <FavoritesDrawer />
     </>
   );
 }

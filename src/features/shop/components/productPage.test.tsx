@@ -7,10 +7,10 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { getProducts } from "../api/products";
-import { getCartItemName } from "../cart";
+import { ConsultProvider } from "@/features/consult/components/ConsultContext";
 import { formatPrice, hasVariants } from "../products";
 import { FREE_SHIPPING_TEXT, FREE_SHIPPING_THRESHOLD } from "../shipping";
-import { CartProvider } from "./CartContext";
+import { FavoritesProvider } from "./FavoritesContext";
 import { Header } from "./Header";
 import { ProductDetails } from "./ProductDetails";
 import { ProductGallery } from "./ProductGallery";
@@ -24,10 +24,12 @@ describe("product detail page", async () => {
 
   const renderInfo = () =>
     render(
-      <CartProvider>
-        <Header />
-        <ProductInfo product={product} />
-      </CartProvider>,
+      <FavoritesProvider>
+        <ConsultProvider>
+          <Header />
+          <ProductInfo product={product} />
+        </ConsultProvider>
+      </FavoritesProvider>,
     );
 
   it("shows a single h1 with the product name and price", () => {
@@ -38,27 +40,36 @@ describe("product detail page", async () => {
     expect(container.textContent).toContain(formatPrice(product.price));
   });
 
-  it("adds the chosen quantity to the cart and limits the stepper", () => {
+  it("shows the consult button instead of buy buttons", () => {
     renderInfo();
-    const decrease = screen.getByRole("button", {
-      name: "Giảm số lượng",
-    }) as HTMLButtonElement;
-    expect(decrease.disabled).toBe(true);
-
-    fireEvent.click(screen.getByRole("button", { name: "Tăng số lượng" }));
-    fireEvent.click(screen.getByRole("button", { name: "Tăng số lượng" }));
-    expect(screen.getByLabelText("Số lượng").textContent).toBe("3");
-
-    fireEvent.click(screen.getAllByRole("button", { name: "Thêm vào giỏ" })[0]);
-    expect(screen.getByTestId("cart-count").textContent).toBe("3");
+    expect(screen.getByRole("button", { name: "Cần tư vấn" })).toBeTruthy();
   });
 
-  it("opens the cart when buying now", () => {
+  it("has no cart or buy buttons", () => {
     renderInfo();
-    fireEvent.click(screen.getByRole("button", { name: "Mua ngay" }));
-    expect(screen.getByRole("dialog", { name: "Giỏ hàng" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Mua ngay" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Thêm vào giỏ" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Tăng số lượng" })).toBeNull();
   });
 
+  it("toggles the product in the favorites collection", () => {
+    renderInfo();
+    const save = screen.getByRole("button", {
+      name: `Lưu ${product.name} vào yêu thích`,
+    });
+    expect(save.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(save);
+    expect(screen.getByTestId("favorites-count").textContent).toBe("1");
+    expect(
+      screen
+        .getByRole("button", { name: `Bỏ ${product.name} khỏi yêu thích` })
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
+    fireEvent.click(
+      screen.getByRole("button", { name: `Bỏ ${product.name} khỏi yêu thích` }),
+    );
+    expect(screen.getByTestId("favorites-count").textContent).toBe("0");
+  });
   it("shows the nationwide free-shipping promise", () => {
     const { container } = renderInfo();
     expect(container.textContent).toContain(FREE_SHIPPING_TEXT);
@@ -71,36 +82,26 @@ describe("product detail page", async () => {
     expect(screen.queryByRole("group", { name: "Chọn loại" })).toBeNull();
   });
 
-  it("adds the chosen variant as its own cart line", () => {
+  it("lets the visitor pick a variant", () => {
     const withVariants = products.find(hasVariants)!;
     const [first, second] = withVariants.variants;
     render(
-      <CartProvider>
-        <Header />
-        <ProductInfo product={withVariants} />
-      </CartProvider>,
+      <FavoritesProvider>
+        <ConsultProvider>
+          <Header />
+          <ProductInfo product={withVariants} />
+        </ConsultProvider>
+      </FavoritesProvider>,
     );
     const picker = screen.getByRole("group", { name: "Chọn loại" });
-    const firstRadio = within(picker).getByRole("radio", {
-      name: first.label,
-    }) as HTMLInputElement;
-    expect(firstRadio.checked).toBe(true);
+    const radio = (label: string) =>
+      within(picker).getByRole("radio", { name: label }) as HTMLInputElement;
+    expect(radio(first.label).checked).toBe(true);
 
-    fireEvent.click(screen.getByRole("button", { name: "Mua ngay" }));
-    fireEvent.click(within(picker).getByRole("radio", { name: second.label }));
-    fireEvent.click(screen.getByRole("button", { name: "Mua ngay" }));
-
-    const dialog = screen.getByRole("dialog", { name: "Giỏ hàng" });
-    expect(within(dialog).getAllByRole("listitem")).toHaveLength(2);
-    expect(dialog.textContent).toContain(first.label);
-    expect(dialog.textContent).toContain(second.label);
-    expect(
-      within(dialog).getByRole("button", {
-        name: `Xóa ${getCartItemName(withVariants, second)}`,
-      }),
-    ).toBeTruthy();
+    fireEvent.click(radio(second.label));
+    expect(radio(second.label).checked).toBe(true);
+    expect(radio(first.label).checked).toBe(false);
   });
-
   it("leaves out detail sections that have no data", () => {
     const withoutUsage = { ...product, usage: [], cautions: [] };
     render(<ProductDetails product={withoutUsage} />);

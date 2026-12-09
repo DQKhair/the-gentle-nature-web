@@ -112,14 +112,14 @@
         "freeship",
         "miễn phí"
       ],
-      "answer": "Tiệm miễn phí vận chuyển toàn quốc cho đơn hàng từ {{freeShippingThreshold}}. Bạn xem được số tiền còn thiếu ngay trong giỏ hàng.",
+      "answer": "Tiệm miễn phí vận chuyển toàn quốc cho đơn hàng từ {{freeShippingThreshold}}. Bạn nhắn Zalo để tiệm tư vấn thêm nhé.",
       "productSlugs": [],
-      "cta": "cart",
+      "cta": "zalo",
       "featured": true
     },
     {
       "id": "how-to-order",
-      "question": "Đặt hàng như thế nào?",
+      "question": "Muốn mua sản phẩm thì làm thế nào?",
       "keywords": [
         "đặt hàng",
         "mua hàng",
@@ -129,9 +129,9 @@
         "order",
         "đặt mua"
       ],
-      "answer": "Bạn bấm \"Thêm vào giỏ\" ở sản phẩm muốn mua rồi mở giỏ hàng để kiểm tra. Sau đó nhắn Fanpage của tiệm để được xác nhận đơn và thời gian giao hàng nhé.",
+      "answer": "Bạn bấm \"Cần tư vấn\" ở sản phẩm quan tâm và để lại số điện thoại, tiệm sẽ liên hệ tư vấn và hướng dẫn bạn các bước tiếp theo. Bạn cũng có thể bấm biểu tượng trái tim để lưu sản phẩm vào mục Yêu thích và xem lại sau.",
       "productSlugs": [],
-      "cta": "fanpage",
+      "cta": "zalo",
       "featured": true
     },
     {
@@ -142,11 +142,11 @@
         "trọn bộ",
         "bộ chăm da",
         "ưu đãi",
-        "giảm giá",
         "khuyến mãi",
-        "sale"
+        "túi vải",
+        "quà tặng"
       ],
-      "answer": "Combo sạch da gồm sữa rửa mặt, tẩy tế bào chết, kem chấm mụn và kem chống nắng. Mua trọn bộ được giảm {{comboDiscount}}%.",
+      "answer": "Combo sạch da gồm sữa rửa mặt, tẩy tế bào chết, kem chấm mụn và kem chống nắng. Khi mua trọn bộ, tiệm tặng kèm một túi vải canvas.",
       "productSlugs": [
         "sua-rua-mat-tinh-chat-trai-nhau-dh",
         "tay-te-bao-chet-ca-phe-dh-skin-uv",
@@ -189,9 +189,9 @@
         "facebook",
         "nhân viên"
       ],
-      "answer": "Bạn nhắn tin cho Fanpage Tiệm Mộc Lành để được tư vấn trực tiếp nhé.",
+      "answer": "Bạn bấm nút bên dưới để nhắn Zalo tư vấn của tiệm, hoặc nhắn Fanpage Tiệm Mộc Lành để được tư vấn trực tiếp nhé.",
       "productSlugs": [],
-      "cta": "fanpage",
+      "cta": "zalo",
       "featured": true
     },
     {

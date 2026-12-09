@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { SPRING_SNAPPY } from "../motion";
 import {
   discountPercent,
@@ -10,32 +10,18 @@ import {
   type Product,
   type ProductVariant,
 } from "../products";
-import { buttonClass } from "./Button";
 import { FREE_SHIPPING_TEXT } from "../shipping";
+import { ConsultButton } from "@/features/consult/components/ConsultButton";
+import { FavoriteButton } from "./FavoriteButton";
 import { VariantPicker } from "./VariantPicker";
-import { useCart } from "./CartContext";
-import { getCartItemName } from "../cart";
-
-const MIN_QUANTITY = 1;
-const MAX_QUANTITY = 10;
-const ADDED_FEEDBACK_MS = 1200;
-
-const stepperButton =
-  "flex h-11 w-11 cursor-pointer items-center justify-center text-lg text-ink transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink";
 
 export function ProductInfo({ product }: { product: Product }) {
   const category = getCategory(product.category);
-  const { add, openCart } = useCart();
-  const [quantity, setQuantity] = useState(MIN_QUANTITY);
   const [variant, setVariant] = useState<ProductVariant | undefined>(
     product.variants[0],
   );
-  const [justAdded, setJustAdded] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
   const actionsRef = useRef<HTMLDivElement>(null);
   const actionsVisible = useInView(actionsRef, { initial: true });
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const discount = discountPercent(product);
   const highlights = [
@@ -43,21 +29,6 @@ export function ProductInfo({ product }: { product: Product }) {
     product.suitableFor && `Phù hợp: ${product.suitableFor}`,
     product.origin && `Xuất xứ: ${product.origin}`,
   ].filter((text): text is string => Boolean(text));
-
-  const handleAdd = () => {
-    add(product, quantity, variant);
-    setJustAdded(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(
-      () => setJustAdded(false),
-      ADDED_FEEDBACK_MS,
-    );
-  };
-
-  const handleBuyNow = () => {
-    add(product, quantity, variant);
-    openCart();
-  };
 
   return (
     <div>
@@ -118,71 +89,11 @@ export function ProductInfo({ product }: { product: Product }) {
       )}
 
       <div ref={actionsRef} className="mt-7 flex flex-wrap items-center gap-3">
-        <div className="flex items-center overflow-hidden rounded-full border border-ink/15 bg-white">
-          <button
-            type="button"
-            aria-label="Giảm số lượng"
-            disabled={quantity <= MIN_QUANTITY}
-            onClick={() => setQuantity((q) => q - 1)}
-            className={stepperButton}
-          >
-            −
-          </button>
-          <output
-            aria-live="polite"
-            aria-label="Số lượng"
-            className="w-10 text-center font-semibold text-ink"
-          >
-            {quantity}
-          </output>
-          <button
-            type="button"
-            aria-label="Tăng số lượng"
-            disabled={quantity >= MAX_QUANTITY}
-            onClick={() => setQuantity((q) => q + 1)}
-            className={stepperButton}
-          >
-            +
-          </button>
-        </div>
-
-        <motion.button
-          type="button"
-          onClick={handleAdd}
-          disabled={!product.inStock}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.96 }}
-          transition={SPRING_SNAPPY}
-          className={buttonClass(
-            "dark",
-            "min-w-44 flex-1 cursor-pointer px-6 py-3",
-          )}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={justAdded ? "added" : "idle"}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.16 }}
-              className="block"
-            >
-              {justAdded ? "✓ Đã thêm vào giỏ" : "Thêm vào giỏ"}
-            </motion.span>
-          </AnimatePresence>
-        </motion.button>
-
-        <motion.button
-          type="button"
-          onClick={handleBuyNow}
-          disabled={!product.inStock}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.96 }}
-          transition={SPRING_SNAPPY}
-          className={buttonClass("sun", "cursor-pointer px-6 py-3")}
-        >
-          Mua ngay
-        </motion.button>
+        <ConsultButton
+          selections={[{ product, variant }]}
+          className="min-w-44 flex-1 px-6 py-3"
+        />
+        <FavoriteButton product={product} />
       </div>
 
       <ul className="mt-7 grid gap-2 text-sm text-muted">
@@ -209,21 +120,16 @@ export function ProductInfo({ product }: { product: Product }) {
             className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-black/5 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur-md md:hidden"
           >
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs text-muted">
-                {getCartItemName(product, variant)}
-              </div>
+              <div className="truncate text-xs text-muted">{product.name}</div>
               <div className="font-bold text-ink">
-                {formatPrice(product.price * quantity)}
+                {formatPrice(product.price)}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={handleAdd}
-              disabled={!product.inStock}
-              className={buttonClass("dark", "cursor-pointer px-6 py-3")}
-            >
-              Thêm vào giỏ
-            </button>
+            <ConsultButton
+              selections={[{ product, variant }]}
+              className="px-6 py-3"
+            />
+            <FavoriteButton product={product} />
           </motion.div>
         )}
       </AnimatePresence>

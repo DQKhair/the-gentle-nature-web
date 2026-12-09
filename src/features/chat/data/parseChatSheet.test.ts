@@ -42,12 +42,12 @@ describe("parseChatRows", () => {
             question: "Hỏi",
             answer: "Đáp",
             productSlugs: "khong-co",
-            cta: "zalo",
+            cta: "email",
           },
           { id: "t1", question: "", answer: "Đáp" },
         ],
         slugs,
       ),
-    ).toThrow(/khong-co[\s\S]*zalo[\s\S]*thiếu question[\s\S]*bị trùng/);
+    ).toThrow(/khong-co[\s\S]*email[\s\S]*thiếu question[\s\S]*bị trùng/);
   });
 });

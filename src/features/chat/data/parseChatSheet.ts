@@ -15,7 +15,7 @@ export const CHAT_COLUMNS = [
   "featured",
 ] as const;
 
-const CTA_VALUES: ChatCta[] = ["fanpage", "cart"];
+const CTA_VALUES: ChatCta[] = ["fanpage", "zalo"];
 const YES = ["true", "1", "yes", "có", "co", "x"];
 
 /**

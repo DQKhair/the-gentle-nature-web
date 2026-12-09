@@ -9,7 +9,7 @@ export async function generateStaticParams() {
 }
 
 /** GET /api/products/:slug returns one product, or 404 when the slug is unknown. */
-export async function GET(_request: Request, { params }: RouteContext<"/api/products/[slug]">) {
+export async function GET(_request: Request, { params }: RouteContext<"/api/products/[slug]">) {  
   const product = await getProductBySlug((await params).slug);
   if (!product) return Response.json({ message: "Không tìm thấy sản phẩm" }, { status: 404 });
   return Response.json({ product });

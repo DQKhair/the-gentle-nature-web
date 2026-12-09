@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site";
-import { useCart } from "@/features/shop/components/CartContext";
 import { SPRING_SNAPPY } from "@/features/shop/motion";
 import { MAX_MESSAGE_LENGTH, suggestTopics } from "../chatEngine";
 import { useChat } from "../hooks/useChat";
@@ -24,12 +23,11 @@ export function ChatWidget({ suggestions }: { suggestions: ChatSuggestion[] }) {
   const [draft, setDraft] = useState("");
   const [showTeaser, setShowTeaser] = useState(false);
   const { messages, isTyping, send } = useChat(suggestTopics("", suggestions));
-  const { openCart } = useCart();
   const pathname = usePathname();
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // product pages show a sticky "add to cart" bar at the bottom on phones
+  // product pages show a sticky "Cần tư vấn" bar at the bottom on phones
   const raiseOnMobile = pathname.startsWith("/products/");
   const typedSuggestions = draft.trim()
     ? suggestTopics(draft, suggestions)
@@ -72,11 +70,6 @@ export function ChatWidget({ suggestions }: { suggestions: ChatSuggestion[] }) {
     if (!message) return;
     setDraft("");
     send({ message }, message);
-  };
-
-  const handleOpenCart = () => {
-    setIsOpen(false);
-    openCart();
   };
 
   const lastBotId = messages.findLast((message) => message.role === "bot")?.id;
@@ -194,7 +187,6 @@ export function ChatWidget({ suggestions }: { suggestions: ChatSuggestion[] }) {
                         reply={message.reply}
                         showSuggestions={message.id === lastBotId && !isTyping}
                         onSuggestion={askSuggestion}
-                        onOpenCart={handleOpenCart}
                         onNavigate={() => setIsOpen(false)}
                       />
                     </>

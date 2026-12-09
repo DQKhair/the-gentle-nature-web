@@ -1,4 +1,3 @@
-import { COMBO_DISCOUNT_PERCENT } from "../shop/content";
 import {
   categories,
   formatPrice,
@@ -23,11 +22,10 @@ const MAX_FOLLOW_UPS = 3;
 const MAX_PRODUCTS = 4;
 
 export const FALLBACK_TEXT =
-  "Xin lỗi bạn, hiện tại hệ thống chưa tìm thấy thông tin phù hợp với câu hỏi này. Bạn thử chọn một câu gợi ý bên dưới hoặc nhắn Fanpage để tiệm hỗ trợ trực tiếp nhé.";
+  "Xin lỗi bạn, hiện tại hệ thống chưa tìm thấy thông tin phù hợp với câu hỏi này. Bạn thử chọn một câu gợi ý bên dưới hoặc nhắn Zalo hoặc Fanpage để tiệm hỗ trợ trực tiếp nhé.";
 
 const PLACEHOLDERS: Record<string, string> = {
   "{{freeShippingThreshold}}": formatPrice(FREE_SHIPPING_THRESHOLD),
-  "{{comboDiscount}}": String(COMBO_DISCOUNT_PERCENT),
 };
 
 /** Replaces {{...}} tokens so answers in Excel never repeat numbers that live in code. */

@@ -8,6 +8,7 @@ import { FacebookLink } from "./FacebookLink";
 import { NewsletterForm } from "./NewsletterForm";
 import { Reveal } from "./Reveal";
 import { SectionLink } from "./SectionLink";
+import { ZaloLink } from "./ZaloLink";
 
 const linkClass =
   "inline-block transition duration-200 hover:translate-x-1 hover:text-white";
@@ -79,10 +80,20 @@ export function Footer() {
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
             Sản phẩm chăm sóc cơ thể và gia đình từ thành phần thiên nhiên.
           </p>
-          <FacebookLink
-            variant="icon"
-            className="mt-5 bg-white/10 text-white hover:bg-[#1877f2]"
-          />
+          <div className="mt-5 flex flex-col items-start gap-2">
+            {siteConfig.zaloContacts.map(({ phone, label }) => (
+              <ZaloLink
+                key={phone}
+                phone={phone}
+                label={label}
+                className="bg-white/10 text-white hover:bg-white/20"
+              />
+            ))}
+            <FacebookLink
+              variant="pill"
+              className="min-h-11 bg-white/10 text-white hover:bg-[#1877f2]"
+            />
+          </div>
         </Reveal>
         <Reveal delay={80}>
           <FooterColumn title="Sản phẩm" links={categoryLinks} />
@@ -100,10 +111,6 @@ export function Footer() {
           <span>
             © 2026 {siteConfig.localName} - {siteConfig.name}.
           </span>
-          <FacebookLink
-            variant="pill"
-            className="text-white/75 hover:text-white"
-          />
         </div>
       </div>
     </footer>

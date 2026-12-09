@@ -8,20 +8,12 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { getProducts } from "../api/products";
-import {
-  COMBO_DISCOUNT_PERCENT,
-  heroSlides,
-  reviews,
-  skinCareComboSlugs,
-} from "../content";
-import {
-  categories,
-  filterProducts,
-  formatPrice,
-  hasVariants,
-} from "../products";
-import { CartProvider } from "./CartContext";
+import { ConsultProvider } from "@/features/consult/components/ConsultContext";
+import { siteConfig, getZaloUrl } from "@/lib/site";
+import { heroSlides, reviews, skinCareComboSlugs } from "../content";
+import { categories, filterProducts } from "../products";
 import { Categories } from "./Categories";
+import { FavoritesProvider } from "./FavoritesContext";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { HeroSlider } from "./HeroSlider";
@@ -38,10 +30,12 @@ describe("ProductGrid", async () => {
   const renderShop = () =>
     render(
       <MotionProvider>
-        <CartProvider>
-          <Header />
-          <ProductGrid products={products} />
-        </CartProvider>
+        <FavoritesProvider>
+          <ConsultProvider>
+            <Header />
+            <ProductGrid products={products} />
+          </ConsultProvider>
+        </FavoritesProvider>
       </MotionProvider>,
     );
 
@@ -61,105 +55,57 @@ describe("ProductGrid", async () => {
     );
   });
 
-  it("asks for the variant in a popup before adding a product that has variants", async () => {
+  it("gives every card a consult button and no cart button", () => {
     renderShop();
-    const product = products.find(hasVariants)!;
-    const [, second] = product.variants;
-    const card = screen
-      .getAllByRole("article")
-      .find((article) => within(article).queryByText(product.name))!;
-    fireEvent.click(within(card).getByRole("button", { name: "Thêm vào giỏ" }));
-
-    const dialog = screen.getByRole("dialog", { name: product.name });
-    expect(screen.getByTestId("cart-count").textContent).toBe("0");
-    fireEvent.click(within(dialog).getByRole("radio", { name: second.label }));
-    fireEvent.click(
-      within(dialog).getByRole("button", { name: "Thêm vào giỏ" }),
-    );
-
-    await waitFor(() =>
-      expect(screen.queryByRole("dialog", { name: product.name })).toBeNull(),
-    );
-    expect(screen.getByTestId("cart-count").textContent).toBe("1");
-    expect(screen.getByRole("status").textContent).toContain(second.label);
+    for (const card of screen.getAllByRole("article")) {
+      expect(
+        within(card).getByRole("button", { name: "Cần tư vấn" }),
+      ).toBeTruthy();
+      expect(within(card).queryByRole("button", { name: /giỏ/i })).toBeNull();
+    }
   });
 
-  it("closes the variant popup without adding anything", async () => {
-    renderShop();
-    const product = products.find(hasVariants)!;
-    const card = screen
-      .getAllByRole("article")
-      .find((article) => within(article).queryByText(product.name))!;
-    fireEvent.click(within(card).getByRole("button", { name: "Thêm vào giỏ" }));
-    fireEvent.click(screen.getByRole("button", { name: "Hủy" }));
-    await waitFor(() =>
-      expect(screen.queryByRole("dialog", { name: product.name })).toBeNull(),
-    );
-    expect(screen.getByTestId("cart-count").textContent).toBe("0");
-  });
-
-  it("adds to cart, updates the count and shows a toast", () => {
+  it("saves a product to favorites, updates the count and shows a toast", () => {
     renderShop();
     const [first] = screen.getAllByRole("article");
     fireEvent.click(
-      within(first).getByRole("button", { name: "Thêm vào giỏ" }),
+      within(first).getByRole("button", { name: /^Lưu .* vào yêu thích$/ }),
     );
-    expect(screen.getByTestId("cart-count").textContent).toBe("1");
-    expect(screen.getByRole("status").textContent).toContain("Đã thêm");
+    expect(screen.getByTestId("favorites-count").textContent).toBe("1");
+    expect(screen.getByRole("status").textContent).toContain("Đã lưu");
   });
 
-  it("opens CartDrawer, updates item quantities, removes items, and closes", async () => {
+  it("lists saved products in the favorites drawer, removes them and closes", async () => {
     renderShop();
     const firstProduct = filterProducts(products, "all")[0];
     const [firstCard] = screen.getAllByRole("article");
     fireEvent.click(
-      within(firstCard).getByRole("button", { name: "Thêm vào giỏ" }),
+      within(firstCard).getByRole("button", { name: /^Lưu .* vào yêu thích$/ }),
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Giỏ hàng/ }));
-    const dialog = screen.getByRole("dialog", { name: "Giỏ hàng" });
+    fireEvent.click(screen.getByRole("button", { name: /Yêu thích/ }));
+    const dialog = screen.getByRole("dialog", {
+      name: "Bộ sưu tập yêu thích",
+    });
     expect(within(dialog).getByText(firstProduct.name)).toBeTruthy();
-    expect(within(dialog).getByTestId("cart-subtotal").textContent).toBe(
-      formatPrice(firstProduct.price),
-    );
+    expect(within(dialog).getByRole("button", { name: "Cần tư vấn" })).toBeTruthy();
 
     fireEvent.click(
       within(dialog).getByRole("button", {
-        name: `Tăng số lượng ${firstProduct.name}`,
+        name: `Bỏ ${firstProduct.name} khỏi yêu thích`,
       }),
     );
-    expect(screen.getByTestId("cart-count").textContent).toBe("2");
-    expect(within(dialog).getByTestId("cart-subtotal").textContent).toBe(
-      formatPrice(firstProduct.price * 2),
-    );
-
-    fireEvent.click(
-      within(dialog).getByRole("button", {
-        name: `Giảm số lượng ${firstProduct.name}`,
-      }),
-    );
-    expect(screen.getByTestId("cart-count").textContent).toBe("1");
-
-    fireEvent.click(
-      within(dialog).getByRole("button", { name: `Xóa ${firstProduct.name}` }),
-    );
-    expect(screen.getByTestId("cart-count").textContent).toBe("0");
-    expect(within(dialog).getByText("Giỏ hàng đang trống")).toBeTruthy();
+    expect(screen.getByTestId("favorites-count").textContent).toBe("0");
+    expect(within(dialog).getByText("Bạn chưa lưu sản phẩm nào")).toBeTruthy();
 
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() =>
-      expect(screen.queryByRole("dialog", { name: "Giỏ hàng" })).toBeNull(),
-    );
-
-    fireEvent.click(screen.getByRole("button", { name: /Giỏ hàng/ }));
-    expect(screen.getByRole("dialog", { name: "Giỏ hàng" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Đóng giỏ hàng" }));
-    await waitFor(() =>
-      expect(screen.queryByRole("dialog", { name: "Giỏ hàng" })).toBeNull(),
+      expect(
+        screen.queryByRole("dialog", { name: "Bộ sưu tập yêu thích" }),
+      ).toBeNull(),
     );
   });
 });
-
 describe("HeroSlider", async () => {
   const products = await getProducts();
 
@@ -216,11 +162,13 @@ describe("home sections with product photos", async () => {
     );
   });
 
-  it("shows the combo discount from one constant", () => {
+  it("offers a canvas bag with the combo and no percentage discount", () => {
     render(<Promo products={products} />);
-    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
-      `Giảm ${COMBO_DISCOUNT_PERCENT}% khi mua trọn bộ chăm da`,
+    const heading = screen.getByRole("heading", { level: 2 });
+    expect(heading.textContent).toBe(
+      "Tặng túi vải canvas khi mua trọn bộ chăm da",
     );
+    expect(heading.textContent).not.toContain("%");
   });
 
   it("shows every combo product in the offer banner, linked to its page", () => {
@@ -268,9 +216,9 @@ describe("NewsletterForm", () => {
 describe("brand logo", () => {
   it("links the header logo to the top of the page with an accessible name", () => {
     render(
-      <CartProvider>
+      <FavoritesProvider>
         <Header />
-      </CartProvider>,
+      </FavoritesProvider>,
     );
     expect(screen.getByRole("link", { name: /Tiệm Mộc Lành/ })).toBeTruthy();
   });
@@ -278,5 +226,16 @@ describe("brand logo", () => {
   it("shows the full logo with alt text in the footer", () => {
     render(<Footer />);
     expect(screen.getByAltText(/Logo Tiệm Mộc Lành/)).toBeTruthy();
+  });
+
+  it("links both Zalo accounts in the footer", () => {
+    render(<Footer />);
+    for (const { phone, label } of siteConfig.zaloContacts) {
+      expect(
+        screen
+          .getByRole("link", { name: label })
+          .getAttribute("href"),
+      ).toBe(getZaloUrl(phone));
+    }
   });
 });

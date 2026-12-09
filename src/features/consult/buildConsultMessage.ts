@@ -1,0 +1,30 @@
+import { formatPrice, type Product } from "../shop/products";
+import type { ConsultRequest } from "./consultRequest";
+
+/** Visitor text goes into a plain-text message, so line breaks are flattened to keep the layout intact. */
+const toSingleLine = (text: string) =>
+  text.replaceAll("\r", " ").replaceAll("\n", " ");
+
+/** Builds the plain-text message the shop receives for a consult request. */
+export function buildConsultMessage(
+  request: ConsultRequest,
+  products: Product[],
+): string {
+  const lines = request.items.flatMap(({ slug, variantId }) => {
+    const product = products.find((candidate) => candidate.slug === slug);
+    if (!product) return [];
+    const variant = product.variants.find(({ id }) => id === variantId);
+    const variantText = variant ? ` (${variant.label})` : "";
+    return [
+      `- ${product.name}${variantText}, ${product.size}: ${formatPrice(product.price)}`,
+    ];
+  });
+
+  return [
+    "Bạn có 1 yêu cầu tư vấn mới từ website Tiệm Mộc Lành:",
+    `Tên khách hàng: ${toSingleLine(request.name) || "(không để tên)"}`,
+    `Số điện thoại: ${request.phone}`,
+    "Sản phẩm quan tâm:",
+    ...lines,
+  ].join("\n");
+}

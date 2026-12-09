@@ -63,7 +63,7 @@ describe("chat answers", async () => {
     const reply = buildReply({ topicId: "shipping-fee" }, topics, products);
     expect(reply.text).toContain(formatPrice(FREE_SHIPPING_THRESHOLD));
     expect(reply.text).not.toContain("{{");
-    expect(reply.cta).toBe("cart");
+    expect(reply.cta).toBe("zalo");
 
     const acne = buildReply({ topicId: "oily-acne-skin" }, topics, products);
     expect(acne.products.map((p) => p.slug)).toContain(
@@ -71,6 +71,18 @@ describe("chat answers", async () => {
     );
     expect(acne.products[0].href.startsWith("/products/")).toBe(true);
     expect(acne.suggestions.some((s) => s.id === "oily-acne-skin")).toBe(false);
+  });
+
+  it("offers the Zalo button in the contact answer without printing numbers", () => {
+    const reply = buildReply({ topicId: "talk-to-shop" }, topics, products);
+    expect(reply.cta).toBe("zalo");
+    expect(reply.text).not.toMatch(/\d{9}/);
+  });
+
+  it("offers a canvas bag and no percentage discount with the combo", () => {
+    const reply = buildReply({ topicId: "skin-care-combo" }, topics, products);
+    expect(reply.text).toContain("túi vải canvas");
+    expect(reply.text).not.toContain("%");
   });
 
   it("falls back to products of a category named in the message", () => {

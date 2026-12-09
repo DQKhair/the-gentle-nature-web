@@ -9,7 +9,6 @@ import {
   type CategoryFilter,
   type Product,
 } from "../products";
-import { useCart } from "./CartContext";
 import { ProductCard } from "./ProductCard";
 import { SectionHeading } from "./SectionHeading";
 
@@ -20,7 +19,6 @@ const filters: { id: CategoryFilter; name: string }[] = [
 
 export function ProductGrid({ products }: { products: Product[] }) {
   const [active, setActive] = useState<CategoryFilter>("all");
-  const { add } = useCart();
 
   return (
     <section id="products" className="bg-cream py-20">
@@ -63,12 +61,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
           className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4"
         >
           {filterProducts(products, active).map((product, i) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              index={i}
-              onAdd={add}
-            />
+            <ProductCard key={product.id} product={product} index={i} />
           ))}
         </motion.div>
       </div>

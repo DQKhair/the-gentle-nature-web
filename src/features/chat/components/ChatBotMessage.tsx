@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FacebookLink } from "@/features/shop/components/FacebookLink";
+import { ZaloChatLink } from "@/features/shop/components/ZaloChatLink";
 import { formatPrice } from "@/features/shop/products";
 import type { ChatReply, ChatSuggestion } from "../types";
 import { SuggestionChips } from "./SuggestionChips";
@@ -12,7 +13,6 @@ type Props = {
   /** Only the latest reply offers clickable follow-up questions. */
   showSuggestions: boolean;
   onSuggestion: (suggestion: ChatSuggestion) => void;
-  onOpenCart: () => void;
   onNavigate: () => void;
 };
 
@@ -20,7 +20,6 @@ export function ChatBotMessage({
   reply,
   showSuggestions,
   onSuggestion,
-  onOpenCart,
   onNavigate,
 }: Props) {
   return (
@@ -72,14 +71,8 @@ export function ChatBotMessage({
           className="bg-[#1877f2] text-white shadow-sm"
         />
       )}
-      {reply.cta === "cart" && (
-        <button
-          type="button"
-          onClick={onOpenCart}
-          className="cursor-pointer rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5"
-        >
-          Mở giỏ hàng
-        </button>
+      {reply.cta === "zalo" && (
+        <ZaloChatLink className="px-5 py-2.5" />
       )}
 
       {showSuggestions && reply.suggestions.length > 0 && (

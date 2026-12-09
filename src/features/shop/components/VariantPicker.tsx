@@ -7,6 +7,8 @@ type Props = {
   variants: ProductVariant[];
   selectedId: string;
   onChange: (variant: ProductVariant) => void;
+  /** Spacing above the picker. */
+  className?: string;
 };
 
 const PILL_BASE =
@@ -26,9 +28,10 @@ export function VariantPicker({
   variants,
   selectedId,
   onChange,
+  className = "mt-6",
 }: Props) {
   return (
-    <fieldset className="mt-6">
+    <fieldset className={className}>
       <legend className="text-sm font-semibold text-ink">Chọn loại</legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {variants.map((variant) => (

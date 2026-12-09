@@ -14,9 +14,6 @@ export const trustItems = [
   "Đã kiểm nghiệm da liễu",
 ] as const;
 
-/** Discount shown on the offer banner when buying the whole clean-skin combo. */
-export const COMBO_DISCOUNT_PERCENT = 10;
-
 /** Products in the clean-skin combo, used by the hero slide and the offer banner. */
 export const skinCareComboSlugs = [
   "sua-rua-mat-tinh-chat-trai-nhau-dh",
@@ -42,7 +39,7 @@ export const heroSlides: HeroSlide[] = [
     tag: "Chăm sóc tóc",
     title: "Mái tóc khỏe từ thiên nhiên",
     text: "Dầu gội bồ kết, gừng và tinh dầu bưởi. Sạch da đầu, tóc suôn mượt không cần dầu xả.",
-    cta: "Mua dầu gội",
+    cta: "Xem dầu gội",
     gradient: "from-[#e4f1df] via-[#f3f8ef] to-[#d6ead2]",
     productSlugs: ["dau-goi-thao-moc-hoa-vuong", "sua-tam-moon-kiss-ngoc-trai"],
   },
@@ -50,7 +47,7 @@ export const heroSlides: HeroSlide[] = [
     tag: "Bảo vệ da mỗi ngày",
     title: "Chống nắng mỗi ngày, da sáng khỏe",
     text: "SPF50+ PA+++ bảo vệ da trước tia UVA/UVB, dưỡng ẩm và làm sáng nhẹ.",
-    cta: "Mua chống nắng",
+    cta: "Xem kem chống nắng",
     gradient: "from-[#fff3cf] via-[#fffaf0] to-[#fde8a8]",
     productSlugs: [
       "kem-chong-nang-antisun-spf50",
