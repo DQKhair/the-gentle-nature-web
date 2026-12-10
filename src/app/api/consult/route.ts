@@ -1,7 +1,5 @@
-import {
-  sendTelegramMessage,
-  TelegramNotConfiguredError,
-} from "@/features/consult/api/telegram";
+import { NotifierNotConfiguredError } from "@/features/consult/api/NotifierNotConfiguredError";
+import { sendConsultNotification } from "@/features/consult/api/sendConsultNotification";
 import { buildConsultMessage } from "@/features/consult/buildConsultMessage";
 import {
   isHoneypotFilled,
@@ -44,9 +42,9 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendTelegramMessage(buildConsultMessage(consultRequest, products));
+    await sendConsultNotification(buildConsultMessage(consultRequest, products));
   } catch (error) {
-    if (error instanceof TelegramNotConfiguredError) {
+    if (error instanceof NotifierNotConfiguredError) {
       return Response.json(
         { message: "Chức năng gửi yêu cầu chưa được cấu hình" },
         { status: 503 },

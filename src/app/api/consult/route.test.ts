@@ -71,4 +71,39 @@ describe("POST /api/consult", async () => {
     fetchMock.mockResolvedValue(new Response("{}", { status: 500 }));
     expect((await post(validBody)).status).toBe(502);
   });
+
+  it("sends through Zalo when CONSULT_CHANNEL is zalo", async () => {
+    vi.stubEnv("CONSULT_CHANNEL", "zalo");
+    vi.stubEnv("ZALO_BOT_TOKEN", "zalo-token");
+    vi.stubEnv("ZALO_CHAT_ID", "abc.xyz");
+
+    expect((await post(validBody)).status).toBe(200);
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("https://bot-api.zaloplatforms.com/botzalo-token/sendMessage");
+    const sent = JSON.parse(init.body);
+    expect(sent.chat_id).toBe("abc.xyz");
+    expect(sent.text).toContain("0912345678");
+  });
+
+  it("answers 503 when Zalo is selected but not configured", async () => {
+    vi.stubEnv("CONSULT_CHANNEL", "zalo");
+    expect((await post(validBody)).status).toBe(503);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("answers 502 when Zalo reports ok: false", async () => {
+    vi.stubEnv("CONSULT_CHANNEL", "zalo");
+    vi.stubEnv("ZALO_BOT_TOKEN", "zalo-token");
+    vi.stubEnv("ZALO_CHAT_ID", "abc.xyz");
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ ok: false, description: "bad" }), { status: 200 }),
+    );
+    expect((await post(validBody)).status).toBe(502);
+  });
+
+  it("answers 502 for an unknown CONSULT_CHANNEL", async () => {
+    vi.stubEnv("CONSULT_CHANNEL", "sms");
+    expect((await post(validBody)).status).toBe(502);
+  });
 });
