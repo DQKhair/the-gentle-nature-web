@@ -3,6 +3,14 @@ const httpsUrlOrUndefined = (value: string | undefined) =>
 
 type ZaloContact = { label: string; phone: string };
 
+const GA_ID_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-";
+
+/** A Google Analytics 4 measurement id such as "G-ABC123XYZ9". Anything else is ignored. */
+const measurementIdOrUndefined = (value: string | undefined) =>
+  value?.startsWith("G-") && [...value].every((ch) => GA_ID_CHARS.includes(ch))
+    ? value
+    : undefined;
+
 const emailOrUndefined = (value: string | undefined) =>
   value?.includes("@") ? value : undefined;
 
@@ -24,6 +32,10 @@ export const siteConfig = {
     { label: "Zalo tư vấn", phone: zaloConsultPhone },
     { label: "Zalo hỗ trợ", phone: zaloSupportPhone },
   ].filter((contact): contact is ZaloContact => Boolean(contact.phone)),
+  /** Google Analytics 4 measurement id. Set NEXT_PUBLIC_GA_MEASUREMENT_ID in the host environment; nothing is tracked while it is empty. */
+  googleAnalyticsId: measurementIdOrUndefined(
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
+  ),
   /** Support email. Set NEXT_PUBLIC_SUPPORT_EMAIL in .env.local; the links are hidden while it is empty. */
   supportEmail: emailOrUndefined(process.env.NEXT_PUBLIC_SUPPORT_EMAIL),
 };

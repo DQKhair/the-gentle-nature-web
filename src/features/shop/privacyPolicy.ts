@@ -16,6 +16,7 @@ export const privacyPolicySections: PolicySection[] = [
       "Khi bạn gửi yêu cầu tư vấn, Tiệm nhận tên và số điện thoại bạn nhập, cùng tên sản phẩm (và loại sản phẩm) bạn quan tâm.",
       "Website không yêu cầu bạn tạo tài khoản. Danh sách Yêu thích chỉ lưu tạm trên trình duyệt của bạn và không được gửi cho Tiệm.",
       "Máy chủ lưu trữ website có thể ghi nhật ký truy cập kỹ thuật theo cách thông thường, ví dụ địa chỉ IP và loại trình duyệt, để vận hành và bảo mật website.",
+      "Website dùng Google Analytics để thống kê lượt truy cập. Công cụ này dùng cookie để ghi nhận dữ liệu thống kê như trang đã xem, thiết bị, trình duyệt và khu vực truy cập. Tên và số điện thoại bạn nhập trong form tư vấn không được gửi vào Google Analytics.",
     ],
   },
   {
@@ -37,6 +38,7 @@ export const privacyPolicySections: PolicySection[] = [
     paragraphs: [
       "Yêu cầu tư vấn của bạn được gửi tới chủ Tiệm qua hệ thống và dịch vụ nhắn tin mà Tiệm sử dụng. Máy chủ của các hệ thống này có thể đặt ở ngoài Việt Nam.",
       "Tiệm không bán thông tin của bạn và không chia sẻ cho bên thứ ba vì mục đích thương mại.",
+      "Dữ liệu thống kê truy cập được gửi tới Google để xử lý, máy chủ của Google có thể đặt ở ngoài Việt Nam. Bạn có thể tắt cookie trong trình duyệt hoặc cài tiện ích tắt theo dõi của Google Analytics (Google Analytics Opt-out Browser Add-on) nếu không muốn được thống kê.",
     ],
   },
   {

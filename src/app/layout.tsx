@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
+import { GoogleAnalytics } from "@/features/shop/components/GoogleAnalytics";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -32,14 +33,25 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: "/",
   },
-  twitter: { card: "summary_large_image", title: HOME_TITLE, description: siteConfig.description },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: siteConfig.description,
+  },
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" data-scroll-behavior="smooth" className={`${body.variable} ${heading.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html
+      lang="vi"
+      data-scroll-behavior="smooth"
+      className={`${body.variable} ${heading.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">
+        {children}
+        <GoogleAnalytics />
+      </body>
     </html>
   );
 }
