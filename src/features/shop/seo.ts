@@ -28,15 +28,16 @@ export function buildStoreJsonLd(products: Product[]) {
     "@graph": [
       {
         "@type": "Organization",
-        name: siteConfig.name,
-        alternateName: siteConfig.localName,
+        name: siteConfig.localName,
+        alternateName: siteConfig.name,
         url: siteConfig.url,
         logo: absoluteUrl("/icon.png"),
         ...(siteConfig.facebookUrl && { sameAs: [siteConfig.facebookUrl] }),
       },
       {
         "@type": "WebSite",
-        name: siteConfig.name,
+        name: siteConfig.localName,
+        alternateName: siteConfig.name,
         url: siteConfig.url,
         inLanguage: "vi-VN",
       },

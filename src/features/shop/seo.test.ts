@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "@/lib/site";
 import { getProducts } from "./api/products";
 import { buildProductJsonLd, buildStoreJsonLd, serializeJsonLd } from "./seo";
 
@@ -17,6 +18,17 @@ describe("structured data", async () => {
     expect(
       list.itemListElement.every((item) => item.url.includes("/products/")),
     ).toBe(true);
+  });
+
+  it("names the organization and the website after the local brand people search for", () => {
+    expect(store[0]).toMatchObject({
+      name: siteConfig.localName,
+      alternateName: siteConfig.name,
+    });
+    expect(store[1]).toMatchObject({
+      name: siteConfig.localName,
+      alternateName: siteConfig.name,
+    });
   });
 
   it("describes a product with a VND offer and a breadcrumb", () => {

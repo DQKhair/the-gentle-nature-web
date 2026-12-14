@@ -14,23 +14,25 @@ const heading = Playfair_Display({
   subsets: ["latin", "vietnamese"],
 });
 
+const HOME_TITLE = `${siteConfig.localName} | Sản phẩm thiên nhiên cho cơ thể và gia đình`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Sản phẩm thiên nhiên cho cơ thể và gia đình`,
-    template: `%s | ${siteConfig.name}`,
+    default: HOME_TITLE,
+    template: `%s | ${siteConfig.localName}`,
   },
   description: siteConfig.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: siteConfig.name,
+    siteName: siteConfig.localName,
     locale: siteConfig.locale,
-    title: siteConfig.name,
+    title: HOME_TITLE,
     description: siteConfig.description,
     url: "/",
   },
-  twitter: { card: "summary_large_image", title: siteConfig.name, description: siteConfig.description },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: siteConfig.description },
   robots: { index: true, follow: true },
 };
 

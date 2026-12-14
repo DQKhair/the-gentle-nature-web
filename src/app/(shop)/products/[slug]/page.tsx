@@ -30,24 +30,25 @@ export async function generateMetadata({
   const product = await getProductBySlug((await params).slug);
   if (!product) return {};
   const url = productHref(product);
+  const title = `${product.name} - ${product.size}`;
   const image = getPrimaryImage(product);
   const images = image
     ? [{ url: image.src, width: 1200, height: 1200, alt: image.alt }]
     : undefined;
   return {
-    title: product.name,
+    title,
     description: product.summary,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
-      title: product.name,
+      title,
       description: product.summary,
       url,
       images,
     },
     twitter: {
       card: "summary_large_image",
-      title: product.name,
+      title,
       description: product.summary,
       images,
     },
