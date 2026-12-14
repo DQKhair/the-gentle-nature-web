@@ -7,7 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getProducts } from "@/features/shop/api/products";
+import { fixtureProducts } from "@/test/fixtures";
 import { MotionProvider } from "@/features/shop/components/MotionProvider";
 import { formatPrice, hasVariants } from "@/features/shop/products";
 import { ConsultButton } from "./ConsultButton";
@@ -15,7 +15,7 @@ import { ConsultDialog } from "./ConsultDialog";
 import { ConsultProvider } from "./ConsultContext";
 
 describe("consult dialog", async () => {
-  const [first, second] = await getProducts();
+  const [first, second] = fixtureProducts;
   const fetchMock = vi.fn();
 
   beforeEach(() => {
@@ -145,7 +145,7 @@ describe("consult dialog", async () => {
   });
 
   it("lets the visitor pick the variant inside the form", async () => {
-    const withVariants = (await getProducts()).find(hasVariants)!;
+    const withVariants = fixtureProducts.find(hasVariants)!;
     const [, other] = withVariants.variants;
     render(
       <MotionProvider>

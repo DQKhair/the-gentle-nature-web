@@ -6,7 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { getProducts } from "../api/products";
+import { fixtureProducts } from "@/test/fixtures";
 import { ConsultProvider } from "@/features/consult/components/ConsultContext";
 import { formatPrice, hasVariants } from "../products";
 import { FREE_SHIPPING_TEXT, FREE_SHIPPING_THRESHOLD } from "../shipping";
@@ -19,7 +19,7 @@ import { ProductInfo } from "./ProductInfo";
 afterEach(cleanup);
 
 describe("product detail page", async () => {
-  const products = await getProducts();
+  const products = fixtureProducts;
   const [product] = products;
 
   const renderInfo = () =>
@@ -123,7 +123,7 @@ describe("product detail page", async () => {
 });
 
 describe("product gallery", async () => {
-  const products = await getProducts();
+  const products = fixtureProducts;
   const product = products.find((p) => p.images.length > 2) ?? products[0];
 
   const current = () =>

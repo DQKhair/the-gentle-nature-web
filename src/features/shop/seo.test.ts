@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getProducts } from "./api/products";
+import { fixtureProducts } from "@/test/fixtures";
 import { buildProductJsonLd, buildStoreJsonLd, serializeJsonLd } from "./seo";
 
 describe("structured data", async () => {
-  const products = await getProducts();
+  const products = fixtureProducts;
   const store = buildStoreJsonLd(products)["@graph"];
 
   it("includes organization, website and item list with absolute urls", () => {

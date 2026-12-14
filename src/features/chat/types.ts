@@ -3,22 +3,13 @@ import type { ProductImage } from "../shop/products";
 /** Call to action shown under a reply. */
 export type ChatCta = "fanpage" | "zalo";
 
-/** One prepared question and its answer, as stored in the "chat" sheet of data/products.xlsx. */
-export type ChatTopic = {
+/** A prepared question the browser can suggest while the visitor types. */
+export type ChatSuggestion = {
   id: string;
   question: string;
   keywords: string[];
-  answer: string;
-  productSlugs: string[];
-  cta?: ChatCta;
   featured: boolean;
 };
-
-/** The part of a topic the browser needs to suggest questions while typing. */
-export type ChatSuggestion = Pick<
-  ChatTopic,
-  "id" | "question" | "keywords" | "featured"
->;
 
 export type ChatProduct = {
   slug: string;
@@ -35,6 +26,11 @@ export type ChatReply = {
   cta?: ChatCta;
   /** Follow-up questions offered under the reply. */
   suggestions: ChatSuggestion[];
+};
+
+/** A reply as the API sends it: product links and {{placeholders}} are filled in by the storefront. */
+export type ChatApiReply = Omit<ChatReply, "products"> & {
+  products: Omit<ChatProduct, "href">[];
 };
 
 /** Body of POST /api/chat: either a typed message or a clicked suggestion. */

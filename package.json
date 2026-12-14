@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run",
-    "data:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/excel-to-json.mts"
+    "test": "vitest run"
   },
   "dependencies": {
     "motion": "^14.14.0",
@@ -26,15 +25,9 @@
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "exceljs": "^4.4.0",
     "jsdom": "^31.0.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "exceljs": {
-      "uuid": "^11.1.1"
-    }
   }
 }

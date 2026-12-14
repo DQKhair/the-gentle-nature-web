@@ -7,27 +7,56 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getChatSuggestions } from "../api/chatData";
-import { FALLBACK_TEXT } from "../chatEngine";
+import { formatPrice } from "@/features/shop/products";
+import { FREE_SHIPPING_THRESHOLD } from "@/features/shop/shipping";
+import { fixtureChatSuggestions, fixtureProducts } from "@/test/fixtures";
 import { GREETING_TEXT } from "../hooks/useChat";
+import type { ChatApiReply, ChatRequest } from "../types";
 import { ChatWidget } from "./ChatWidget";
-import { POST } from "@/app/api/chat/route";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
-describe("ChatWidget", async () => {
-  const suggestions = await getChatSuggestions();
+const sunscreen = fixtureProducts.find((p) => p.category === "sunscreen")!;
+const FALLBACK = "Xin lỗi bạn, hiện tại hệ thống chưa tìm thấy thông tin phù hợp.";
+
+/** Stands in for the API: a few prepared replies, chosen by the request body. */
+function replyTo(request: ChatRequest): ChatApiReply {
+  if ("topicId" in request && request.topicId === "daily-sunscreen") {
+    return {
+      topicId: "daily-sunscreen",
+      text: `${sunscreen.name} dùng hằng ngày.`,
+      products: [
+        {
+          slug: sunscreen.slug,
+          name: sunscreen.name,
+          price: sunscreen.price,
+          image: sunscreen.images[0],
+        },
+      ],
+      suggestions: [],
+    };
+  }
+  if ("message" in request && request.message.includes("ship")) {
+    return {
+      topicId: "shipping-fee",
+      text: "Miễn phí vận chuyển cho đơn từ {{freeShippingThreshold}}.",
+      products: [],
+      cta: "zalo",
+      suggestions: [],
+    };
+  }
+  return { text: FALLBACK, products: [], cta: "fanpage", suggestions: [] };
+}
+
+describe("ChatWidget", () => {
+  const suggestions = fixtureChatSuggestions;
+  const fetchMock = vi.fn(async (_url: string, init: RequestInit) =>
+    Response.json({ reply: replyTo(JSON.parse(init.body as string)) }),
+  );
 
   beforeEach(() => {
-    // route the widget's fetch straight to the real route handler
-    vi.stubGlobal("fetch", (_url: string, init: RequestInit) =>
-      POST(
-        new Request("http://test/api/chat", {
-          method: "POST",
-          body: init.body as string,
-        }),
-      ),
-    );
+    fetchMock.mockClear();
+    vi.stubGlobal("fetch", fetchMock);
   });
 
   afterEach(() => {
@@ -50,7 +79,7 @@ describe("ChatWidget", async () => {
     ).toBeTruthy();
   });
 
-  it("answers a clicked suggestion", async () => {
+  it("sends a clicked suggestion as its topic id and links the recommended product", async () => {
     const dialog = openChat();
     const question = suggestions.find(
       (s) => s.id === "daily-sunscreen",
@@ -59,15 +88,19 @@ describe("ChatWidget", async () => {
     expect(within(dialog).getByText(question)).toBeTruthy();
     await waitFor(() =>
       expect(
-        within(dialog).getByText(/^Kem chống nắng Antisun có chỉ số SPF50\+/),
+        within(dialog).getByText(`${sunscreen.name} dùng hằng ngày.`),
       ).toBeTruthy(),
     );
-    expect(
-      within(dialog).getByRole("link", { name: /Kem chống nắng Antisun/ }),
-    ).toBeTruthy();
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("/api/chat");
+    expect(JSON.parse(init.body as string)).toEqual({ topicId: "daily-sunscreen" });
+    const link = within(dialog).getByRole("link", {
+      name: (name) => name.includes(sunscreen.name),
+    });
+    expect(link.getAttribute("href")).toBe(`/products/${sunscreen.slug}`);
   });
 
-  it("suggests questions while typing and sends a typed message", async () => {
+  it("suggests questions while typing, sends the message and fills placeholders", async () => {
     const dialog = openChat();
     const input = within(dialog).getByLabelText("Nhập câu hỏi");
     fireEvent.change(input, { target: { value: "ship" } });
@@ -84,21 +117,21 @@ describe("ChatWidget", async () => {
         within(dialog).getByRole("link", { name: "Nhắn Zalo tư vấn" }),
       ).toBeTruthy(),
     );
+    // formatPrice puts a no-break space before the currency sign, so compare the raw text.
+    const price = formatPrice(FREE_SHIPPING_THRESHOLD);
+    expect(
+      within(dialog).getByText((_content, element) =>
+        element?.tagName === "P" && element.textContent === `Miễn phí vận chuyển cho đơn từ ${price}.`,
+      ),
+    ).toBeTruthy();
   });
 
-  it("apologises when nothing matches the question", async () => {
+  it("shows the apology the API sends when nothing matches", async () => {
     const dialog = openChat();
     const input = within(dialog).getByLabelText("Nhập câu hỏi");
     fireEvent.change(input, { target: { value: "giá vàng hôm nay" } });
     fireEvent.submit(input.closest("form")!);
-    await waitFor(() =>
-      expect(within(dialog).getByText(FALLBACK_TEXT)).toBeTruthy(),
-    );
-    expect(
-      FALLBACK_TEXT.startsWith(
-        "Xin lỗi bạn, hiện tại hệ thống chưa tìm thấy thông tin",
-      ),
-    ).toBe(true);
+    await waitFor(() => expect(within(dialog).getByText(FALLBACK)).toBeTruthy());
   });
 
   it("closes with Escape", async () => {

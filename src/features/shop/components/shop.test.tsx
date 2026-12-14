@@ -7,7 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { getProducts } from "../api/products";
+import { fixtureProducts } from "@/test/fixtures";
 import { ConsultProvider } from "@/features/consult/components/ConsultContext";
 import { siteConfig, getZaloUrl } from "@/lib/site";
 import {
@@ -33,7 +33,7 @@ import { Testimonials } from "./Testimonials";
 afterEach(cleanup);
 
 describe("ProductGrid", async () => {
-  const products = await getProducts();
+  const products = fixtureProducts;
   const renderShop = () =>
     render(
       <MotionProvider>
@@ -114,7 +114,7 @@ describe("ProductGrid", async () => {
   });
 });
 describe("HeroSlider", async () => {
-  const products = await getProducts();
+  const products = fixtureProducts;
 
   it("uses only slugs that exist in the catalog", () => {
     const slugs = products.map((product) => product.slug);
@@ -158,7 +158,7 @@ describe("HeroSlider", async () => {
 });
 
 describe("home sections with product photos", async () => {
-  const products = await getProducts();
+  const products = fixtureProducts;
 
   it("shows a real photo on every category card", () => {
     const { container } = render(<Categories products={products} />);

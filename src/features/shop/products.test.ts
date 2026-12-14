@@ -1,9 +1,7 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fixtureProducts } from "@/test/fixtures";
 import { getProductBySlug, getProducts } from "./api/products";
 import {
-  categories,
   discountPercent,
   filterProducts,
   formatPrice,
@@ -14,49 +12,47 @@ import {
   productHref,
 } from "./products";
 
-describe("product catalog (src/data/products.json)", async () => {
-  const products = await getProducts();
+describe("product API module", () => {
+  const fetchMock = vi.fn();
 
-  it("has unique ids and slugs", () => {
-    expect(new Set(products.map((p) => p.id)).size).toBe(products.length);
-    expect(new Set(products.map((p) => p.slug)).size).toBe(products.length);
+  beforeEach(() => {
+    vi.stubEnv("API_URL", "http://api.test/");
+    fetchMock.mockReset();
+    vi.stubGlobal("fetch", fetchMock);
   });
 
-  it("has at least one product in every category", () => {
-    for (const category of categories)
-      expect(filterProducts(products, category.id).length).toBeGreaterThan(0);
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 
-  it("has a positive price and a description for every product", () => {
-    for (const product of products) {
-      expect(product.price).toBeGreaterThan(0);
-      expect(product.summary.length).toBeGreaterThan(20);
-      expect(product.description.length).toBeGreaterThan(
-        product.summary.length,
-      );
-    }
+  it("reads the catalog from the API with a cache tag", async () => {
+    fetchMock.mockResolvedValue(Response.json({ products: fixtureProducts }));
+    expect(await getProducts()).toHaveLength(fixtureProducts.length);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("http://api.test/api/products");
+    expect(init.next.tags).toEqual(["products"]);
   });
 
-  it("has local images that exist in public/ for every product", () => {
-    for (const product of products) {
-      expect(product.images.length).toBeGreaterThan(0);
-      for (const image of product.images) {
-        expect(image.src.startsWith("/images/products/")).toBe(true);
-        expect(image.alt.length).toBeGreaterThan(0);
-        expect(existsSync(join(process.cwd(), "public", image.src))).toBe(true);
-      }
-    }
+  it("returns null for an unknown slug and throws on other errors", async () => {
+    fetchMock.mockResolvedValueOnce(
+      Response.json({ message: "Không tìm thấy" }, { status: 404 }),
+    );
+    expect(await getProductBySlug("khong-co")).toBeNull();
+
+    fetchMock.mockResolvedValueOnce(Response.json({}, { status: 500 }));
+    await expect(getProductBySlug("abc")).rejects.toThrow();
   });
 
-  it("finds a product by slug and returns null for an unknown slug", async () => {
-    const [first] = products;
-    expect((await getProductBySlug(first.slug))?.id).toBe(first.id);
-    expect(await getProductBySlug("khong-ton-tai")).toBeNull();
+  it("escapes the slug in the URL", async () => {
+    fetchMock.mockResolvedValue(Response.json({ product: fixtureProducts[0] }));
+    await getProductBySlug("a/b");
+    expect(fetchMock.mock.calls[0][0]).toBe("http://api.test/api/products/a%2Fb");
   });
 });
 
-describe("helpers", async () => {
-  const products = await getProducts();
+describe("helpers", () => {
+  const products = fixtureProducts;
 
   it("returns every product for the 'all' filter and only matches for a category", () => {
     expect(filterProducts(products, "all")).toHaveLength(products.length);

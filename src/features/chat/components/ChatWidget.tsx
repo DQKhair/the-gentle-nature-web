@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site";
 import { SPRING_SNAPPY } from "@/features/shop/motion";
-import { MAX_MESSAGE_LENGTH, suggestTopics } from "../chatEngine";
+import { MAX_MESSAGE_LENGTH, suggestTopics } from "../suggestTopics";
 import { useChat } from "../hooks/useChat";
 import type { ChatSuggestion } from "../types";
 import { AssistantAvatar } from "./AssistantAvatar";

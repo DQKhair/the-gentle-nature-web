@@ -1,0 +1,45 @@
+# The whole site on one machine: storefront, API, PostgreSQL and, optionally, a Cloudflare Tunnel.
+# Expects the API repository next to this one: ../the-gentle-nature-api (its compose file is included below).
+#
+#   cp .env.example .env                       (storefront values)
+#   cp ../the-gentle-nature-api/.env.example ../the-gentle-nature-api/.env   (API values and secrets)
+#   docker compose up -d --build
+#   docker compose run --rm api npm run seed   (first time only: imports the starting catalog)
+#   docker compose --profile tunnel up -d      (publish through Cloudflare, needs CLOUDFLARE_TUNNEL_TOKEN)
+#
+# The storefront is then on http://localhost:3000. Only it is public: the API, the database and the
+# photos stay on the internal network, and the browser reaches them through the storefront's rewrites.
+name: the-gentle-nature
+
+include:
+  - path: ../the-gentle-nature-api/docker-compose.yml
+    project_directory: ../the-gentle-nature-api
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in .env}
+        NEXT_PUBLIC_FACEBOOK_URL: ${NEXT_PUBLIC_FACEBOOK_URL:-}
+        API_URL: http://api:4000
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:4000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    # In the Cloudflare dashboard, point the tunnel's public hostname at http://web:3000.
+    command: tunnel --no-autoupdate run
+    environment:
+      # Required with the tunnel profile. Empty otherwise, so the other services start without it.
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - web

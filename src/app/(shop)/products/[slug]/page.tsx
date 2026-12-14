@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProductBySlug, getProducts } from "@/features/shop/api/products";
+import {
+  getPrerenderSlugs,
+  getProductBySlug,
+  getProducts,
+} from "@/features/shop/api/products";
 import { Breadcrumbs } from "@/features/shop/components/Breadcrumbs";
 import { JsonLd } from "@/features/shop/components/JsonLd";
 import { ProductBenefits } from "@/features/shop/components/ProductBenefits";
@@ -17,11 +21,9 @@ import {
 } from "@/features/shop/products";
 import { buildProductJsonLd } from "@/features/shop/seo";
 
-export const dynamicParams = false;
-
+/** Products known at build time are prerendered; products added later in the admin render on first visit. */
 export async function generateStaticParams() {
-  const products = await getProducts();
-  return products.map(({ slug }) => ({ slug }));
+  return (await getPrerenderSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

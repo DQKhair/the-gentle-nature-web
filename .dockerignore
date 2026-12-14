@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.kiro
+.agent
+.vercel
+coverage
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+next-env.d.ts
+Dockerfile
+docker-compose.yml
