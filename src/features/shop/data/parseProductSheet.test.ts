@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { categoryIds } from "../categories";
 import {
   parseBenefits,
+  parseFaqs,
   parseImages,
   parseProductRows,
   parseVariants,
@@ -148,5 +149,29 @@ describe("parseProductRows", () => {
     ]) {
       expect(message).toContain(expected);
     }
+  });
+});
+
+describe("parseFaqs", () => {
+  it("reads one question per line, split at the first |", () => {
+    expect(
+      parseFaqs(
+        "Dùng thế nào? | Thoa đều | rồi rửa sạch\nCó mùi không? | Mùi nhẹ",
+      ),
+    ).toEqual([
+      { question: "Dùng thế nào?", answer: "Thoa đều | rồi rửa sạch" },
+      { question: "Có mùi không?", answer: "Mùi nhẹ" },
+    ]);
+  });
+
+  it("skips lines without an answer and returns an empty list for an empty cell", () => {
+    expect(parseFaqs("Chỉ có câu hỏi")).toEqual([]);
+    expect(parseFaqs()).toEqual([]);
+  });
+
+  it("reports a row whose question has no answer", () => {
+    expect(() =>
+      parseProductRows([row({ faqs: "Chỉ có câu hỏi" })], categoryIds),
+    ).toThrow("faqs");
   });
 });

@@ -7,7 +7,7 @@
       "category": "shampoo",
       "price": 400000,
       "size": "Chai 250ml",
-      "summary": "Dầu gội từ bồ kết, gừng và tinh dầu bưởi, làm sạch da đầu dịu nhẹ và giúp tóc suôn mượt mà không cần dầu xả.",
+      "summary": "Dầu gội từ bồ kết, gừng và tinh dầu bưởi, làm sạch da đầu dịu nhẹ, hỗ trợ làm sạch gàu, giảm cảm giác ngứa và giúp tóc suôn mượt mà không cần dầu xả.",
       "description": "Hoa Vương kết hợp bồ kết, tinh chất gừng, tinh dầu bưởi cùng vỏ thơm, vỏ cam và vỏ chanh để làm sạch bụi bẩn và bã nhờn trên da đầu. Glycerin chiết xuất từ dừa giữ ẩm cho sợi tóc, còn hỗn hợp tinh dầu hoa hồng, hoa lài, hoa bưởi và cam ngọt để lại mùi hương thư giãn sau khi gội. Thành phần lành tính nên người có da đầu nhạy cảm cũng dùng được.",
       "benefits": [
         {
@@ -20,7 +20,7 @@
         },
         {
           "title": "Da đầu khô thoáng",
-          "text": "Hỗ trợ cân bằng dầu, hạn chế gàu và ngứa."
+          "text": "Hỗ trợ cân bằng dầu, giúp làm sạch gàu và giảm cảm giác ngứa"
         },
         {
           "title": "Hương hoa thư giãn",
@@ -41,40 +41,58 @@
         "Xả sạch với nước. Tóc dày hoặc dài có thể gội thêm một lần, không cần dùng dầu xả."
       ],
       "cautions": [],
+      "faqs": [
+        {
+          "question": "Dầu gội Hoa Vương có dùng được cho da đầu nhạy cảm không?",
+          "answer": "Theo nhà sản xuất, thành phần lành tính nên người có da đầu nhạy cảm cũng dùng được. Nhà sản xuất cho biết mẹ bầu và trẻ nhỏ cũng dùng được."
+        },
+        {
+          "question": "Gội xong có cần dùng dầu xả không?",
+          "answer": "Không cần. Dầu gội có glycerin chiết xuất từ dừa giúp giữ ẩm cho sợi tóc. Tóc dày hoặc dài có thể gội thêm một lần."
+        },
+        {
+          "question": "Dầu gội Hoa Vương có những thành phần gì?",
+          "answer": "Bồ kết, tinh chất gừng, tinh dầu bưởi, vỏ thơm, vỏ cam, vỏ chanh, glycerin chiết xuất từ dừa, cùng hỗn hợp tinh dầu hoa hồng, hoa lài, hoa bưởi và cam ngọt."
+        },
+        {
+          "question": "Cách dùng dầu gội Hoa Vương như thế nào?",
+          "answer": "Làm ướt toàn bộ tóc, lấy một lượng vừa đủ ra tay, xoa đều và massage từ chân tóc đến ngọn, sau đó xả sạch với nước."
+        }
+      ],
       "suitableFor": "Mọi loại tóc, kể cả da đầu nhạy cảm. Nhà sản xuất cho biết mẹ bầu và trẻ nhỏ dùng được.",
       "inStock": true,
       "images": [
         {
           "src": "/images/products/dau-goi-thao-moc-hoa-vuong/main.png",
-          "alt": "Dầu gội thảo mộc Hoa Vương - công dụng nổi bật"
+          "alt": "Dầu gội thảo mộc Hoa Vương, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/dau-goi-thao-moc-hoa-vuong/01.webp",
-          "alt": "Dầu gội thảo mộc Hoa Vương - ảnh 2"
+          "alt": "Chai và hộp dầu gội Hoa Vương trên khay gỗ cạnh chậu cây"
         },
         {
           "src": "/images/products/dau-goi-thao-moc-hoa-vuong/02.webp",
-          "alt": "Dầu gội thảo mộc Hoa Vương - ảnh 3"
+          "alt": "Chai và hộp dầu gội Hoa Vương trên bàn, phía sau là một bạn nhỏ đang mỉm cười"
         },
         {
           "src": "/images/products/dau-goi-thao-moc-hoa-vuong/03.webp",
-          "alt": "Dầu gội thảo mộc Hoa Vương - ảnh 4"
+          "alt": "Chai và hộp dầu gội Hoa Vương trên bàn tròn cạnh cây xanh"
         },
         {
           "src": "/images/products/dau-goi-thao-moc-hoa-vuong/04.webp",
-          "alt": "Dầu gội thảo mộc Hoa Vương - ảnh 5"
+          "alt": "Chai dầu gội Hoa Vương trên bục gỗ, phía sau là người đang gội đầu"
         },
         {
           "src": "/images/products/dau-goi-thao-moc-hoa-vuong/05.webp",
-          "alt": "Dầu gội thảo mộc Hoa Vương - ảnh 6"
+          "alt": "Chai và hộp dầu gội Hoa Vương trên bàn kim loại tròn, nền cây xanh mờ"
         },
         {
           "src": "/images/products/dau-goi-thao-moc-hoa-vuong/06.webp",
-          "alt": "Dầu gội thảo mộc Hoa Vương - ảnh 7"
+          "alt": "Chai và hộp dầu gội Hoa Vương, bên cạnh là cô gái đang chải mái tóc dài"
         },
         {
           "src": "/images/products/dau-goi-thao-moc-hoa-vuong/certificate.webp",
-          "alt": "Phiếu công bố sản phẩm mỹ phẩm"
+          "alt": "Phiếu công bố sản phẩm mỹ phẩm Dầu gội thảo mộc Hoa Vương"
         }
       ],
       "variants": []
@@ -122,36 +140,54 @@
         "Tắm lại bằng nước sạch. Dùng hằng ngày để có kết quả tốt nhất."
       ],
       "cautions": [],
+      "faqs": [
+        {
+          "question": "Sữa tắm Moon Kiss có dùng hằng ngày được không?",
+          "answer": "Được. Sản phẩm phù hợp mọi loại da và có thể dùng hằng ngày."
+        },
+        {
+          "question": "Sữa tắm Moon Kiss có mùi hương gì?",
+          "answer": "Hương tuyết tùng, xạ hương trắng và hổ phách, cho cảm giác ấm áp, dễ chịu."
+        },
+        {
+          "question": "Moon Kiss có những thành phần nổi bật nào?",
+          "answer": "Bột ngọc trai, chiết xuất trà xanh, chanh, hoa mẫu đơn, hoa ngọc lan và tinh dầu mù u."
+        },
+        {
+          "question": "Cách dùng sữa tắm Moon Kiss?",
+          "answer": "Cho sữa tắm ra lòng bàn tay hoặc bông tắm, tạo bọt và massage khắp cơ thể, rồi tắm lại bằng nước sạch."
+        }
+      ],
       "suitableFor": "Mọi loại da, dùng hằng ngày",
       "inStock": true,
       "images": [
         {
           "src": "/images/products/sua-tam-moon-kiss-ngoc-trai/main.png",
-          "alt": "Sữa tắm Moon Kiss Ngọc Trai - công dụng nổi bật"
+          "alt": "Sữa tắm Moon Kiss Ngọc Trai, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/sua-tam-moon-kiss-ngoc-trai/01.webp",
-          "alt": "Sữa tắm Moon Kiss Ngọc Trai - ảnh 2"
+          "alt": "Chai và hộp sữa tắm Moon Kiss trên khăn trắng, nền xanh ngọc"
         },
         {
           "src": "/images/products/sua-tam-moon-kiss-ngoc-trai/02.webp",
-          "alt": "Sữa tắm Moon Kiss Ngọc Trai - ảnh 3"
+          "alt": "Chai và hộp sữa tắm Moon Kiss trên bàn gỗ tròn trong phòng tắm"
         },
         {
           "src": "/images/products/sua-tam-moon-kiss-ngoc-trai/03.webp",
-          "alt": "Sữa tắm Moon Kiss Ngọc Trai - ảnh 4"
+          "alt": "Chai và hộp sữa tắm Moon Kiss trên bàn cạnh cành cây"
         },
         {
           "src": "/images/products/sua-tam-moon-kiss-ngoc-trai/04.webp",
-          "alt": "Sữa tắm Moon Kiss Ngọc Trai - ảnh 5"
+          "alt": "Chai và hộp sữa tắm Moon Kiss ngoài trời, nền hoa vàng"
         },
         {
           "src": "/images/products/sua-tam-moon-kiss-ngoc-trai/05.webp",
-          "alt": "Sữa tắm Moon Kiss Ngọc Trai - ảnh 6"
+          "alt": "Chai và hộp sữa tắm Moon Kiss trên nền trắng cạnh các hũ mỹ phẩm"
         },
         {
           "src": "/images/products/sua-tam-moon-kiss-ngoc-trai/certificate.webp",
-          "alt": "Phiếu công bố sản phẩm mỹ phẩm"
+          "alt": "Phiếu công bố sản phẩm mỹ phẩm Sữa tắm Moon Kiss Ngọc Trai"
         }
       ],
       "variants": []
@@ -164,7 +200,7 @@
       "price": 400000,
       "size": "Tuýp 100ml",
       "summary": "Sữa rửa mặt từ tinh chất trái nhàu và enzym bồ hòn lên men, làm sạch và giảm dầu thừa mà không làm khô da.",
-      "description": "Tinh chất trái nhàu kết hợp enzym sinh học lên men từ quả bồ hòn, vỏ dứa và vỏ chanh giúp làm sạch bụi bẩn và dầu thừa trên da mặt. Tinh dầu hoa hồng giữ cho da mềm, không khô căng sau khi rửa. Dùng đều đặn giúp lỗ chân lông thông thoáng, se khít hơn và hỗ trợ ngăn ngừa mụn.",
+      "description": "Tinh chất trái nhàu kết hợp enzym sinh học lên men từ quả bồ hòn, vỏ dứa và vỏ chanh giúp làm sạch bụi bẩn và dầu thừa trên da mặt. Tinh dầu hoa hồng giữ cho da mềm, không khô căng sau khi rửa. Dùng đều đặn giúp lỗ chân lông thông thoáng, se khít hơn và giúp hạn chế bít tắc lỗ chân lông.",
       "benefits": [
         {
           "title": "Làm sạch, giảm nhờn",
@@ -196,31 +232,45 @@
         "Rửa lại bằng nước sạch."
       ],
       "cautions": [],
+      "faqs": [
+        {
+          "question": "Sữa rửa mặt trái nhàu D&H có làm khô da không?",
+          "answer": "Theo mô tả của nhà sản xuất, sản phẩm làm sạch bụi bẩn và dầu thừa, còn tinh dầu hoa hồng giúp da mềm, không khô căng sau khi rửa."
+        },
+        {
+          "question": "Sữa rửa mặt D&H có những thành phần gì?",
+          "answer": "Tinh chất trái nhàu, tinh dầu hoa hồng và enzym lên men từ quả bồ hòn, vỏ dứa, vỏ chanh."
+        },
+        {
+          "question": "Nên dùng bao nhiêu sữa rửa mặt mỗi lần?",
+          "answer": "Lấy lượng bằng hạt đậu, tạo bọt trong lòng bàn tay, thoa lên mặt và massage nhẹ nhàng từ 1 đến 3 phút, rồi rửa lại bằng nước sạch."
+        }
+      ],
       "inStock": true,
       "images": [
         {
           "src": "/images/products/sua-rua-mat-tinh-chat-trai-nhau-dh/main.png",
-          "alt": "Sữa rửa mặt tinh chất trái nhàu D&H - công dụng nổi bật"
+          "alt": "Sữa rửa mặt tinh chất trái nhàu D&H, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/sua-rua-mat-tinh-chat-trai-nhau-dh/01.webp",
-          "alt": "Sữa rửa mặt tinh chất trái nhàu D&H - ảnh 2"
+          "alt": "Tuýp và hộp sữa rửa mặt trái nhàu D&H trên bục đá cạnh cây xanh"
         },
         {
           "src": "/images/products/sua-rua-mat-tinh-chat-trai-nhau-dh/02.webp",
-          "alt": "Sữa rửa mặt tinh chất trái nhàu D&H - ảnh 3"
+          "alt": "Tuýp và hộp sữa rửa mặt trái nhàu D&H trên bục xám, nền gỗ ấm"
         },
         {
           "src": "/images/products/sua-rua-mat-tinh-chat-trai-nhau-dh/03.webp",
-          "alt": "Sữa rửa mặt tinh chất trái nhàu D&H - ảnh 4"
+          "alt": "Tuýp sữa rửa mặt trái nhàu D&H cạnh bồn rửa trắng"
         },
         {
           "src": "/images/products/sua-rua-mat-tinh-chat-trai-nhau-dh/04.webp",
-          "alt": "Sữa rửa mặt tinh chất trái nhàu D&H - ảnh 5"
+          "alt": "Tuýp và hộp sữa rửa mặt trái nhàu D&H trên khay gỗ, nến phía sau"
         },
         {
           "src": "/images/products/sua-rua-mat-tinh-chat-trai-nhau-dh/05.webp",
-          "alt": "Sữa rửa mặt tinh chất trái nhàu D&H - ảnh 6"
+          "alt": "Tuýp và hộp sữa rửa mặt trái nhàu D&H trên nền đá cuội trắng"
         }
       ],
       "variants": []
@@ -233,7 +283,7 @@
       "price": 500000,
       "size": "Hũ 120g",
       "summary": "Tẩy tế bào chết cho da mặt từ bột cà phê nghiền mịn, dầu dừa và nha đam, làm sạch sâu lỗ chân lông và giúp da sáng mịn.",
-      "description": "Bột cà phê nghiền mịn cùng muối khoáng biển nhẹ nhàng loại bỏ lớp tế bào sừng, bụi bẩn và bã nhờn, giúp da thông thoáng và hấp thu dưỡng chất tốt hơn. Caffeine trong cà phê kích thích lưu thông máu cho da tươi tắn, săn chắc. Dầu dừa, tinh dầu hạnh nhân, nha đam và dưa leo cấp ẩm, làm dịu và giảm khô rát ngay sau khi dùng. Công thức cân bằng, đặc biệt hợp với da khô và da xỉn màu cần phục hồi.",
+      "description": "Bột cà phê nghiền mịn cùng muối khoáng biển nhẹ nhàng loại bỏ lớp tế bào sừng, bụi bẩn và bã nhờn, giúp da thông thoáng và hấp thu dưỡng chất tốt hơn. Caffeine trong cà phê giúp da trông hồng hào, tươi tắn, săn chắc. Dầu dừa, tinh dầu hạnh nhân, nha đam và dưa leo cấp ẩm, làm dịu và giảm khô rát ngay sau khi dùng. Công thức cân bằng, đặc biệt hợp với da khô và da xỉn màu cần phục hồi.",
       "benefits": [
         {
           "title": "Làm sạch lỗ chân lông",
@@ -267,44 +317,58 @@
       ],
       "usage": [],
       "cautions": [],
+      "faqs": [
+        {
+          "question": "Tẩy tế bào chết cà phê D&H Skin UV hợp với loại da nào?",
+          "answer": "Sản phẩm dùng được cho mọi loại da, đặc biệt hợp với da khô và da xỉn màu."
+        },
+        {
+          "question": "Sản phẩm có những thành phần gì?",
+          "answer": "Bột cà phê nghiền mịn, muối khoáng biển, tinh dầu dừa, tinh dầu hạnh nhân, nha đam và dưa leo."
+        },
+        {
+          "question": "Sản phẩm này dùng cho vùng da nào?",
+          "answer": "Đây là sản phẩm tẩy tế bào chết cho da mặt, đóng hũ 120g."
+        }
+      ],
       "suitableFor": "Mọi loại da, đặc biệt da khô và da xỉn màu",
       "inStock": true,
       "images": [
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/main.png",
-          "alt": "Tẩy tế bào chết cà phê D&H Skin UV - công dụng nổi bật"
+          "alt": "Tẩy tế bào chết cà phê D&H Skin UV, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/01.webp",
-          "alt": "Tẩy tế bào chết cà phê D&H Skin UV - ảnh 2"
+          "alt": "Hũ tẩy tế bào chết cà phê mở nắp, cạnh thìa gỗ và bột cà phê"
         },
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/02.webp",
-          "alt": "Tẩy tế bào chết cà phê D&H Skin UV - ảnh 3"
+          "alt": "Hũ và hộp tẩy tế bào chết cà phê D&H trên bệ đen"
         },
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/03.webp",
-          "alt": "Tẩy tế bào chết cà phê D&H Skin UV - ảnh 4"
+          "alt": "Hai hũ và hộp tẩy tế bào chết cà phê D&H trên bàn gỗ, nền cây xanh"
         },
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/04.webp",
-          "alt": "Tẩy tế bào chết cà phê D&H Skin UV - ảnh 5"
+          "alt": "Hũ và hộp tẩy tế bào chết cà phê D&H cạnh hoa lài và hạt cà phê"
         },
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/05.webp",
-          "alt": "Tẩy tế bào chết cà phê D&H Skin UV - ảnh 6"
+          "alt": "Cận cảnh hũ tẩy tế bào chết cà phê mở nắp"
         },
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/06.webp",
-          "alt": "Tẩy tế bào chết cà phê D&H Skin UV - ảnh 7"
+          "alt": "Tay lấy tẩy tế bào chết từ hũ, cạnh lá nha đam"
         },
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/07.webp",
-          "alt": "Tẩy tế bào chết cà phê D&H Skin UV - ảnh 8"
+          "alt": "Tay thoa tẩy tế bào chết cà phê trên bàn nhà tắm cạnh hạt cà phê"
         },
         {
           "src": "/images/products/tay-te-bao-chet-ca-phe-dh-skin-uv/certificate.webp",
-          "alt": "Phiếu công bố sản phẩm mỹ phẩm"
+          "alt": "Phiếu công bố sản phẩm mỹ phẩm Tẩy tế bào chết cà phê D&H Skin UV"
         }
       ],
       "variants": []
@@ -354,25 +418,43 @@
         "Để xa tầm tay trẻ em.",
         "Bảo quản nơi khô ráo, thoáng mát, tránh nắng trực tiếp và nhiệt độ cao. Đậy kín nắp sau khi dùng."
       ],
+      "faqs": [
+        {
+          "question": "Kem Aori Bio Acne Spot Treatment dùng như thế nào?",
+          "answer": "Rửa sạch mặt và lau khô, chấm một lượng vừa đủ lên vùng da cần chăm sóc. Dùng 3 đến 4 lần mỗi ngày."
+        },
+        {
+          "question": "Kem có những thành phần gì?",
+          "answer": "Chiết xuất rau má, chiết xuất lá neem, nọc ong, Alpha-Terpineol và Butylene Glycol."
+        },
+        {
+          "question": "Cần lưu ý gì khi dùng kem?",
+          "answer": "Chỉ dùng ngoài da, tránh vùng mắt, miệng và vết thương hở. Ngưng dùng nếu da có dấu hiệu kích ứng và để xa tầm tay trẻ em."
+        },
+        {
+          "question": "Kem Aori Bio Acne Spot Treatment dành cho ai?",
+          "answer": "Dành cho da có mụn và vùng da sau mụn. Sản phẩm chăm sóc theo hướng làm dịu và hỗ trợ làm mờ thâm sau mụn."
+        }
+      ],
       "suitableFor": "Da có mụn và vùng da sau mụn",
       "origin": "Việt Nam",
       "inStock": true,
       "images": [
         {
           "src": "/images/products/kem-mun-aori-bio-acne-spot-treatment/01.webp",
-          "alt": "Kem mụn Aori Bio Acne Spot Treatment - ảnh 1"
+          "alt": "Tuýp kem mụn Aori Bio Acne Spot Treatment và hộp trên bệ đá, nền lá xanh"
         },
         {
           "src": "/images/products/kem-mun-aori-bio-acne-spot-treatment/02.webp",
-          "alt": "Kem mụn Aori Bio Acne Spot Treatment - ảnh 2"
+          "alt": "Tuýp kem mụn Aori Bio Acne Spot Treatment trên khúc gỗ, nền lá xanh"
         },
         {
           "src": "/images/products/kem-mun-aori-bio-acne-spot-treatment/03.webp",
-          "alt": "Kem mụn Aori Bio Acne Spot Treatment - ảnh 3"
+          "alt": "Tuýp kem mụn Aori Bio Acne Spot Treatment cạnh vệt gel trong suốt"
         },
         {
           "src": "/images/products/kem-mun-aori-bio-acne-spot-treatment/certificate.webp",
-          "alt": "Phiếu công bố sản phẩm mỹ phẩm"
+          "alt": "Phiếu công bố sản phẩm mỹ phẩm Kem mụn Aori Bio Acne Spot Treatment"
         }
       ],
       "variants": []
@@ -428,29 +510,47 @@
         "Để xa tầm tay trẻ em.",
         "Bảo quản nơi khô ráo, thoáng mát, tránh nắng trực tiếp và nhiệt độ cao."
       ],
+      "faqs": [
+        {
+          "question": "Kem chống nắng Antisun có chỉ số chống nắng bao nhiêu?",
+          "answer": "SPF50+ PA+++, bảo vệ da trước tia UVA và UVB."
+        },
+        {
+          "question": "Nên dùng kem chống nắng Antisun như thế nào?",
+          "answer": "Thoa một lượng vừa đủ lên da trước khi ra nắng và thoa lại nhiều lần trong ngày để duy trì hiệu quả."
+        },
+        {
+          "question": "Antisun có dùng hằng ngày được không?",
+          "answer": "Được. Sản phẩm dùng được cho mọi loại da, dùng hằng ngày, dạng lotion dễ tán và nhỏ gọn để mang theo."
+        },
+        {
+          "question": "Cần lưu ý gì khi dùng Antisun?",
+          "answer": "Chỉ dùng ngoài da và tránh tiếp xúc với mắt. Ngưng dùng nếu có dấu hiệu kích ứng và để xa tầm tay trẻ em."
+        }
+      ],
       "suitableFor": "Mọi loại da, dùng hằng ngày",
       "origin": "Việt Nam",
       "inStock": true,
       "images": [
         {
           "src": "/images/products/kem-chong-nang-antisun-spf50/main.png",
-          "alt": "Kem chống nắng Antisun SPF50+ PA+++ - công dụng nổi bật"
+          "alt": "Kem chống nắng Antisun SPF50+ PA+++, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/kem-chong-nang-antisun-spf50/01.webp",
-          "alt": "Kem chống nắng Antisun SPF50+ PA+++ - ảnh 2"
+          "alt": "Chai kem chống nắng Antisun hình giọt nước và hộp trên bục trắng cạnh khăn"
         },
         {
           "src": "/images/products/kem-chong-nang-antisun-spf50/02.webp",
-          "alt": "Kem chống nắng Antisun SPF50+ PA+++ - ảnh 3"
+          "alt": "Chai kem chống nắng Antisun và hộp trên bệ đá, nền lá xanh"
         },
         {
           "src": "/images/products/kem-chong-nang-antisun-spf50/03.webp",
-          "alt": "Kem chống nắng Antisun SPF50+ PA+++ - ảnh 4"
+          "alt": "Mặt sau hộp kem chống nắng Antisun ghi thông tin sản phẩm, cạnh chai"
         },
         {
           "src": "/images/products/kem-chong-nang-antisun-spf50/certificate.webp",
-          "alt": "Phiếu công bố sản phẩm mỹ phẩm"
+          "alt": "Phiếu công bố sản phẩm mỹ phẩm Kem chống nắng Antisun SPF50+ PA+++"
         }
       ],
       "variants": []
@@ -463,7 +563,7 @@
       "price": 150000,
       "size": "Chai xịt 400ml",
       "summary": "Xịt tẩy rửa đa năng lên men từ enzym bồ hòn, vỏ dứa và chanh, giúp làm sạch nhanh inox, gỗ, gạch men và cả những kẽ nhỏ khó lau.",
-      "description": "Bio Clear là dung dịch tẩy rửa đa năng được lên men từ enzym bồ hòn, vỏ dứa và chanh, thêm tinh dầu sả chanh cho mùi hương dễ chịu. Sản phẩm giúp lấy đi vết bẩn và vi khuẩn trên nhiều bề mặt trong nhà: inox sáng bóng (mặt bàn ăn, bàn bếp, bên trong tủ lạnh), đồ gỗ sơn PU mà không làm hư gỗ, tường sơn dầu, gạch men và kim loại. Dạng xịt len được vào những chỗ khó vệ sinh như khe nhỏ, đường ron gạch hay các kẽ mà tay không lau tới.",
+      "description": "Bio Clear là dung dịch tẩy rửa đa năng được lên men từ enzym bồ hòn, vỏ dứa và chanh, thêm tinh dầu sả chanh cho mùi hương dễ chịu. Sản phẩm giúp lau sạch vết bẩn và vi khuẩn bám trên nhiều bề mặt trong nhà: inox sáng bóng (mặt bàn ăn, bàn bếp, bên trong tủ lạnh), đồ gỗ sơn PU mà không làm hư gỗ, tường sơn dầu, gạch men và kim loại. Dạng xịt len được vào những chỗ khó vệ sinh như khe nhỏ, đường ron gạch hay các kẽ mà tay không lau tới.",
       "benefits": [
         {
           "title": "Sạch nhiều bề mặt",
@@ -471,7 +571,7 @@
         },
         {
           "title": "Sạch khuẩn",
-          "text": "Lấy đi vết bẩn và vi khuẩn, inox sáng bóng trở lại"
+          "text": "Lau sạch vết bẩn và vi khuẩn bám trên bề mặt, inox sáng bóng trở lại"
         },
         {
           "title": "Không hư gỗ",
@@ -489,39 +589,53 @@
       ],
       "usage": [],
       "cautions": [],
+      "faqs": [
+        {
+          "question": "Xịt Bio Clear dùng được trên những bề mặt nào?",
+          "answer": "Inox (mặt bàn ăn, bàn bếp, bên trong tủ lạnh), đồ gỗ sơn PU, tường sơn dầu, gạch men và kim loại."
+        },
+        {
+          "question": "Bio Clear có lau được những chỗ khó vệ sinh không?",
+          "answer": "Dạng xịt len được vào khe nhỏ, đường ron gạch và các kẽ mà tay khó lau tới."
+        },
+        {
+          "question": "Bio Clear có những thành phần gì?",
+          "answer": "Enzym lên men từ bồ hòn, vỏ dứa và chanh, cùng tinh dầu sả chanh cho mùi hương dễ chịu."
+        }
+      ],
       "inStock": true,
       "images": [
         {
           "src": "/images/products/tay-rua-da-nang-bio-clear/main.png",
-          "alt": "Xịt tẩy rửa đa năng Bio Clear - ảnh 1"
+          "alt": "Xịt tẩy rửa đa năng Bio Clear, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/tay-rua-da-nang-bio-clear/01.webp",
-          "alt": "Xịt tẩy rửa đa năng Bio Clear - ảnh 2"
+          "alt": "Hai chai xịt Bio Clear, mặt trước và mặt sau, trên bàn bếp gỗ cạnh chậu cây"
         },
         {
           "src": "/images/products/tay-rua-da-nang-bio-clear/02.webp",
-          "alt": "Xịt tẩy rửa đa năng Bio Clear - ảnh 3"
+          "alt": "Hai chai xịt Bio Clear cạnh bồn rửa và giá để đĩa"
         },
         {
           "src": "/images/products/tay-rua-da-nang-bio-clear/03.webp",
-          "alt": "Xịt tẩy rửa đa năng Bio Clear - ảnh 4"
+          "alt": "Hai chai xịt Bio Clear cạnh nồi trên bếp"
         },
         {
           "src": "/images/products/tay-rua-da-nang-bio-clear/04.webp",
-          "alt": "Xịt tẩy rửa đa năng Bio Clear - ảnh 5"
+          "alt": "Chai xịt Bio Clear trên bàn bếp cạnh khăn trắng"
         },
         {
           "src": "/images/products/tay-rua-da-nang-bio-clear/05.webp",
-          "alt": "Xịt tẩy rửa đa năng Bio Clear - ảnh 6"
+          "alt": "Chai xịt Bio Clear trên mặt gỗ tròn cạnh hoa nhài"
         },
         {
           "src": "/images/products/tay-rua-da-nang-bio-clear/06.webp",
-          "alt": "Xịt tẩy rửa đa năng Bio Clear - ảnh 7"
+          "alt": "Người dùng xịt Bio Clear và lau mặt bếp"
         },
         {
           "src": "/images/products/tay-rua-da-nang-bio-clear/certificate.webp",
-          "alt": "Giấy công bố sản phẩm"
+          "alt": "Bản công bố tiêu chuẩn chất lượng Xịt tẩy rửa đa năng Bio Clear"
         }
       ],
       "variants": []
@@ -533,8 +647,8 @@
       "category": "dish-soap",
       "price": 170000,
       "size": "Chai 750ml",
-      "summary": "Nước rửa chén với enzyme sinh học 16000 ppm, giúp làm sạch dầu mỡ, khử mùi tanh và không làm hại da tay.",
-      "description": "Nước rửa chén iSure chứa enzyme hữu cơ hàm lượng 16000 ppm, giúp làm sạch vết dầu mỡ trên chén dĩa, dụng cụ bàn ăn và dụng cụ nhà bếp. Sản phẩm giúp khử sạch mùi tanh, làm sạch khuẩn và không làm hại da tay khi rửa. Có thêm chất làm sạch dịu nhẹ từ thực vật (Lauryl Glucoside) và glycerine giữ ẩm.",
+      "summary": "Nước rửa chén với enzyme sinh học 16000 ppm, giúp làm sạch dầu mỡ và khử mùi tanh. Theo nhà sản xuất, sản phẩm không làm hại da tay.",
+      "description": "Nước rửa chén iSure chứa enzyme hữu cơ hàm lượng 16000 ppm, giúp làm sạch vết dầu mỡ trên chén dĩa, dụng cụ bàn ăn và dụng cụ nhà bếp. Sản phẩm giúp khử sạch mùi tanh và rửa trôi vi khuẩn bám trên chén bát. Theo nhà sản xuất, sản phẩm không làm hại da tay khi rửa. Có thêm chất làm sạch dịu nhẹ từ thực vật (Lauryl Glucoside) và glycerine giữ ẩm.",
       "benefits": [
         {
           "title": "Sạch dầu mỡ",
@@ -546,7 +660,7 @@
         },
         {
           "title": "Sạch khuẩn",
-          "text": "Hỗ trợ làm sạch khuẩn trên dụng cụ ăn uống"
+          "text": "Giúp rửa trôi vi khuẩn bám trên dụng cụ ăn uống"
         },
         {
           "title": "Dịu với da tay",
@@ -577,27 +691,45 @@
         "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nguồn nhiệt",
         "Đậy nắp kỹ trước và sau khi dùng"
       ],
+      "faqs": [
+        {
+          "question": "Nước rửa chén iSure có làm hại da tay không?",
+          "answer": "Theo nhà sản xuất, sản phẩm không làm hại da tay khi rửa. Công thức có thêm glycerine giữ ẩm và Lauryl Glucoside, chất làm sạch dịu nhẹ từ thực vật."
+        },
+        {
+          "question": "Enzyme trong iSure có tác dụng gì?",
+          "answer": "iSure chứa enzyme hữu cơ 16000 ppm, giúp làm sạch dầu mỡ, khử mùi tanh và rửa trôi vi khuẩn bám trên chén dĩa, dụng cụ bàn ăn, dụng cụ nhà bếp."
+        },
+        {
+          "question": "Cách dùng nước rửa chén iSure?",
+          "answer": "Tráng bỏ thức ăn thừa bằng nước, cho iSure trực tiếp lên chén bát hoặc pha với nước tạo bọt rồi rửa, sau đó tráng lại bằng nước sạch."
+        },
+        {
+          "question": "Cần lưu ý gì khi dùng iSure?",
+          "answer": "Không để dính vào mắt, để xa tầm tay trẻ em, đậy nắp kỹ trước và sau khi dùng, bảo quản nơi khô ráo và thoáng mát."
+        }
+      ],
       "inStock": true,
       "images": [
         {
           "src": "/images/products/nuoc-rua-chen-bat-isure-750ml/main.png",
-          "alt": "Nước rửa chén bát iSure - ảnh 1"
+          "alt": "Nước rửa chén bát iSure, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/nuoc-rua-chen-bat-isure-750ml/01.webp",
-          "alt": "Nước rửa chén bát iSure - ảnh 2"
+          "alt": "Chai nước rửa chén iSure 750ml trên bàn gỗ cạnh cam cắt đôi và quế"
         },
         {
           "src": "/images/products/nuoc-rua-chen-bat-isure-750ml/02.webp",
-          "alt": "Nước rửa chén bát iSure - ảnh 3"
+          "alt": "Chai nước rửa chén iSure cạnh bồn rửa, đĩa và giỏ hoa hồi, quế"
         },
         {
           "src": "/images/products/nuoc-rua-chen-bat-isure-750ml/03.webp",
-          "alt": "Nước rửa chén bát iSure - ảnh 4"
+          "alt": "Chai nước rửa chén iSure cạnh giá úp chén trên bàn bếp"
         },
         {
           "src": "/images/products/nuoc-rua-chen-bat-isure-750ml/certificate.webp",
-          "alt": "Giấy công bố sản phẩm"
+          "alt": "Bản công bố tiêu chuẩn chất lượng Nước rửa chén bát iSure"
         }
       ],
       "variants": []
@@ -610,7 +742,7 @@
       "price": 180000,
       "size": "Can 1 lít",
       "summary": "Nước giặt sinh học từ bồ hòn lên men và enzyme, giúp sạch vải, giữ màu, mềm vải, dùng được cho cả đồ trẻ sơ sinh.",
-      "description": "Nước giặt sinh học iWash được làm từ bồ hòn lên men, enzyme sinh học, muối biển sâu và tinh dầu thiên nhiên. Sản phẩm hỗ trợ làm sạch, giữ màu và làm mềm vải, giúp quần áo dễ ủi và không gây kích ứng da. Có hai phiên bản: màu xanh dương hương dịu nhẹ mát mẻ và màu hồng hương hoa nguyệt quế. Mỗi lần giặt chỉ cần khoảng 10ml.",
+      "description": "Nước giặt sinh học iWash được làm từ bồ hòn lên men, enzyme sinh học, muối biển sâu và tinh dầu thiên nhiên. Sản phẩm hỗ trợ làm sạch, giữ màu và làm mềm vải, giúp quần áo dễ ủi. Theo nhà sản xuất, sản phẩm không gây kích ứng da. Có hai phiên bản: màu xanh dương hương dịu nhẹ mát mẻ và màu hồng hương hoa nguyệt quế. Mỗi lần giặt chỉ cần khoảng 10ml.",
       "benefits": [
         {
           "title": "Hỗ trợ làm sạch",
@@ -626,11 +758,11 @@
         },
         {
           "title": "Dịu với da",
-          "text": "Không gây kích ứng da"
+          "text": "Theo nhà sản xuất, không gây kích ứng da"
         },
         {
-          "title": "Hỗ trợ diệt khuẩn",
-          "text": "Giúp quần áo sạch khuẩn"
+          "title": "Sạch khuẩn",
+          "text": "Hỗ trợ rửa trôi vi khuẩn bám trên quần áo khi giặt"
         }
       ],
       "ingredients": [
@@ -648,12 +780,34 @@
         "Đồ bẩn nhiều có thể ngâm khoảng 10 phút trước khi giặt"
       ],
       "cautions": [],
+      "faqs": [
+        {
+          "question": "Nước giặt iWash có những màu và mùi hương nào?",
+          "answer": "Có hai phiên bản cùng giá: màu xanh dương hương dịu nhẹ mát mẻ và màu hồng hương hoa nguyệt quế. Bạn chọn loại ngay trên trang sản phẩm."
+        },
+        {
+          "question": "Mỗi lần giặt cần dùng bao nhiêu iWash?",
+          "answer": "Khoảng 10ml cho mỗi lần giặt. Với giặt máy, 10ml dùng cho một lần giặt thông thường khoảng 5kg."
+        },
+        {
+          "question": "iWash có giặt được đồ của trẻ sơ sinh không?",
+          "answer": "Có. Theo nhà sản xuất, sản phẩm dùng được cho đồ của người lớn, trẻ em và trẻ sơ sinh."
+        },
+        {
+          "question": "Có giặt tay bằng iWash được không?",
+          "answer": "Được. Cho 10ml vào chậu nước, tạo bọt rồi giặt. Đồ bẩn nhiều có thể ngâm khoảng 10 phút trước khi giặt."
+        },
+        {
+          "question": "iWash có những thành phần gì?",
+          "answer": "Bồ hòn lên men, enzyme sinh học, muối biển sâu và tinh dầu thiên nhiên gồm bạc hà, cỏ dại, hoa nguyệt quế."
+        }
+      ],
       "suitableFor": "Đồ của người lớn, trẻ em và trẻ sơ sinh",
       "inStock": true,
       "images": [
         {
           "src": "/images/products/nuoc-giat-sinh-hoc-iwash/main.png",
-          "alt": "Nước giặt sinh học iWash - ảnh 1"
+          "alt": "Nước giặt sinh học iWash, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/nuoc-giat-sinh-hoc-iwash/01.webp",
@@ -665,23 +819,23 @@
         },
         {
           "src": "/images/products/nuoc-giat-sinh-hoc-iwash/03.webp",
-          "alt": "Nước giặt sinh học iWash - ảnh 4"
+          "alt": "Hai chai nước giặt iWash cạnh gấu bông xanh"
         },
         {
           "src": "/images/products/nuoc-giat-sinh-hoc-iwash/04.webp",
-          "alt": "Nước giặt sinh học iWash - ảnh 5"
+          "alt": "Hai chai nước giặt iWash trên vải hồng cạnh gấu bông"
         },
         {
           "src": "/images/products/nuoc-giat-sinh-hoc-iwash/05.webp",
-          "alt": "Nước giặt sinh học iWash - ảnh 6"
+          "alt": "Hai chai nước giặt iWash trên kệ gỗ"
         },
         {
           "src": "/images/products/nuoc-giat-sinh-hoc-iwash/06.webp",
-          "alt": "Nước giặt sinh học iWash - ảnh 7"
+          "alt": "Chai nước giặt iWash trên vải hồng cạnh gấu bông hồng"
         },
         {
           "src": "/images/products/nuoc-giat-sinh-hoc-iwash/certificate.webp",
-          "alt": "Giấy công bố sản phẩm"
+          "alt": "Bản công bố tiêu chuẩn chất lượng Nước giặt sinh học iWash"
         }
       ],
       "variants": [
@@ -704,16 +858,16 @@
       "category": "mouthwash",
       "price": 220000,
       "size": "Chai 260ml",
-      "summary": "Nước súc miệng với tinh dầu bạc hà, trà xanh và đinh lăng, giúp bảo vệ răng miệng khỏi vi khuẩn và cho hơi thở thơm mát lâu.",
-      "description": "Nước súc miệng AZ Care kết hợp tinh chất lược vàng, chiết xuất trà xanh, tinh chất đinh lăng và tinh dầu bạc hà. Dùng hai lần mỗi ngày sau khi đánh răng giúp bảo vệ răng miệng khỏi vi khuẩn gây sâu răng, hỗ trợ làm giảm ê buốt, còn tinh dầu bạc hà cho hơi thở thơm mát lâu. Nhà sản xuất khuyên dùng hằng ngày.",
+      "summary": "Nước súc miệng với tinh dầu bạc hà, trà xanh và đinh lăng, giúp sạch khuẩn khoang miệng, hỗ trợ chăm sóc răng miệng và cho hơi thở thơm mát lâu.",
+      "description": "Nước súc miệng AZ Care kết hợp tinh chất lược vàng, chiết xuất trà xanh, tinh chất đinh lăng và tinh dầu bạc hà. Dùng hai lần mỗi ngày sau khi đánh răng giúp sạch khuẩn khoang miệng, hỗ trợ chăm sóc răng miệng hằng ngày và tạo cảm giác dễ chịu cho răng, còn tinh dầu bạc hà cho hơi thở thơm mát lâu. Nhà sản xuất khuyên dùng hằng ngày.",
       "benefits": [
         {
-          "title": "Bảo vệ răng miệng",
-          "text": "Giúp bảo vệ răng miệng khỏi vi khuẩn gây sâu răng"
+          "title": "Sạch khuẩn khoang miệng",
+          "text": "Dùng sau khi đánh răng giúp sạch khuẩn khoang miệng và hỗ trợ chăm sóc răng miệng"
         },
         {
-          "title": "Giảm ê buốt",
-          "text": "Hỗ trợ làm giảm ê buốt"
+          "title": "Dễ chịu cho răng",
+          "text": "Hỗ trợ cảm giác dễ chịu, thoải mái cho răng"
         },
         {
           "title": "Hơi thở thơm mát",
@@ -734,36 +888,50 @@
       "cautions": [
         "Không được nuốt"
       ],
+      "faqs": [
+        {
+          "question": "Nên dùng nước súc miệng AZ Care thế nào?",
+          "answer": "Dùng 2 lần mỗi ngày sau khi đánh răng. Súc miệng với 10ml trong 30 giây rồi nhổ đi."
+        },
+        {
+          "question": "AZ Care dùng được cho độ tuổi nào?",
+          "answer": "Từ 12 tuổi trở lên. Không được nuốt nước súc miệng."
+        },
+        {
+          "question": "AZ Care có những thành phần gì?",
+          "answer": "Tinh chất lược vàng, chiết xuất trà xanh, tinh chất đinh lăng và tinh dầu bạc hà."
+        }
+      ],
       "suitableFor": "Từ 12 tuổi trở lên",
       "inStock": true,
       "images": [
         {
           "src": "/images/products/nuoc-suc-mieng-az-care/main.png",
-          "alt": "Nước súc miệng AZ Care - ảnh 1"
+          "alt": "Nước súc miệng AZ Care, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/nuoc-suc-mieng-az-care/01.webp",
-          "alt": "Nước súc miệng AZ Care - ảnh 2"
+          "alt": "Chai và hộp nước súc miệng AZ Care trên thảm rêu giữa rừng"
         },
         {
           "src": "/images/products/nuoc-suc-mieng-az-care/02.webp",
-          "alt": "Nước súc miệng AZ Care - ảnh 3"
+          "alt": "Chai và hộp nước súc miệng AZ Care cạnh bồn rửa và cốc bàn chải đánh răng"
         },
         {
           "src": "/images/products/nuoc-suc-mieng-az-care/03.webp",
-          "alt": "Nước súc miệng AZ Care - ảnh 4"
+          "alt": "Chai và hộp nước súc miệng AZ Care trên bàn, phía sau là một người đàn ông"
         },
         {
           "src": "/images/products/nuoc-suc-mieng-az-care/04.webp",
-          "alt": "Nước súc miệng AZ Care - ảnh 5"
+          "alt": "Chai và hộp nước súc miệng AZ Care trên bàn kính cạnh chậu cây"
         },
         {
           "src": "/images/products/nuoc-suc-mieng-az-care/05.webp",
-          "alt": "Nước súc miệng AZ Care - ảnh 6"
+          "alt": "Chai nước súc miệng AZ Care trước nụ cười, tay cầm bát gỗ lá bạc hà"
         },
         {
           "src": "/images/products/nuoc-suc-mieng-az-care/certificate.webp",
-          "alt": "Giấy công bố sản phẩm"
+          "alt": "Phiếu công bố sản phẩm mỹ phẩm Nước súc miệng AZ Care"
         }
       ],
       "variants": []
@@ -776,11 +944,11 @@
       "price": 250000,
       "size": "Hũ 30g",
       "summary": "Cao massage từ tiêu ngũ sắc, sáp ong và tinh dầu khuynh diệp, giúp làm ẩm da và tạo cảm giác thư giãn cho vai gáy.",
-      "description": "Cao tiêu ngũ sắc Papaky dùng để massage cho da, kết hợp tiêu ngũ sắc, bông mã đề, sáp ong, tinh dầu khuynh diệp và menthol. Khi xoa bóp, sản phẩm giúp làm ẩm da và tạo cảm giác thư giãn nhờ máu huyết lưu thông tốt. Ngoài ra cao còn giúp giảm nếp nhăn, ngăn ngừa lão hóa da, che mờ vết bầm và se khít lỗ chân lông.",
+      "description": "Cao tiêu ngũ sắc Papaky dùng để massage cho da, kết hợp tiêu ngũ sắc, bông mã đề, sáp ong, tinh dầu khuynh diệp và menthol. Khi xoa bóp, sản phẩm giúp làm ẩm da và tạo cảm giác thư giãn, thoải mái như khi máu huyết lưu thông tốt. Ngoài ra cao còn giúp giảm nếp nhăn, hỗ trợ làm chậm dấu hiệu lão hóa da, giúp vùng da có vết bầm trông đều màu hơn và se khít lỗ chân lông.",
       "benefits": [
         {
           "title": "Thư giãn",
-          "text": "Massage vai gáy tạo cảm giác thư giãn, hỗ trợ lưu thông máu huyết"
+          "text": "Massage vai gáy tạo cảm giác thư giãn, như khi máu huyết lưu thông tốt"
         },
         {
           "title": "Làm ẩm da",
@@ -788,11 +956,11 @@
         },
         {
           "title": "Mờ vết bầm",
-          "text": "Giúp che mờ vết bầm trên da"
+          "text": "Giúp vùng da có vết bầm trông đều màu hơn"
         },
         {
           "title": "Chăm sóc da",
-          "text": "Giúp giảm nếp nhăn, ngăn ngừa lão hóa và se khít lỗ chân lông"
+          "text": "Giúp giảm nếp nhăn, hỗ trợ làm chậm dấu hiệu lão hóa và se khít lỗ chân lông"
         }
       ],
       "ingredients": [
@@ -814,31 +982,45 @@
         "Tránh tiếp xúc với mắt và niêm mạc",
         "Để xa tầm tay trẻ em"
       ],
+      "faqs": [
+        {
+          "question": "Cao tiêu ngũ sắc Papaky dùng như thế nào?",
+          "answer": "Thoa một lượng vừa đủ lên vai, gáy hoặc vùng da cần thư giãn, massage nhẹ nhàng đến khi sản phẩm thấm đều. Dùng 2 đến 3 lần mỗi ngày hoặc khi cần."
+        },
+        {
+          "question": "Papaky có những thành phần gì?",
+          "answer": "Tiêu ngũ sắc, bông mã đề, sáp ong, tinh dầu khuynh diệp, menthol và Methyl Salicylate."
+        },
+        {
+          "question": "Cần lưu ý gì khi dùng Papaky?",
+          "answer": "Chỉ dùng ngoài da, không dùng cho vết thương hở. Tránh tiếp xúc với mắt và niêm mạc, và để xa tầm tay trẻ em."
+        }
+      ],
       "inStock": true,
       "images": [
         {
           "src": "/images/products/cao-tieu-ngu-sac-papaky/main.png",
-          "alt": "Cao tiêu ngũ sắc Papaky - ảnh 1"
+          "alt": "Cao tiêu ngũ sắc Papaky, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/cao-tieu-ngu-sac-papaky/01.webp",
-          "alt": "Cao tiêu ngũ sắc Papaky - ảnh 2"
+          "alt": "Hũ cao tiêu ngũ sắc Papaky đặt trên hộp, cạnh thìa gỗ và hạt tiêu"
         },
         {
           "src": "/images/products/cao-tieu-ngu-sac-papaky/02.webp",
-          "alt": "Cao tiêu ngũ sắc Papaky - ảnh 3"
+          "alt": "Hũ cao Papaky đặt trên hộp màu xanh lục, nền gỗ"
         },
         {
           "src": "/images/products/cao-tieu-ngu-sac-papaky/03.webp",
-          "alt": "Cao tiêu ngũ sắc Papaky - ảnh 4"
+          "alt": "Hũ và hộp cao tiêu ngũ sắc Papaky trên mặt gỗ dưới nắng"
         },
         {
           "src": "/images/products/cao-tieu-ngu-sac-papaky/04.webp",
-          "alt": "Cao tiêu ngũ sắc Papaky - ảnh 5"
+          "alt": "Hũ và hộp cao tiêu ngũ sắc Papaky trên mặt gỗ, nền cành tiêu"
         },
         {
           "src": "/images/products/cao-tieu-ngu-sac-papaky/certificate.webp",
-          "alt": "Giấy công bố sản phẩm"
+          "alt": "Phiếu công bố sản phẩm mỹ phẩm Cao tiêu ngũ sắc Papaky"
         }
       ],
       "variants": []
@@ -851,11 +1033,11 @@
       "price": 300000,
       "size": "Chai 100ml",
       "summary": "Bọt vệ sinh từ lá ổi, diếp cá, lavender và cúc la mã, giúp làm sạch dịu nhẹ và khử mùi vùng kín. Có bản cho nam và cho nữ.",
-      "description": "Bọt vệ sinh vùng kín Soothe+ D&H dùng để chăm sóc vùng kín cho nam và nữ, với hai phiên bản: chai xanh dương dành cho nam và chai tím dành cho nữ. Dạng bọt giúp làm sạch, loại bỏ vi khuẩn, bụi bẩn và khử mùi. Thành phần thiên nhiên gồm chiết xuất lá ổi, huệ tây, lavender, cúc la mã, cỏ xạ hương, dừa, lá và hoa diếp cá cùng khoáng bùn non.",
+      "description": "Bọt vệ sinh vùng kín Soothe+ D&H dùng để chăm sóc vùng kín cho nam và nữ, với hai phiên bản: chai xanh dương dành cho nam và chai tím dành cho nữ. Dạng bọt giúp làm sạch, rửa trôi bụi bẩn và vi khuẩn bám trên da, khử mùi. Thành phần thiên nhiên gồm chiết xuất lá ổi, huệ tây, lavender, cúc la mã, cỏ xạ hương, dừa, lá và hoa diếp cá cùng khoáng bùn non.",
       "benefits": [
         {
           "title": "Làm sạch dịu nhẹ",
-          "text": "Giúp loại bỏ vi khuẩn và bụi bẩn"
+          "text": "Giúp rửa trôi bụi bẩn và vi khuẩn bám trên da"
         },
         {
           "title": "Khử mùi",
@@ -884,36 +1066,50 @@
         "Rửa lại bằng nước sạch và lau khô"
       ],
       "cautions": [],
+      "faqs": [
+        {
+          "question": "Soothe+ D&H có những phiên bản nào?",
+          "answer": "Có hai phiên bản: chai xanh dương dành cho nam và chai tím dành cho nữ. Bạn chọn loại ngay trên trang sản phẩm."
+        },
+        {
+          "question": "Cách dùng bọt vệ sinh Soothe+ D&H?",
+          "answer": "Làm ướt vùng cần vệ sinh bằng nước sạch, xịt bọt ra tay và massage nhẹ nhàng, rồi rửa lại bằng nước sạch và lau khô."
+        },
+        {
+          "question": "Soothe+ D&H có những thành phần gì?",
+          "answer": "Chiết xuất lá ổi, huệ tây, lavender, cúc la mã, cỏ xạ hương, dừa, lá và hoa diếp cá cùng khoáng bùn non."
+        }
+      ],
       "suitableFor": "Nam và nữ",
       "inStock": true,
       "images": [
         {
           "src": "/images/products/bot-ve-sinh-vung-kin-soothe-dh/main.png",
-          "alt": "Bọt vệ sinh vùng kín Soothe+ D&H - ảnh 1"
+          "alt": "Bọt vệ sinh vùng kín Soothe+ D&H, ảnh giới thiệu sản phẩm và công dụng"
         },
         {
           "src": "/images/products/bot-ve-sinh-vung-kin-soothe-dh/01.webp",
-          "alt": "Bọt vệ sinh vùng kín Soothe+ D&H - ảnh 2"
+          "alt": "Hai chai Soothe+ D&H cho nam (xanh dương) và cho nữ (tím) cùng hộp, cạnh đá spa"
         },
         {
           "src": "/images/products/bot-ve-sinh-vung-kin-soothe-dh/02.webp",
-          "alt": "Bọt vệ sinh vùng kín Soothe+ D&H - ảnh 3"
+          "alt": "Chai và hộp Soothe+ D&H cho nữ màu tím cạnh hoa"
         },
         {
           "src": "/images/products/bot-ve-sinh-vung-kin-soothe-dh/03.webp",
-          "alt": "Bọt vệ sinh vùng kín Soothe+ D&H - ảnh 4"
+          "alt": "Chai và hộp Soothe+ D&H cho nữ màu tím trên khay gỗ cạnh xà phòng"
         },
         {
           "src": "/images/products/bot-ve-sinh-vung-kin-soothe-dh/04.webp",
-          "alt": "Bọt vệ sinh vùng kín Soothe+ D&H - ảnh 5"
+          "alt": "Chai và hộp Soothe+ D&H cho nam màu xanh dương trên khay đá"
         },
         {
           "src": "/images/products/bot-ve-sinh-vung-kin-soothe-dh/05.webp",
-          "alt": "Bọt vệ sinh vùng kín Soothe+ D&H - ảnh 6"
+          "alt": "Chai và hộp Soothe+ D&H cho nam màu xanh dương, nền spa hơi nước"
         },
         {
           "src": "/images/products/bot-ve-sinh-vung-kin-soothe-dh/certificate.webp",
-          "alt": "Giấy công bố sản phẩm"
+          "alt": "Phiếu công bố sản phẩm mỹ phẩm Bọt vệ sinh vùng kín Soothe+ D&H"
         }
       ],
       "variants": [

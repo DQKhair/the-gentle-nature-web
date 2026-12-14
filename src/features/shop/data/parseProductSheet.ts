@@ -2,6 +2,7 @@
 import type {
   Benefit,
   CategoryId,
+  Faq,
   Product,
   ProductImage,
   ProductVariant,
@@ -26,6 +27,7 @@ export const PRODUCT_COLUMNS = [
   "ingredients",
   "usage",
   "cautions",
+  "faqs",
   "suitableFor",
   "origin",
   "inStock",
@@ -78,6 +80,13 @@ export const parseBenefits = (value = ""): Benefit[] =>
       text: line.slice(colon + 1).trim(),
     };
   });
+
+/** One question per line: "Question | Answer". Lines without a question or an answer are skipped. */
+export const parseFaqs = (value = ""): Faq[] =>
+  splitLines(value)
+    .map((line) => splitAtPipe(line))
+    .filter(([question, answer]) => question && answer)
+    .map(([question, answer]) => ({ question, answer }));
 
 /**
  * One image per line: "/images/products/slug/01.webp" or "/images/... | alt text".
@@ -178,6 +187,13 @@ export function parseProductRows(
       errors.push(`${line}: oldPrice phải là số nguyên lớn hơn price`);
     }
 
+    const faqLines = splitLines(row.faqs);
+    if (parseFaqs(row.faqs).length !== faqLines.length) {
+      errors.push(
+        `${line}: mỗi câu hỏi (faqs) phải có dạng "Câu hỏi | Câu trả lời"`,
+      );
+    }
+
     const images = parseImages(row.images, get("name"));
     for (const image of images) {
       if (!isValidImagePath(image.src)) {
@@ -224,6 +240,7 @@ export function parseProductRows(
       ingredients: splitLines(row.ingredients),
       usage: splitLines(row.usage),
       cautions: splitLines(row.cautions),
+      faqs: parseFaqs(row.faqs),
       ...(optional(row.suitableFor) && {
         suitableFor: optional(row.suitableFor),
       }),

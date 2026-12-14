@@ -22,6 +22,15 @@ const productSchema = (product: Product) => ({
   },
 });
 
+const faqSchema = (product: Product) => ({
+  "@type": "FAQPage",
+  mainEntity: product.faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+});
+
 export function buildStoreJsonLd(products: Product[]) {
   return {
     "@context": "https://schema.org",
@@ -84,6 +93,7 @@ export function buildProductJsonLd(product: Product) {
           },
         ],
       },
+      ...(product.faqs.length > 0 ? [faqSchema(product)] : []),
     ],
   };
 }

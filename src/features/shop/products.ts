@@ -15,6 +15,9 @@ export type ProductImage = { src: string; alt: string };
 /** A choice the buyer makes for the same product and price, for example a color or men/women. */
 export type ProductVariant = { id: string; label: string; tone?: VariantTone };
 
+/** A question customers ask about a product, with the shop's answer. */
+export type Faq = { question: string; answer: string };
+
 export type Product = {
   id: string;
   slug: string;
@@ -30,6 +33,8 @@ export type Product = {
   ingredients: string[];
   usage: string[];
   cautions: string[];
+  /** Empty when the shop has not written any questions for this product. */
+  faqs: Faq[];
   suitableFor?: string;
   origin?: string;
   inStock: boolean;

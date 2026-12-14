@@ -31,6 +31,14 @@ describe("structured data", async () => {
     });
   });
 
+  it("adds FAQPage structured data only for products with questions", () => {
+    const withFaqs = products.find((product) => product.faqs.length > 0)!;
+    const types = (product: typeof withFaqs) =>
+      buildProductJsonLd(product)["@graph"].map((node) => node["@type"]);
+    expect(types(withFaqs)).toContain("FAQPage");
+    expect(types({ ...withFaqs, faqs: [] })).not.toContain("FAQPage");
+  });
+
   it("describes a product with a VND offer and a breadcrumb", () => {
     const [product] = products;
     const [schema, breadcrumb] = buildProductJsonLd(product)[

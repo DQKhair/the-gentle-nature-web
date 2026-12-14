@@ -5,17 +5,18 @@ import { Breadcrumbs } from "@/features/shop/components/Breadcrumbs";
 import { JsonLd } from "@/features/shop/components/JsonLd";
 import { ProductBenefits } from "@/features/shop/components/ProductBenefits";
 import { ProductDetails } from "@/features/shop/components/ProductDetails";
+import { ProductFaq } from "@/features/shop/components/ProductFaq";
 import { ProductGallery } from "@/features/shop/components/ProductGallery";
 import { ProductInfo } from "@/features/shop/components/ProductInfo";
 import { RelatedProducts } from "@/features/shop/components/RelatedProducts";
 import { Reveal } from "@/features/shop/components/Reveal";
 import {
   getCategory,
-  getPrimaryImage,
   getRelatedProducts,
   productHref,
 } from "@/features/shop/products";
 import { buildProductJsonLd } from "@/features/shop/seo";
+import { getShareImage } from "@/features/shop/shareImage";
 
 export const dynamicParams = false;
 
@@ -31,10 +32,8 @@ export async function generateMetadata({
   if (!product) return {};
   const url = productHref(product);
   const title = `${product.name} - ${product.size}`;
-  const image = getPrimaryImage(product);
-  const images = image
-    ? [{ url: image.src, width: 1200, height: 1200, alt: image.alt }]
-    : undefined;
+  const image = getShareImage(product);
+  const images = image && [image];
   return {
     title,
     description: product.summary,
@@ -88,6 +87,7 @@ export default async function ProductPage({
         </Reveal>
       </div>
       <ProductDetails product={product} />
+      <ProductFaq faqs={product.faqs} />
       <ProductBenefits benefits={product.benefits} />
       <RelatedProducts products={getRelatedProducts(products, product)} />
     </main>
