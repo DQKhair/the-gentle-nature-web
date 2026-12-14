@@ -13,6 +13,7 @@ import {
 import { FREE_SHIPPING_TEXT } from "../shipping";
 import { ConsultButton } from "@/features/consult/components/ConsultButton";
 import { FavoriteButton } from "./FavoriteButton";
+import { useFavorites } from "./FavoritesContext";
 import { VariantPicker } from "./VariantPicker";
 
 export function ProductInfo({ product }: { product: Product }) {
@@ -20,8 +21,14 @@ export function ProductInfo({ product }: { product: Product }) {
   const [variant, setVariant] = useState<ProductVariant | undefined>(
     product.variants[0],
   );
+  const { isFavorite, changeFavoriteVariant } = useFavorites();
   const actionsRef = useRef<HTMLDivElement>(null);
   const actionsVisible = useInView(actionsRef, { initial: true });
+
+  const handleVariantChange = (next: ProductVariant) => {
+    setVariant(next);
+    if (isFavorite(product)) changeFavoriteVariant(product, next);
+  };
 
   const discount = discountPercent(product);
   const highlights = [
@@ -84,7 +91,7 @@ export function ProductInfo({ product }: { product: Product }) {
           productId={product.id}
           variants={product.variants}
           selectedId={variant.id}
-          onChange={setVariant}
+          onChange={handleVariantChange}
         />
       )}
 
@@ -93,7 +100,7 @@ export function ProductInfo({ product }: { product: Product }) {
           selections={[{ product, variant }]}
           className="min-w-44 flex-1 px-6 py-3"
         />
-        <FavoriteButton product={product} />
+        <FavoriteButton product={product} variant={variant} />
       </div>
 
       <ul className="mt-7 grid gap-2 text-sm text-muted">
@@ -129,7 +136,7 @@ export function ProductInfo({ product }: { product: Product }) {
               selections={[{ product, variant }]}
               className="px-6 py-3"
             />
-            <FavoriteButton product={product} />
+            <FavoriteButton product={product} variant={variant} />
           </motion.div>
         )}
       </AnimatePresence>

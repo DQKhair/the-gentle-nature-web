@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/site";
 import { privacyPolicyIntro, privacyPolicySections } from "../privacyPolicy";
 import { Breadcrumbs } from "./Breadcrumbs";
+import { EmailLink } from "./EmailLink";
 import { FacebookLink } from "./FacebookLink";
 import { ZaloLink } from "./ZaloLink";
 
@@ -39,6 +40,7 @@ export function PrivacyPolicy() {
             className="bg-ink text-white"
           />
         ))}
+        <EmailLink className="bg-brand text-white" />
         <FacebookLink
           variant="pill"
           className="min-h-11 bg-[#1877f2] text-white"

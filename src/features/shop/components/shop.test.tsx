@@ -95,7 +95,9 @@ describe("ProductGrid", async () => {
       name: "Bộ sưu tập yêu thích",
     });
     expect(within(dialog).getByText(firstProduct.name)).toBeTruthy();
-    expect(within(dialog).getByRole("button", { name: "Cần tư vấn" })).toBeTruthy();
+    expect(
+      within(dialog).getByRole("button", { name: "Cần tư vấn" }),
+    ).toBeTruthy();
 
     fireEvent.click(
       within(dialog).getByRole("button", {
@@ -191,14 +193,22 @@ describe("home sections with product photos", async () => {
 
 describe("Testimonials", () => {
   const sampleReviews: Review[] = [
-    { name: "Khách A", text: "Nội dung A", tag: "Dầu gội", sourceUrl: "https://www.facebook.com/a" },
+    {
+      name: "Khách A",
+      text: "Nội dung A",
+      tag: "Dầu gội",
+      sourceUrl: "https://www.facebook.com/a",
+    },
     { name: "Khách B", text: "Nội dung B", tag: "Chống nắng" },
     { name: "Khách C", text: "Nội dung C", tag: "Kem mụn" },
   ];
 
   it("links to the original review when there is a source", () => {
     render(<Testimonials reviews={sampleReviews} />);
-    const links = screen.getAllByRole("link", { name: /Xem đánh giá gốc/, hidden: true });
+    const links = screen.getAllByRole("link", {
+      name: /Xem đánh giá gốc/,
+      hidden: true,
+    });
     expect(links).toHaveLength(1);
     expect(links[0].getAttribute("href")).toBe("https://www.facebook.com/a");
   });
@@ -236,9 +246,16 @@ describe("Testimonials", () => {
 
 describe("trust strip", () => {
   it("makes no claim that needs a certificate", () => {
-    const forbidden = ["thuần chay", "paraben", "da liễu", "kiểm nghiệm", "thử nghiệm"];
+    const forbidden = [
+      "thuần chay",
+      "paraben",
+      "da liễu",
+      "kiểm nghiệm",
+      "thử nghiệm",
+    ];
     for (const item of trustItems)
-      for (const word of forbidden) expect(item.toLowerCase()).not.toContain(word);
+      for (const word of forbidden)
+        expect(item.toLowerCase()).not.toContain(word);
   });
 });
 
@@ -272,10 +289,17 @@ describe("brand logo", () => {
     render(<Footer />);
     for (const { phone, label } of siteConfig.zaloContacts) {
       expect(
-        screen
-          .getByRole("link", { name: label })
-          .getAttribute("href"),
+        screen.getByRole("link", { name: label }).getAttribute("href"),
       ).toBe(getZaloUrl(phone));
     }
+  });
+
+  it("links the support email in the footer", () => {
+    render(<Footer />);
+    expect(
+      screen
+        .getByRole("link", { name: siteConfig.supportEmail })
+        .getAttribute("href"),
+    ).toBe(`mailto:${siteConfig.supportEmail}`);
   });
 });

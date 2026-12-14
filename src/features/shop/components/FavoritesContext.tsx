@@ -8,17 +8,21 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { Product } from "../products";
+import type { Product, ProductVariant } from "../products";
 
 const TOAST_MS = 2200;
 
+/** A saved product with the variant the visitor picked, if the product has variants. */
+export type FavoriteItem = { product: Product; variant?: ProductVariant };
+
 type FavoritesValue = {
-  favorites: Product[];
+  favorites: FavoriteItem[];
   count: number;
   isOpen: boolean;
   toast: string | null;
   isFavorite: (product: Product) => boolean;
-  toggleFavorite: (product: Product) => void;
+  toggleFavorite: (product: Product, variant?: ProductVariant) => void;
+  changeFavoriteVariant: (product: Product, variant: ProductVariant) => void;
   removeFavorite: (product: Product) => void;
   openFavorites: () => void;
   closeFavorites: () => void;
@@ -28,7 +32,7 @@ const FavoritesContext = createContext<FavoritesValue | null>(null);
 
 /** Holds the products the visitor saved to the favorites collection while browsing. */
 export function FavoritesProvider({ children }: { children: ReactNode }) {
-  const [favorites, setFavorites] = useState<Product[]>([]);
+  const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -36,7 +40,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const isFavorite = (product: Product) =>
-    favorites.some(({ id }) => id === product.id);
+    favorites.some((item) => item.product.id === product.id);
 
   const showToast = (message: string) => {
     setToast(message);
@@ -45,14 +49,26 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   };
 
   const removeFavorite = (product: Product) =>
-    setFavorites((previous) => previous.filter(({ id }) => id !== product.id));
+    setFavorites((previous) =>
+      previous.filter((item) => item.product.id !== product.id),
+    );
 
-  const toggleFavorite = (product: Product) => {
+  const changeFavoriteVariant = (product: Product, variant: ProductVariant) =>
+    setFavorites((previous) =>
+      previous.map((item) =>
+        item.product.id === product.id ? { ...item, variant } : item,
+      ),
+    );
+
+  const toggleFavorite = (product: Product, variant?: ProductVariant) => {
     if (isFavorite(product)) {
       removeFavorite(product);
       return;
     }
-    setFavorites((previous) => [...previous, product]);
+    setFavorites((previous) => [
+      ...previous,
+      { product, variant: variant ?? product.variants[0] },
+    ]);
     showToast(product.name);
   };
 
@@ -65,6 +81,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
         toast,
         isFavorite,
         toggleFavorite,
+        changeFavoriteVariant,
         removeFavorite,
         openFavorites: () => setIsOpen(true),
         closeFavorites: () => setIsOpen(false),

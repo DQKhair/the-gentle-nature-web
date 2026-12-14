@@ -1,6 +1,14 @@
 const httpsUrlOrUndefined = (value: string | undefined) =>
   value?.startsWith("https://") ? value : undefined;
 
+type ZaloContact = { label: string; phone: string };
+
+const emailOrUndefined = (value: string | undefined) =>
+  value?.includes("@") ? value : undefined;
+
+const zaloConsultPhone = process.env.NEXT_PUBLIC_ZALO_CONSULT_PHONE;
+const zaloSupportPhone = process.env.NEXT_PUBLIC_ZALO_SUPPORT_PHONE;
+
 export const siteConfig = {
   name: "The Gentle Nature",
   localName: "Tiệm Mộc Lành",
@@ -11,15 +19,19 @@ export const siteConfig = {
   currency: "VND",
   /** Facebook fanpage. Set NEXT_PUBLIC_FACEBOOK_URL in .env.local; links are hidden while it is empty. */
   facebookUrl: httpsUrlOrUndefined(process.env.NEXT_PUBLIC_FACEBOOK_URL),
-  /** Zalo accounts that answer customers. The first one is the main consulting line. */
+  /** Zalo accounts that answer customers. Accounts without a phone number in the environment are left out. */
   zaloContacts: [
-    { label: "Zalo tư vấn", phone: "0355198758" },
-    { label: "Zalo hỗ trợ", phone: "0397720128" },
-  ],
-} as const;
+    { label: "Zalo tư vấn", phone: zaloConsultPhone },
+    { label: "Zalo hỗ trợ", phone: zaloSupportPhone },
+  ].filter((contact): contact is ZaloContact => Boolean(contact.phone)),
+  /** Support email. Set NEXT_PUBLIC_SUPPORT_EMAIL in .env.local; the links are hidden while it is empty. */
+  supportEmail: emailOrUndefined(process.env.NEXT_PUBLIC_SUPPORT_EMAIL),
+};
 
 /** Opens a Zalo chat with the given phone number (works in the app and in the browser). */
 export const getZaloUrl = (phone: string) => `https://zalo.me/${phone}`;
 
 /** Where every "Cần tư vấn" button leads. */
-export const consultZaloUrl = getZaloUrl(siteConfig.zaloContacts[0].phone);
+export const consultZaloUrl = zaloConsultPhone
+  ? getZaloUrl(zaloConsultPhone)
+  : undefined;

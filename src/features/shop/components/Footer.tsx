@@ -5,6 +5,7 @@ import logoMark from "../assets/logo-mark.png";
 import { navLinks } from "../content";
 import { PRIVACY_POLICY_PATH } from "../privacyPolicy";
 import { categories } from "../products";
+import { EmailLink } from "./EmailLink";
 import { FacebookLink } from "./FacebookLink";
 import { NewsletterForm } from "./NewsletterForm";
 import { Reveal } from "./Reveal";
@@ -90,6 +91,7 @@ export function Footer() {
                 className="bg-white/10 text-white hover:bg-white/20"
               />
             ))}
+            <EmailLink className="bg-white/10 text-white hover:bg-white/20" />
             <FacebookLink
               variant="pill"
               className="min-h-11 bg-white/10 text-white hover:bg-[#1877f2]"

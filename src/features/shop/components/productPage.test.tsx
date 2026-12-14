@@ -102,6 +102,34 @@ describe("product detail page", async () => {
     expect(radio(second.label).checked).toBe(true);
     expect(radio(first.label).checked).toBe(false);
   });
+  it("keeps the picked variant when saving to favorites and lets the visitor change it there", () => {
+    const withVariants = products.find(hasVariants)!;
+    const [first, second] = withVariants.variants;
+    render(
+      <FavoritesProvider>
+        <ConsultProvider>
+          <Header />
+          <ProductInfo product={withVariants} />
+        </ConsultProvider>
+      </FavoritesProvider>,
+    );
+    const page = screen.getByRole("group", { name: "Chọn loại" });
+    fireEvent.click(within(page).getByRole("radio", { name: second.label }));
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: `Lưu ${withVariants.name} vào yêu thích`,
+      }),
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Yêu thích/ }));
+    const dialog = screen.getByRole("dialog", { name: "Bộ sưu tập yêu thích" });
+    const radio = (label: string) =>
+      within(dialog).getByRole("radio", { name: label }) as HTMLInputElement;
+    expect(radio(second.label).checked).toBe(true);
+
+    fireEvent.click(radio(first.label));
+    expect(radio(first.label).checked).toBe(true);
+  });
   it("leaves out detail sections that have no data", () => {
     const withoutUsage = { ...product, usage: [], cautions: [] };
     render(<ProductDetails product={withoutUsage} />);

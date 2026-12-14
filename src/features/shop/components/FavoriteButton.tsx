@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { SPRING_SNAPPY } from "../motion";
-import type { Product } from "../products";
+import type { Product, ProductVariant } from "../products";
 import { useFavorites } from "./FavoritesContext";
 
 const HEART_PATH =
@@ -10,11 +10,13 @@ const HEART_PATH =
 
 type Props = {
   product: Product;
+  /** Variant picked on the page. Without it, the first variant is saved. */
+  variant?: ProductVariant;
   className?: string;
 };
 
 /** Heart toggle that saves or removes a product from the favorites collection. */
-export function FavoriteButton({ product, className = "" }: Props) {
+export function FavoriteButton({ product, variant, className = "" }: Props) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const isSaved = isFavorite(product);
 
@@ -27,7 +29,7 @@ export function FavoriteButton({ product, className = "" }: Props) {
           ? `Bỏ ${product.name} khỏi yêu thích`
           : `Lưu ${product.name} vào yêu thích`
       }
-      onClick={() => toggleFavorite(product)}
+      onClick={() => toggleFavorite(product, variant)}
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.88 }}
       transition={SPRING_SNAPPY}

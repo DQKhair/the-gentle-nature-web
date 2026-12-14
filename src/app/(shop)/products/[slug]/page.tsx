@@ -67,7 +67,7 @@ export default async function ProductPage({
   const category = getCategory(product.category);
 
   return (
-    <main className="pb-24 md:pb-0">
+    <main className="overflow-x-clip pb-24 md:pb-0">
       <JsonLd data={buildProductJsonLd(product)} />
       <div className="mx-auto max-w-6xl px-5 pt-6">
         <Breadcrumbs
@@ -78,7 +78,7 @@ export default async function ProductPage({
           ]}
         />
       </div>
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-8 md:grid-cols-2 md:items-start md:gap-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-8 md:grid-cols-2 md:items-start md:gap-12">
         <Reveal direction="right" className="md:sticky md:top-28">
           <ProductGallery product={product} />
         </Reveal>

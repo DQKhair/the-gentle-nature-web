@@ -4,18 +4,25 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { SPRING_SNAPPY, SPRING_SOFT } from "../motion";
-import { formatPrice, productHref } from "../products";
+import { formatPrice, hasVariants, productHref } from "../products";
 import { Bottle } from "./Bottle";
 import { ConsultButton } from "@/features/consult/components/ConsultButton";
 import { buttonClass } from "./Button";
 import { useFavorites } from "./FavoritesContext";
 import { ProductThumbnail } from "./ProductThumbnail";
+import { VariantPicker } from "./VariantPicker";
 import { SectionLink } from "./SectionLink";
 
 /** Slide-over collection of the products the visitor saved, with a shortcut to ask the shop on Zalo. */
 export function FavoritesDrawer() {
-  const { favorites, count, isOpen, closeFavorites, removeFavorite } =
-    useFavorites();
+  const {
+    favorites,
+    count,
+    isOpen,
+    closeFavorites,
+    removeFavorite,
+    changeFavoriteVariant,
+  } = useFavorites();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -104,7 +111,7 @@ export function FavoritesDrawer() {
               ) : (
                 <ul className="space-y-4">
                   <AnimatePresence initial={false}>
-                    {favorites.map((product) => (
+                    {favorites.map(({ product, variant }) => (
                       <motion.li
                         key={product.id}
                         layout
@@ -116,31 +123,44 @@ export function FavoritesDrawer() {
                           transition: { duration: 0.2 },
                         }}
                         transition={SPRING_SNAPPY}
-                        className="flex items-center gap-4 rounded-2xl bg-white p-3.5 shadow-sm"
+                        className="rounded-2xl bg-white p-3.5 shadow-sm"
                       >
-                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
-                          <ProductThumbnail product={product} sizes="64px" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <Link
-                            href={productHref(product)}
-                            onClick={closeFavorites}
-                            className="block truncate text-sm font-semibold text-ink hover:text-brand"
-                          >
-                            {product.name}
-                          </Link>
-                          <div className="mt-0.5 text-xs text-muted">
-                            {formatPrice(product.price)} · {product.size}
+                        <div className="flex items-center gap-4">
+                          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
+                            <ProductThumbnail product={product} sizes="64px" />
                           </div>
+                          <div className="min-w-0 flex-1">
+                            <Link
+                              href={productHref(product)}
+                              onClick={closeFavorites}
+                              className="block truncate text-sm font-semibold text-ink hover:text-brand"
+                            >
+                              {product.name}
+                            </Link>
+                            <div className="mt-0.5 text-xs text-muted">
+                              {formatPrice(product.price)} · {product.size}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            aria-label={`Bỏ ${product.name} khỏi yêu thích`}
+                            onClick={() => removeFavorite(product)}
+                            className="min-h-11 cursor-pointer px-2 text-xs text-muted transition hover:text-ink"
+                          >
+                            Bỏ
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          aria-label={`Bỏ ${product.name} khỏi yêu thích`}
-                          onClick={() => removeFavorite(product)}
-                          className="min-h-11 cursor-pointer px-2 text-xs text-muted transition hover:text-ink"
-                        >
-                          Bỏ
-                        </button>
+                        {hasVariants(product) && variant && (
+                          <VariantPicker
+                            productId={`${product.id}-favorite`}
+                            variants={product.variants}
+                            selectedId={variant.id}
+                            onChange={(next) =>
+                              changeFavoriteVariant(product, next)
+                            }
+                            className="mt-3"
+                          />
+                        )}
                       </motion.li>
                     ))}
                   </AnimatePresence>
@@ -151,10 +171,11 @@ export function FavoritesDrawer() {
             {favorites.length > 0 && (
               <div className="border-t border-black/5 bg-white px-6 py-5">
                 <p className="text-sm text-muted">
-                  Để lại số điện thoại, tiệm sẽ tư vấn cho bạn về các sản phẩm đã lưu.
+                  Để lại số điện thoại, tiệm sẽ tư vấn cho bạn về các sản phẩm
+                  đã lưu.
                 </p>
                 <ConsultButton
-                  selections={favorites.map((product) => ({ product }))}
+                  selections={favorites}
                   className="mt-3 w-full py-3"
                 />
               </div>

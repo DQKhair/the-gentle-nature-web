@@ -14,7 +14,8 @@ import { useConsult, type ConsultSelection } from "./ConsultContext";
 
 const NAME_ERROR = "Bạn nhập tên để tiệm tiện xưng hô nhé.";
 const CONSENT_ERROR = "Bạn cần đồng ý với Chính sách bảo mật để gửi yêu cầu.";
-const PHONE_ERROR = "Số điện thoại chưa đúng. Bạn nhập 10 số, ví dụ 0912345678.";
+const PHONE_ERROR =
+  "Số điện thoại chưa đúng. Bạn nhập 10 số, ví dụ 0912345678.";
 const inputClass =
   "mt-1.5 w-full rounded-xl bg-white px-4 py-3 text-base text-ink ring-1 ring-black/10 outline-none transition focus:ring-brand";
 
@@ -121,7 +122,10 @@ export function ConsultForm({
             >
               ✓
             </span>
-            <h2 id={titleId} className="font-display mt-4 text-xl font-semibold text-ink">
+            <h2
+              id={titleId}
+              className="font-display mt-4 text-xl font-semibold text-ink"
+            >
               Tiệm đã nhận được yêu cầu
             </h2>
             <p role="status" className="mt-2 text-sm text-muted">
@@ -130,7 +134,10 @@ export function ConsultForm({
             <button
               type="button"
               onClick={closeConsult}
-              className={buttonClass("dark", "mt-6 min-h-11 w-full cursor-pointer")}
+              className={buttonClass(
+                "dark",
+                "mt-6 min-h-11 w-full cursor-pointer",
+              )}
             >
               Đóng
             </button>
@@ -138,7 +145,10 @@ export function ConsultForm({
         ) : (
           <form onSubmit={handleSubmit} noValidate>
             <div className="flex items-start justify-between gap-3">
-              <h2 id={titleId} className="font-display text-xl font-semibold text-ink">
+              <h2
+                id={titleId}
+                className="font-display text-xl font-semibold text-ink"
+              >
                 Nhận tư vấn
               </h2>
               <button
@@ -249,24 +259,29 @@ export function ConsultForm({
               disabled={isSending}
               whileTap={{ scale: 0.97 }}
               transition={SPRING_SNAPPY}
-              className={buttonClass("dark", "mt-5 min-h-11 w-full cursor-pointer")}
+              className={buttonClass(
+                "dark",
+                "mt-5 min-h-11 w-full cursor-pointer",
+              )}
             >
               {isSending ? "Đang gửi..." : "Gửi yêu cầu tư vấn"}
             </motion.button>
             <p className="mt-3 text-center text-xs text-muted">
               Số điện thoại chỉ dùng để tiệm liên hệ tư vấn.
             </p>
-            <div className="mt-3 text-center text-sm text-muted">
-              Hoặc{" "}
-              <a
-                href={consultZaloUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-brand underline underline-offset-2"
-              >
-                nhắn Zalo ngay
-              </a>
-            </div>
+            {consultZaloUrl && (
+              <div className="mt-3 text-center text-sm text-muted">
+                Hoặc{" "}
+                <a
+                  href={consultZaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand underline underline-offset-2"
+                >
+                  nhắn Zalo ngay
+                </a>
+              </div>
+            )}
           </form>
         )}
       </motion.div>
