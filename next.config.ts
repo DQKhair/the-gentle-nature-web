@@ -5,7 +5,10 @@ const ONE_MONTH = 60 * 60 * 24 * 30;
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only + compact width steps keep Vercel Image Optimization transformations well within the free tier while compressing 2MB main.png photos.
+    formats: ["image/webp"],
+    deviceSizes: [640, 828, 1200],
+    imageSizes: [128, 256, 384],
     // 90 keeps the text on product photos sharp; 75 is the default for everything else
     qualities: [75, 90],
     minimumCacheTTL: ONE_MONTH,

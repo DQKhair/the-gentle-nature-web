@@ -1,11 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as consultStore from "@/features/consult/api/consultStore";
 import { getProducts } from "@/features/shop/api/products";
-import { POST } from "./route";
 
-const post = (body: unknown) =>
+const scheduledAfterCallbacks: Array<() => Promise<void> | void> = [];
+
+vi.mock("next/server", () => ({
+  after: (callback: () => Promise<void> | void) => {
+    scheduledAfterCallbacks.push(callback);
+  },
+}));
+
+const { POST } = await import("./route");
+
+const post = (body: unknown, headers?: HeadersInit) =>
   POST(
     new Request("http://test/api/consult", {
       method: "POST",
+      headers,
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
   );
@@ -22,6 +33,8 @@ describe("POST /api/consult", async () => {
   const fetchMock = vi.fn();
 
   beforeEach(() => {
+    scheduledAfterCallbacks.length = 0;
+    vi.stubEnv("DATABASE_URL", "");
     vi.stubEnv("TELEGRAM_BOT_TOKEN", "test-token");
     vi.stubEnv("TELEGRAM_CHAT_ID", "12345");
     fetchMock.mockReset().mockResolvedValue(new Response("{}", { status: 200 }));
@@ -29,6 +42,7 @@ describe("POST /api/consult", async () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
@@ -105,5 +119,103 @@ describe("POST /api/consult", async () => {
   it("answers 502 for an unknown CONSULT_CHANNEL", async () => {
     vi.stubEnv("CONSULT_CHANNEL", "sms");
     expect((await post(validBody)).status).toBe(502);
+  });
+
+  describe("with Neon Postgres storage and rate limiting", () => {
+    beforeEach(() => {
+      vi.stubEnv("DATABASE_URL", "postgresql://test:test@localhost/neondb");
+      vi.stubEnv("CONSULT_CHANNEL", "zalo");
+      vi.stubEnv("ZALO_BOT_TOKEN", "zalo-token");
+      vi.stubEnv("ZALO_CHAT_ID", "abc.xyz");
+    });
+
+    it("returns 429 and skips saving or notifying when rate-limited", async () => {
+      vi.spyOn(consultStore, "checkConsultRateLimit").mockResolvedValue({
+        allowed: false,
+        reason: "phone-cooldown",
+        message: consultStore.PHONE_COOLDOWN_MESSAGE,
+      });
+      const saveSpy = vi.spyOn(consultStore, "saveConsultRequest");
+
+      const response = await post(validBody, {
+        "x-forwarded-for": "203.0.113.10",
+      });
+      expect(response.status).toBe(429);
+      expect(await response.json()).toEqual({
+        message: consultStore.PHONE_COOLDOWN_MESSAGE,
+      });
+      expect(saveSpy).not.toHaveBeenCalled();
+      expect(scheduledAfterCallbacks).toHaveLength(0);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("returns 200 immediately after saving and delivers Zalo in the background via after()", async () => {
+      vi.spyOn(consultStore, "checkConsultRateLimit").mockResolvedValue({
+        allowed: true,
+      });
+      const saveSpy = vi
+        .spyOn(consultStore, "saveConsultRequest")
+        .mockResolvedValue(42);
+      const sentSpy = vi
+        .spyOn(consultStore, "markConsultNotificationSent")
+        .mockResolvedValue();
+
+      const response = await post(validBody, {
+        "x-forwarded-for": "203.0.113.10",
+      });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ status: "saved" });
+      expect(saveSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: "An",
+          phone: "0912345678",
+          notificationChannel: "zalo",
+        }),
+      );
+      // Zalo has not blocked the response yet.
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(scheduledAfterCallbacks).toHaveLength(1);
+
+      await scheduledAfterCallbacks[0]();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(sentSpy).toHaveBeenCalledWith(42);
+    });
+
+    it("marks the saved lead as failed in the background when Zalo bot fails", async () => {
+      vi.spyOn(consultStore, "checkConsultRateLimit").mockResolvedValue({
+        allowed: true,
+      });
+      vi.spyOn(consultStore, "saveConsultRequest").mockResolvedValue(99);
+      const failedSpy = vi
+        .spyOn(consultStore, "markConsultNotificationFailed")
+        .mockResolvedValue();
+      fetchMock.mockResolvedValue(
+        new Response(JSON.stringify({ ok: false, description: "bot offline" }), {
+          status: 500,
+        }),
+      );
+
+      const response = await post(validBody);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ status: "saved" });
+      expect(scheduledAfterCallbacks).toHaveLength(1);
+
+      await scheduledAfterCallbacks[0]();
+      expect(failedSpy).toHaveBeenCalledWith(
+        99,
+        expect.stringContaining("bot offline"),
+      );
+    });
+
+    it("falls back to direct Zalo delivery if Postgres is temporarily unreachable", async () => {
+      vi.spyOn(consultStore, "checkConsultRateLimit").mockRejectedValue(
+        new Error("connection timeout"),
+      );
+
+      const response = await post(validBody);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ status: "sent" });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
   });
 });
